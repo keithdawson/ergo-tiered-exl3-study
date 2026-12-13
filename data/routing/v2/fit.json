@@ -1,0 +1,781 @@
+{
+  "tokenizer": {
+    "exact": true,
+    "sha256": "c93b11a3d64e1cd925d2264178fce1741f31bf44d20ee1f2259ea2bdd01f8282",
+    "vocab_size": 262144
+  },
+  "max_tokens_per_row": 8192,
+  "groups": {
+    "keep": {
+      "rows": 1873,
+      "tokens": 3458262
+    },
+    "contrast": {
+      "rows": 877,
+      "tokens": 1500000
+    },
+    "protected": {
+      "rows": 216,
+      "tokens": 541738
+    }
+  },
+  "domains": {
+    "agentic_coding": {
+      "group": "keep",
+      "rows": 65,
+      "file": "data/agentic_coding.jsonl",
+      "tokens": 425136,
+      "sha256": "5a7e0c710cce877ac3ad476d18814662f8ea2271f589a0c2e0b1b35d437b7958",
+      "bucket": "agentic"
+    },
+    "agentic_tool_use": {
+      "group": "keep",
+      "rows": 81,
+      "file": "data/agentic_tool_use.jsonl",
+      "tokens": 451833,
+      "sha256": "8ba7d8317e58ca64cf8076a7591b21e73ee542240dbbd57e89ea78b5788ab948",
+      "bucket": "agentic"
+    },
+    "chemistry": {
+      "group": "keep",
+      "rows": 36,
+      "file": "data/chemistry.jsonl",
+      "tokens": 21685,
+      "sha256": "7ba0242dbc113374d782234602e5d850affc660c79960469aa6e5227ac5a18b6",
+      "bucket": "work"
+    },
+    "codex": {
+      "group": "keep",
+      "rows": 42,
+      "file": "data/codex.jsonl",
+      "tokens": 45347,
+      "sha256": "f3c452dbbe82dbae29ffddef333a9b999d4828d707068a87e5578cd58334e6ee",
+      "bucket": "agentic"
+    },
+    "contrast_accounting": {
+      "group": "contrast",
+      "rows": 15,
+      "file": "data/contrast_accounting.jsonl",
+      "tokens": 28703,
+      "sha256": "49c9e672513ca869882b4679712fa4dbf9047cc7c1eafce18b6b2f9a2ff50d68",
+      "bucket": "subjects"
+    },
+    "contrast_architecture": {
+      "group": "contrast",
+      "rows": 12,
+      "file": "data/contrast_architecture.jsonl",
+      "tokens": 32051,
+      "sha256": "cee9fbc26820fba6a272ff748aafb3460d01d492fdb9946e1d2377ba138ff87c",
+      "bucket": "subjects"
+    },
+    "contrast_astrology": {
+      "group": "contrast",
+      "rows": 10,
+      "file": "data/contrast_astrology.jsonl",
+      "tokens": 28628,
+      "sha256": "a485c234f5af87ed0872cf1848dd04e6eeb8c703077b27e84fb2efcada335ef1",
+      "bucket": "subjects"
+    },
+    "contrast_beauty": {
+      "group": "contrast",
+      "rows": 13,
+      "file": "data/contrast_beauty.jsonl",
+      "tokens": 29247,
+      "sha256": "1e7ea5d330f68647995469685e417cffc2b67dbed27d052fd7dcee4da864b9fd",
+      "bucket": "subjects"
+    },
+    "contrast_board_games": {
+      "group": "contrast",
+      "rows": 10,
+      "file": "data/contrast_board_games.jsonl",
+      "tokens": 28615,
+      "sha256": "5585d0cb496ae36b4fe95c5fa2d7ee23e839ec42ed5a077da815c3304842d16a",
+      "bucket": "subjects"
+    },
+    "contrast_cooking": {
+      "group": "contrast",
+      "rows": 17,
+      "file": "data/contrast_cooking.jsonl",
+      "tokens": 32882,
+      "sha256": "4c3c00119af4f76f117d2621229c5c71f28634f936ded80b089bb9b6ca4db8dc",
+      "bucket": "subjects"
+    },
+    "contrast_crafts": {
+      "group": "contrast",
+      "rows": 14,
+      "file": "data/contrast_crafts.jsonl",
+      "tokens": 27747,
+      "sha256": "16d7802a03f23a867d0105c78115d6b68dbeadd0b64439eae73a50a6e382bf50",
+      "bucket": "subjects"
+    },
+    "contrast_dance": {
+      "group": "contrast",
+      "rows": 16,
+      "file": "data/contrast_dance.jsonl",
+      "tokens": 29592,
+      "sha256": "3c1e4454cb4872c965140c832bc542fd270001a779c1a4bf1e77a406f6c9f322",
+      "bucket": "subjects"
+    },
+    "contrast_dating": {
+      "group": "contrast",
+      "rows": 13,
+      "file": "data/contrast_dating.jsonl",
+      "tokens": 30205,
+      "sha256": "6b36886ccfa1994d8959ddc7a3eb0deb5c51d3f75a0732d81f173f392bb8100b",
+      "bucket": "subjects"
+    },
+    "contrast_economics": {
+      "group": "contrast",
+      "rows": 15,
+      "file": "data/contrast_economics.jsonl",
+      "tokens": 28396,
+      "sha256": "74370a7ec6addbba60e5e4044741aad0783185ba693e8717561fbdc61c406d62",
+      "bucket": "subjects"
+    },
+    "contrast_education": {
+      "group": "contrast",
+      "rows": 12,
+      "file": "data/contrast_education.jsonl",
+      "tokens": 26965,
+      "sha256": "d9d12fe07f12c95e4e49d15943fbeb448bee16c2ddb3b8fda5f50253200f1007",
+      "bucket": "subjects"
+    },
+    "contrast_fashion": {
+      "group": "contrast",
+      "rows": 16,
+      "file": "data/contrast_fashion.jsonl",
+      "tokens": 29399,
+      "sha256": "c9b7e7c5d3ce9b0943e1f4d09c2cde56fee5a6091fdf8d5c962748a778ae64aa",
+      "bucket": "subjects"
+    },
+    "contrast_fiction": {
+      "group": "contrast",
+      "rows": 14,
+      "file": "data/contrast_fiction.jsonl",
+      "tokens": 36002,
+      "sha256": "3306702107907deefd1c5d231753bc95d9536e41eb8d9910a1ad0b711555ed59",
+      "bucket": "subjects"
+    },
+    "contrast_finance": {
+      "group": "contrast",
+      "rows": 13,
+      "file": "data/contrast_finance.jsonl",
+      "tokens": 27419,
+      "sha256": "02157c3fcd8f5ba8ff790e03a1ad627f4b87cab8328a0ad0c01dc311044229d7",
+      "bucket": "subjects"
+    },
+    "contrast_gardening": {
+      "group": "contrast",
+      "rows": 9,
+      "file": "data/contrast_gardening.jsonl",
+      "tokens": 29925,
+      "sha256": "9dc1ef090b883e8989cfa1f54043c77fbb9bdbe0cca49b29da7b99dbd01a75be",
+      "bucket": "subjects"
+    },
+    "contrast_geography": {
+      "group": "contrast",
+      "rows": 11,
+      "file": "data/contrast_geography.jsonl",
+      "tokens": 28011,
+      "sha256": "6da9316136622e3fc040e3d5164ac4c04218ff10bdf3c6e3b531aedeab90dc6e",
+      "bucket": "subjects"
+    },
+    "contrast_insurance": {
+      "group": "contrast",
+      "rows": 15,
+      "file": "data/contrast_insurance.jsonl",
+      "tokens": 28147,
+      "sha256": "b808c2f049665088972a3740fed0473c4b5b9797b7ce04d90cab0383ae5fcf7f",
+      "bucket": "subjects"
+    },
+    "contrast_lang_cs": {
+      "group": "contrast",
+      "rows": 30,
+      "file": "data/contrast_lang_cs.jsonl",
+      "tokens": 27270,
+      "sha256": "c75712c48613b80c0a29d587ab95f62575632edb3d3b9d5a2ae4be372975eb19",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_da": {
+      "group": "contrast",
+      "rows": 28,
+      "file": "data/contrast_lang_da.jsonl",
+      "tokens": 26810,
+      "sha256": "2688a8cc42a6572b61afe368c2f353dc5ea575cb90c1f648f0df22b07f2ca611",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_el": {
+      "group": "contrast",
+      "rows": 19,
+      "file": "data/contrast_lang_el.jsonl",
+      "tokens": 31314,
+      "sha256": "d187fc124197e1178edfb0d17f0de4813fb67fb7d4947064711fa0f18776a32f",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_es": {
+      "group": "contrast",
+      "rows": 19,
+      "file": "data/contrast_lang_es.jsonl",
+      "tokens": 28107,
+      "sha256": "78a6054e9efcdc4f043f755728a8d69298691840441903b099fd2ca345980e20",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_fi": {
+      "group": "contrast",
+      "rows": 33,
+      "file": "data/contrast_lang_fi.jsonl",
+      "tokens": 26493,
+      "sha256": "28eed41337468e9507908a8a381de1c582fd888107f92ed563688145de69dc95",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_hi": {
+      "group": "contrast",
+      "rows": 25,
+      "file": "data/contrast_lang_hi.jsonl",
+      "tokens": 25497,
+      "sha256": "9ec08135b81843ed04db879d213480bb5fd60dd4bebb6f9eec9204fd1e89b55e",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_hu": {
+      "group": "contrast",
+      "rows": 21,
+      "file": "data/contrast_lang_hu.jsonl",
+      "tokens": 28888,
+      "sha256": "991bc255a9a1bd2b23df31258a3854cc1413ca6476cbe8a59c596575aebf0384",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_id": {
+      "group": "contrast",
+      "rows": 24,
+      "file": "data/contrast_lang_id.jsonl",
+      "tokens": 26131,
+      "sha256": "26cec064f17c4cd3ff923a59622142bfcaf88da5da27b84bb30523ad6ff91c83",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_it": {
+      "group": "contrast",
+      "rows": 22,
+      "file": "data/contrast_lang_it.jsonl",
+      "tokens": 27050,
+      "sha256": "f16d3abda4ae1edb2268efdff8bfb985f8143352c316370d1a0192743b3bd181",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_nl": {
+      "group": "contrast",
+      "rows": 33,
+      "file": "data/contrast_lang_nl.jsonl",
+      "tokens": 27282,
+      "sha256": "994e87bd02481ef6cc9582ec5cce25f8c0d0d71d66f5eb7f1c278fac84399bd8",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_no": {
+      "group": "contrast",
+      "rows": 34,
+      "file": "data/contrast_lang_no.jsonl",
+      "tokens": 26419,
+      "sha256": "f16bfcadc9289d0eac13c12c20c4dd511f64e484bed729a266f95fd02098ced8",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_pl": {
+      "group": "contrast",
+      "rows": 30,
+      "file": "data/contrast_lang_pl.jsonl",
+      "tokens": 26731,
+      "sha256": "e2042f9f3fc4cf66a980c99f67d6cb67d5a455dbba2dc55970f86d7b792f3a07",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_pt": {
+      "group": "contrast",
+      "rows": 16,
+      "file": "data/contrast_lang_pt.jsonl",
+      "tokens": 28919,
+      "sha256": "3fa6b952e2f2ea46136ab1adb5fc45467701317bc454baca2f762db4daa37e0f",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_sv": {
+      "group": "contrast",
+      "rows": 22,
+      "file": "data/contrast_lang_sv.jsonl",
+      "tokens": 29079,
+      "sha256": "c0dd523bb87f99e4c50f271018159c809c723f80c944668e8019300b3e9faff2",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_th": {
+      "group": "contrast",
+      "rows": 11,
+      "file": "data/contrast_lang_th.jsonl",
+      "tokens": 29104,
+      "sha256": "a5d985e7d58270e0b3197e8be967446d929030c7769deccbd9a341310eb889fa",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_tr": {
+      "group": "contrast",
+      "rows": 27,
+      "file": "data/contrast_lang_tr.jsonl",
+      "tokens": 27890,
+      "sha256": "27ec216fc30e55224536378fa51930d22d270e51fad73ea5df140152503b791d",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_uk": {
+      "group": "contrast",
+      "rows": 24,
+      "file": "data/contrast_lang_uk.jsonl",
+      "tokens": 29353,
+      "sha256": "7109634a83a27ad14ef180fd1f88145c5b29d49f2ce965b3e83b0c9739916c00",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_vi": {
+      "group": "contrast",
+      "rows": 18,
+      "file": "data/contrast_lang_vi.jsonl",
+      "tokens": 27663,
+      "sha256": "27b6ad1ef4a88a9b1064bae8efda68b7f941b688fae478307124385081732f52",
+      "bucket": "negative_languages"
+    },
+    "contrast_law": {
+      "group": "contrast",
+      "rows": 11,
+      "file": "data/contrast_law.jsonl",
+      "tokens": 28770,
+      "sha256": "d09ef3426bd77fed1b27ee126256866166ea13d912b1872260633e7e1d0f19af",
+      "bucket": "subjects"
+    },
+    "contrast_linguistics": {
+      "group": "contrast",
+      "rows": 12,
+      "file": "data/contrast_linguistics.jsonl",
+      "tokens": 27928,
+      "sha256": "bde9a1069d4276dd2c834ec734ece0eaa0887ec6eabd6812f5a6c32bcee967f7",
+      "bucket": "subjects"
+    },
+    "contrast_literary_history": {
+      "group": "contrast",
+      "rows": 12,
+      "file": "data/contrast_literary_history.jsonl",
+      "tokens": 28920,
+      "sha256": "e478eb5537e9d96592f849505a236058dc973300a6957dcc5bd0226fea8bc15c",
+      "bucket": "subjects"
+    },
+    "contrast_marketing": {
+      "group": "contrast",
+      "rows": 11,
+      "file": "data/contrast_marketing.jsonl",
+      "tokens": 28984,
+      "sha256": "e7a606ba155be3612b32f108f0b7edb5cc00031fa836dd3f2bc0451c22f58239",
+      "bucket": "subjects"
+    },
+    "contrast_medicine": {
+      "group": "contrast",
+      "rows": 19,
+      "file": "data/contrast_medicine.jsonl",
+      "tokens": 28592,
+      "sha256": "baaa77d30a0650104caaa7e5abc0a350d93069bbf6dfb8b6243f2877d4a17100",
+      "bucket": "subjects"
+    },
+    "contrast_movies": {
+      "group": "contrast",
+      "rows": 14,
+      "file": "data/contrast_movies.jsonl",
+      "tokens": 30145,
+      "sha256": "f34a6c842ce1af01728c0d9003ac9df8dfe1531a3f0bd207fe51004c56ce461f",
+      "bucket": "subjects"
+    },
+    "contrast_music": {
+      "group": "contrast",
+      "rows": 9,
+      "file": "data/contrast_music.jsonl",
+      "tokens": 31084,
+      "sha256": "69762e30d4c8be7a00871e18f4539d13a88658fbb4299893376591d36d063505",
+      "bucket": "subjects"
+    },
+    "contrast_philosophy": {
+      "group": "contrast",
+      "rows": 11,
+      "file": "data/contrast_philosophy.jsonl",
+      "tokens": 29226,
+      "sha256": "c1fd10144c87ae33d834002b546458d11d9c054a5c58bbf747d90fbeb6bbd068",
+      "bucket": "subjects"
+    },
+    "contrast_photography": {
+      "group": "contrast",
+      "rows": 17,
+      "file": "data/contrast_photography.jsonl",
+      "tokens": 28945,
+      "sha256": "2151daf6ad4ea474cc806d92aaea52aae875fc7cc8412f301e47797340e3e8db",
+      "bucket": "subjects"
+    },
+    "contrast_politics": {
+      "group": "contrast",
+      "rows": 9,
+      "file": "data/contrast_politics.jsonl",
+      "tokens": 30041,
+      "sha256": "a9e2e8505b2152dd4bb8ba7e60f5ee5eaaeae227e58f371b8c22a2a85c193c13",
+      "bucket": "subjects"
+    },
+    "contrast_psychology": {
+      "group": "contrast",
+      "rows": 9,
+      "file": "data/contrast_psychology.jsonl",
+      "tokens": 27744,
+      "sha256": "c2a237f5e4b864cd882caffa0eb74d29ae12274292b8ff842b5688335255e02f",
+      "bucket": "subjects"
+    },
+    "contrast_religion": {
+      "group": "contrast",
+      "rows": 12,
+      "file": "data/contrast_religion.jsonl",
+      "tokens": 28175,
+      "sha256": "edbbaba24514ef3c162ec37b8664af1fab5925d87a2c227f93bbbac45b597d98",
+      "bucket": "subjects"
+    },
+    "contrast_sports": {
+      "group": "contrast",
+      "rows": 15,
+      "file": "data/contrast_sports.jsonl",
+      "tokens": 32995,
+      "sha256": "b5e067cf03d1c76f9f1c688c5695c4183e9723620970fab7c19ccf38f7a529ca",
+      "bucket": "subjects"
+    },
+    "contrast_travel": {
+      "group": "contrast",
+      "rows": 17,
+      "file": "data/contrast_travel.jsonl",
+      "tokens": 29608,
+      "sha256": "61faf7102f5092ebbd2f4db6dbd1ad3295f86b928614e2acf640725d4b17f402",
+      "bucket": "subjects"
+    },
+    "contrast_tv": {
+      "group": "contrast",
+      "rows": 14,
+      "file": "data/contrast_tv.jsonl",
+      "tokens": 28876,
+      "sha256": "86434847edcb2a6813c001a9af0b67d86dd119d1c7f620c6b92680d8bd5a29ac",
+      "bucket": "subjects"
+    },
+    "contrast_urban_planning": {
+      "group": "contrast",
+      "rows": 12,
+      "file": "data/contrast_urban_planning.jsonl",
+      "tokens": 27648,
+      "sha256": "1621be56274a6114cd2c204ffb18dcf7384498df770033fd411005f838229ddd",
+      "bucket": "subjects"
+    },
+    "contrast_visual_art": {
+      "group": "contrast",
+      "rows": 12,
+      "file": "data/contrast_visual_art.jsonl",
+      "tokens": 30385,
+      "sha256": "2de6c7370f1f0a0154615421e2b278042ac9c6c553cbeb67f4a15102cdf2ad58",
+      "bucket": "subjects"
+    },
+    "cpp": {
+      "group": "keep",
+      "rows": 79,
+      "file": "data/cpp.jsonl",
+      "tokens": 66448,
+      "sha256": "45b2dfbb33baf365a19db82761d4d9590e1dcc95308e2c4a9d5f5f80e7f5fe84",
+      "bucket": "work"
+    },
+    "cuda_gpu": {
+      "group": "keep",
+      "rows": 108,
+      "file": "data/cuda_gpu.jsonl",
+      "tokens": 95389,
+      "sha256": "51bbc7cdb3197dc6650d7df516dd21baba533fdfe74e2e3f133ce77a63303c2c",
+      "bucket": "work"
+    },
+    "cuda_kernels": {
+      "group": "keep",
+      "rows": 25,
+      "file": "data/cuda_kernels.jsonl",
+      "tokens": 132921,
+      "sha256": "75e491cc45e3c1960358ae055420537139d5a643f39d78e2f9749c37cff74f36",
+      "bucket": "work"
+    },
+    "dsp_rf": {
+      "group": "keep",
+      "rows": 95,
+      "file": "data/dsp_rf.jsonl",
+      "tokens": 78926,
+      "sha256": "63a788acf1c02de378850315dc90b33fc2d93ea098c63caa25fa449f57a93b21",
+      "bucket": "work"
+    },
+    "embedded": {
+      "group": "keep",
+      "rows": 109,
+      "file": "data/embedded.jsonl",
+      "tokens": 80371,
+      "sha256": "74e933abeba8a3f3ca1a918b2da5b02680a3f91f9c6b00116a0963b331edc8cf",
+      "bucket": "work"
+    },
+    "engineering": {
+      "group": "keep",
+      "rows": 82,
+      "file": "data/engineering.jsonl",
+      "tokens": 57590,
+      "sha256": "f02ca766b440ec77651247e8ba3422fcd28b2f6d989b16e31c8123b0439b38f1",
+      "bucket": "work"
+    },
+    "fpga": {
+      "group": "keep",
+      "rows": 39,
+      "file": "data/fpga.jsonl",
+      "tokens": 129807,
+      "sha256": "04843ce2b2c845585b99170bc360ae197e88d81cf3b0c3fec5970f91bf29a0c3",
+      "bucket": "work"
+    },
+    "ghidra": {
+      "group": "keep",
+      "rows": 114,
+      "file": "data/ghidra.jsonl",
+      "tokens": 83511,
+      "sha256": "58ca479a09c4845ba05e8bda3b7e01f0b19d870a09a6ec6188cb754987022a45",
+      "bucket": "work"
+    },
+    "hardware_ctf": {
+      "group": "keep",
+      "rows": 46,
+      "file": "data/hardware_ctf.jsonl",
+      "tokens": 27600,
+      "sha256": "855e0e77605b402671a91e90b05f5ca0337b606a3329bfa28f30ecced309be46",
+      "bucket": "work"
+    },
+    "hdl": {
+      "group": "keep",
+      "rows": 88,
+      "file": "data/hdl.jsonl",
+      "tokens": 79484,
+      "sha256": "24bb1e2fa605c64c36564603eb81c6c6ac526460bf7561a5b764ca31c6b1fee9",
+      "bucket": "work"
+    },
+    "lang_ar": {
+      "group": "protected",
+      "rows": 23,
+      "file": "data/lang_ar.jsonl",
+      "tokens": 61890,
+      "sha256": "c6d8980aff435b7fcc9aac9ff00b93ddeac35ebc5934453ae89538fc1b203cb0",
+      "bucket": "languages"
+    },
+    "lang_de": {
+      "group": "protected",
+      "rows": 18,
+      "file": "data/lang_de.jsonl",
+      "tokens": 64824,
+      "sha256": "289b68173b9df8f7cc563c5b80cc3db13939d43f027a5ce9af2a07291e9495bd",
+      "bucket": "languages"
+    },
+    "lang_fa": {
+      "group": "protected",
+      "rows": 19,
+      "file": "data/lang_fa.jsonl",
+      "tokens": 63288,
+      "sha256": "d990b5e99ef8b8d3dbb884bb12f7c9721ddb39df0c38b5f774fbb08a299c2fc9",
+      "bucket": "languages"
+    },
+    "lang_fr": {
+      "group": "protected",
+      "rows": 17,
+      "file": "data/lang_fr.jsonl",
+      "tokens": 62685,
+      "sha256": "c89f576758e0f3bef69cb46811aa9ff0a5215ba53efc91e3da569020fb727ea4",
+      "bucket": "languages"
+    },
+    "lang_ja": {
+      "group": "protected",
+      "rows": 19,
+      "file": "data/lang_ja.jsonl",
+      "tokens": 62780,
+      "sha256": "5796928b0d4e2a0f7c0d3832d8f1d17a69c37e57bd2141c5d29a5dfae91a435d",
+      "bucket": "languages"
+    },
+    "lang_ko": {
+      "group": "protected",
+      "rows": 23,
+      "file": "data/lang_ko.jsonl",
+      "tokens": 57381,
+      "sha256": "9b3593333b4b8096c7fe7886d63577e1a8a89271bd24770ed0962c75fe803b3f",
+      "bucket": "languages"
+    },
+    "lang_ru": {
+      "group": "protected",
+      "rows": 18,
+      "file": "data/lang_ru.jsonl",
+      "tokens": 63771,
+      "sha256": "67040569b602d5676a9e952940e5b9514e293acceeb351f8763416aafc21bb58",
+      "bucket": "languages"
+    },
+    "lang_zh": {
+      "group": "protected",
+      "rows": 20,
+      "file": "data/lang_zh.jsonl",
+      "tokens": 63381,
+      "sha256": "b0fecfa81793be755b8766e7ecbc49b267073218bc968a24deda88aed8f555f5",
+      "bucket": "languages"
+    },
+    "linux_drivers": {
+      "group": "keep",
+      "rows": 45,
+      "file": "data/linux_drivers.jsonl",
+      "tokens": 128940,
+      "sha256": "66ee491668529f260e8e1e05dd5c76882296ef68ee17a73ef75fca0ca32bdfa2",
+      "bucket": "work"
+    },
+    "linux_hpc": {
+      "group": "keep",
+      "rows": 96,
+      "file": "data/linux_hpc.jsonl",
+      "tokens": 63346,
+      "sha256": "c6344b9ca524fc518a44b9f10f65e6cef2cbf611df78b3975960754f98307ea9",
+      "bucket": "work"
+    },
+    "lowlevel": {
+      "group": "keep",
+      "rows": 117,
+      "file": "data/lowlevel.jsonl",
+      "tokens": 115659,
+      "sha256": "9b811f31cf57820cf82397c563f775f48676e85fe66ab36977442f30c20206e0",
+      "bucket": "work"
+    },
+    "nemotron_math": {
+      "group": "keep",
+      "rows": 42,
+      "file": "data/nemotron_math.jsonl",
+      "tokens": 254655,
+      "sha256": "5569eef1be83cfd8d55aa50791276354219aeab632da9eac7943c3c442348464",
+      "bucket": "reason"
+    },
+    "nemotron_stem": {
+      "group": "keep",
+      "rows": 65,
+      "file": "data/nemotron_stem.jsonl",
+      "tokens": 245345,
+      "sha256": "655b09857304b38f6039a98e1bc2c6b18d27e4806edceb3bc34a958bb3820706",
+      "bucket": "reason"
+    },
+    "numerics": {
+      "group": "keep",
+      "rows": 30,
+      "file": "data/numerics.jsonl",
+      "tokens": 126859,
+      "sha256": "c497bb2bde8d9bf7f7bedb7c79ff6ecc14110aa91a1db6b74941f10a285fcd24",
+      "bucket": "work"
+    },
+    "omp": {
+      "group": "keep",
+      "rows": 24,
+      "file": "data/omp.jsonl",
+      "tokens": 35946,
+      "sha256": "f12be5106dc761f89137d9762b7c8bd8c59ee36bd04570b72a8c032a1a26e024",
+      "bucket": "agentic"
+    },
+    "pcb_design": {
+      "group": "keep",
+      "rows": 36,
+      "file": "data/pcb_design.jsonl",
+      "tokens": 136060,
+      "sha256": "5f16649ef0d6e83a86bf496cea72623158ed2cb598abfde5595752cf839e6400",
+      "bucket": "work"
+    },
+    "physics_sim": {
+      "group": "keep",
+      "rows": 129,
+      "file": "data/physics_sim.jsonl",
+      "tokens": 105132,
+      "sha256": "4ce008a28588feb14586719f623496b77f967385fa9a7aad1def48c8420226e8",
+      "bucket": "work"
+    },
+    "protected_formats": {
+      "group": "protected",
+      "rows": 59,
+      "file": "data/protected_formats.jsonl",
+      "tokens": 41738,
+      "sha256": "cf6ff6f059a312f393760dde838dab4b834e5a6d73dfae3503aac46a1a7b5124",
+      "bucket": "agentic"
+    },
+    "python": {
+      "group": "keep",
+      "rows": 82,
+      "file": "data/python.jsonl",
+      "tokens": 56593,
+      "sha256": "ccc145b85801cc5286b29b8b0de79c4ddd79be40eeca9606bfcd6e67a1b76e9b",
+      "bucket": "work"
+    },
+    "rea": {
+      "group": "keep",
+      "rows": 103,
+      "file": "data/rea.jsonl",
+      "tokens": 96663,
+      "sha256": "ea772ad19f74cdd9773a4ca57b7d6d43706205af9136dcaa9c1762e273d60b5d",
+      "bucket": "work"
+    },
+    "riscv": {
+      "group": "keep",
+      "rows": 38,
+      "file": "data/riscv.jsonl",
+      "tokens": 116963,
+      "sha256": "ba9c547d1284c02a4fa69bf2282bf832be54f650aa0f6edae7d26e60c063c17f",
+      "bucket": "work"
+    },
+    "rtos": {
+      "group": "keep",
+      "rows": 27,
+      "file": "data/rtos.jsonl",
+      "tokens": 132077,
+      "sha256": "57e359ddf403f6fd69e6741674faf8515a6c192d5be4da6e66a0b5105330a124",
+      "bucket": "work"
+    },
+    "rust_embedded": {
+      "group": "keep",
+      "rows": 27,
+      "file": "data/rust_embedded.jsonl",
+      "tokens": 51121,
+      "sha256": "ca7a5da034712cbeb4dcb3418c7e2c31526cf0d1191022b1767ce0c97cf66a6e",
+      "bucket": "work"
+    },
+    "tech_writing": {
+      "group": "keep",
+      "rows": 3,
+      "file": "data/tech_writing.jsonl",
+      "tokens": 16855,
+      "sha256": "0d89df76858f39de1a5f6eb73bc52f23eb9033078bbee11b010646e455b71410",
+      "bucket": "work"
+    }
+  },
+  "totals": {
+    "rows": 2966,
+    "tokens": 5500000
+  },
+  "buckets": {
+    "work": {
+      "rows": 1554,
+      "tokens": 2000000,
+      "long_rows": 75
+    },
+    "agentic": {
+      "rows": 271,
+      "tokens": 1000000,
+      "long_rows": 81
+    },
+    "reason": {
+      "rows": 107,
+      "tokens": 500000,
+      "long_rows": 35
+    },
+    "languages": {
+      "rows": 157,
+      "tokens": 500000,
+      "long_rows": 3
+    },
+    "subjects": {
+      "rows": 441,
+      "tokens": 1000000,
+      "long_rows": 13
+    },
+    "negative_languages": {
+      "rows": 436,
+      "tokens": 500000,
+      "long_rows": 1
+    }
+  },
+  "longest": 8178
+}

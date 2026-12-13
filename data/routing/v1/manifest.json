@@ -1,0 +1,1273 @@
+{
+  "tokenizer": {
+    "exact": true,
+    "sha256": "c93b11a3d64e1cd925d2264178fce1741f31bf44d20ee1f2259ea2bdd01f8282",
+    "vocab_size": 262144,
+    "note": null
+  },
+  "max_tokens_per_row": 2048,
+  "groups": {
+    "keep": {
+      "rows": 914,
+      "tokens": 736505,
+      "target_tokens": 740500
+    },
+    "protected": {
+      "rows": 56,
+      "tokens": 39849,
+      "target_tokens": 40000
+    },
+    "contrast": {
+      "rows": 188,
+      "tokens": 154216,
+      "target_tokens": 155000
+    }
+  },
+  "domains": {
+    "ghidra": {
+      "group": "keep",
+      "description": "GhidraScript Java/Python, decompiler output, P-code, analysis workflows",
+      "target_tokens": 50000,
+      "rows": 65,
+      "tokens": 49989,
+      "pool_rows": 126,
+      "pool_tokens": 88239,
+      "tokens_by_format": {
+        "chat": 21992,
+        "raw": 27997
+      },
+      "subdomains": {
+        "code_java": {
+          "rows": 20,
+          "tokens": 20559
+        },
+        "code_py": {
+          "rows": 6,
+          "tokens": 7438
+        },
+        "se_reverseengineering_ghidra": {
+          "rows": 20,
+          "tokens": 10673
+        },
+        "se_stackoverflow_ghidra": {
+          "rows": 19,
+          "tokens": 11319
+        }
+      },
+      "file": "data/ghidra.jsonl"
+    },
+    "rea": {
+      "group": "keep",
+      "description": "REA (morluto/rea) MCP agent sessions; general software RE; hardware/firmware RE",
+      "target_tokens": 40000,
+      "rows": 54,
+      "tokens": 39899,
+      "pool_rows": 109,
+      "pool_tokens": 79470,
+      "tokens_by_format": {
+        "chat": 39899
+      },
+      "subdomains": {
+        "se_reverseengineering_binary_analysis": {
+          "rows": 9,
+          "tokens": 6524
+        },
+        "se_reverseengineering_file_format": {
+          "rows": 9,
+          "tokens": 7918
+        },
+        "se_reverseengineering_firmware": {
+          "rows": 9,
+          "tokens": 7326
+        },
+        "se_reverseengineering_hardware": {
+          "rows": 9,
+          "tokens": 6546
+        },
+        "se_reverseengineering_protocol": {
+          "rows": 9,
+          "tokens": 5621
+        },
+        "se_reverseengineering_unpacking": {
+          "rows": 9,
+          "tokens": 5964
+        }
+      },
+      "file": "data/rea.jsonl"
+    },
+    "omp": {
+      "group": "keep",
+      "description": "oh-my-pi (omp) coding-agent sessions: read/edit/bash/lsp/task tool calls",
+      "target_tokens": 40000,
+      "rows": 27,
+      "tokens": 39933,
+      "pool_rows": 27,
+      "pool_tokens": 39933,
+      "tokens_by_format": {
+        "chat": 39933
+      },
+      "subdomains": {
+        "board_bringup": {
+          "rows": 1,
+          "tokens": 1194
+        },
+        "concurrent_edit": {
+          "rows": 1,
+          "tokens": 1201
+        },
+        "firmware_navigation": {
+          "rows": 1,
+          "tokens": 1260
+        },
+        "hdl_review": {
+          "rows": 1,
+          "tokens": 1299
+        },
+        "host_adc": {
+          "rows": 1,
+          "tokens": 1400
+        },
+        "host_audio": {
+          "rows": 1,
+          "tokens": 1396
+        },
+        "host_ct": {
+          "rows": 1,
+          "tokens": 1448
+        },
+        "host_dma": {
+          "rows": 1,
+          "tokens": 1358
+        },
+        "host_encoder": {
+          "rows": 1,
+          "tokens": 1352
+        },
+        "host_fft": {
+          "rows": 1,
+          "tokens": 1246
+        },
+        "host_fifo": {
+          "rows": 1,
+          "tokens": 1333
+        },
+        "host_fpga": {
+          "rows": 1,
+          "tokens": 1416
+        },
+        "host_i2c": {
+          "rows": 1,
+          "tokens": 1368
+        },
+        "host_pll": {
+          "rows": 1,
+          "tokens": 1498
+        },
+        "host_power": {
+          "rows": 1,
+          "tokens": 1460
+        },
+        "host_register": {
+          "rows": 1,
+          "tokens": 1358
+        },
+        "host_spi": {
+          "rows": 1,
+          "tokens": 1369
+        },
+        "host_storage": {
+          "rows": 1,
+          "tokens": 1375
+        },
+        "host_usb": {
+          "rows": 1,
+          "tokens": 1464
+        },
+        "zephyr_binding": {
+          "rows": 8,
+          "tokens": 14138
+        }
+      },
+      "file": "data/omp.jsonl"
+    },
+    "codex": {
+      "group": "keep",
+      "description": "Codex agentic coding sessions: shell, apply_patch, diffs, test output",
+      "target_tokens": 50000,
+      "rows": 46,
+      "tokens": 49689,
+      "pool_rows": 46,
+      "pool_tokens": 49689,
+      "tokens_by_format": {
+        "chat": 49689
+      },
+      "subdomains": {
+        "host_can": {
+          "rows": 1,
+          "tokens": 1046
+        },
+        "host_crc": {
+          "rows": 1,
+          "tokens": 1125
+        },
+        "host_cuda": {
+          "rows": 1,
+          "tokens": 1119
+        },
+        "host_dsp": {
+          "rows": 1,
+          "tokens": 806
+        },
+        "host_ecc": {
+          "rows": 1,
+          "tokens": 1009
+        },
+        "host_elf": {
+          "rows": 1,
+          "tokens": 1220
+        },
+        "host_fixed_point": {
+          "rows": 1,
+          "tokens": 1181
+        },
+        "host_flash": {
+          "rows": 1,
+          "tokens": 944
+        },
+        "host_gray": {
+          "rows": 1,
+          "tokens": 847
+        },
+        "host_hpc": {
+          "rows": 1,
+          "tokens": 974
+        },
+        "host_ihex": {
+          "rows": 1,
+          "tokens": 1044
+        },
+        "host_linker": {
+          "rows": 1,
+          "tokens": 900
+        },
+        "host_logic": {
+          "rows": 1,
+          "tokens": 865
+        },
+        "host_memory": {
+          "rows": 1,
+          "tokens": 954
+        },
+        "host_optics": {
+          "rows": 1,
+          "tokens": 1121
+        },
+        "host_pcb": {
+          "rows": 1,
+          "tokens": 976
+        },
+        "host_pcb_fab": {
+          "rows": 1,
+          "tokens": 1044
+        },
+        "host_pwm": {
+          "rows": 1,
+          "tokens": 964
+        },
+        "host_rf": {
+          "rows": 1,
+          "tokens": 871
+        },
+        "host_rtos": {
+          "rows": 1,
+          "tokens": 852
+        },
+        "host_sram": {
+          "rows": 1,
+          "tokens": 961
+        },
+        "host_thermistor": {
+          "rows": 1,
+          "tokens": 1017
+        },
+        "host_timer": {
+          "rows": 1,
+          "tokens": 1031
+        },
+        "host_trs": {
+          "rows": 1,
+          "tokens": 945
+        },
+        "host_uart": {
+          "rows": 1,
+          "tokens": 936
+        },
+        "pico_board": {
+          "rows": 4,
+          "tokens": 5746
+        },
+        "zephyr_binding": {
+          "rows": 17,
+          "tokens": 19191
+        }
+      },
+      "file": "data/codex.jsonl"
+    },
+    "python": {
+      "group": "keep",
+      "description": "Python engineering code and Q&A",
+      "target_tokens": 50000,
+      "rows": 76,
+      "tokens": 49928,
+      "pool_rows": 88,
+      "pool_tokens": 56942,
+      "tokens_by_format": {
+        "chat": 49928
+      },
+      "subdomains": {
+        "se_stackoverflow_ctypes": {
+          "rows": 13,
+          "tokens": 6782
+        },
+        "se_stackoverflow_cython": {
+          "rows": 13,
+          "tokens": 9197
+        },
+        "se_stackoverflow_multiprocessing": {
+          "rows": 13,
+          "tokens": 8058
+        },
+        "se_stackoverflow_numba": {
+          "rows": 12,
+          "tokens": 11846
+        },
+        "se_stackoverflow_numpy": {
+          "rows": 13,
+          "tokens": 6237
+        },
+        "se_stackoverflow_scipy": {
+          "rows": 12,
+          "tokens": 7808
+        }
+      },
+      "file": "data/python.jsonl"
+    },
+    "cpp": {
+      "group": "keep",
+      "description": "C and C++ systems/numerics code and Q&A",
+      "target_tokens": 50000,
+      "rows": 63,
+      "tokens": 49971,
+      "pool_rows": 88,
+      "pool_tokens": 69934,
+      "tokens_by_format": {
+        "chat": 40020,
+        "raw": 9951
+      },
+      "subdomains": {
+        "code_h": {
+          "rows": 5,
+          "tokens": 9951
+        },
+        "se_stackoverflow_c": {
+          "rows": 10,
+          "tokens": 7362
+        },
+        "se_stackoverflow_cpp": {
+          "rows": 10,
+          "tokens": 7928
+        },
+        "se_stackoverflow_cpp20": {
+          "rows": 10,
+          "tokens": 7551
+        },
+        "se_stackoverflow_memory_alignment": {
+          "rows": 10,
+          "tokens": 7856
+        },
+        "se_stackoverflow_simd": {
+          "rows": 9,
+          "tokens": 6156
+        },
+        "se_stackoverflow_templates": {
+          "rows": 9,
+          "tokens": 3167
+        }
+      },
+      "file": "data/cpp.jsonl"
+    },
+    "embedded": {
+      "group": "keep",
+      "description": "Embedded applications: RTOS, drivers, bare-metal, build/flash/debug",
+      "target_tokens": 40000,
+      "rows": 58,
+      "tokens": 39902,
+      "pool_rows": 126,
+      "pool_tokens": 88315,
+      "tokens_by_format": {
+        "chat": 31766,
+        "raw": 8136
+      },
+      "subdomains": {
+        "code_c": {
+          "rows": 6,
+          "tokens": 8136
+        },
+        "se_electronics_bootloader": {
+          "rows": 6,
+          "tokens": 3169
+        },
+        "se_electronics_embedded": {
+          "rows": 6,
+          "tokens": 4571
+        },
+        "se_electronics_i2c": {
+          "rows": 5,
+          "tokens": 2687
+        },
+        "se_electronics_rtos": {
+          "rows": 5,
+          "tokens": 3448
+        },
+        "se_electronics_spi": {
+          "rows": 5,
+          "tokens": 4143
+        },
+        "se_electronics_uart": {
+          "rows": 5,
+          "tokens": 1850
+        },
+        "se_stackoverflow_embedded": {
+          "rows": 5,
+          "tokens": 4073
+        },
+        "se_stackoverflow_freertos": {
+          "rows": 5,
+          "tokens": 2796
+        },
+        "se_stackoverflow_stm32": {
+          "rows": 5,
+          "tokens": 2396
+        },
+        "se_stackoverflow_zephyr_rtos": {
+          "rows": 5,
+          "tokens": 2633
+        }
+      },
+      "file": "data/embedded.jsonl"
+    },
+    "lowlevel": {
+      "group": "keep",
+      "description": "Microcontrollers, disassembly, register maps, datasheets, firmware analysis",
+      "target_tokens": 50000,
+      "rows": 56,
+      "tokens": 49911,
+      "pool_rows": 154,
+      "pool_tokens": 131341,
+      "tokens_by_format": {
+        "chat": 30562,
+        "raw": 19349
+      },
+      "subdomains": {
+        "code_h": {
+          "rows": 5,
+          "tokens": 10099
+        },
+        "code_py": {
+          "rows": 5,
+          "tokens": 9250
+        },
+        "se_electronics_datasheet": {
+          "rows": 5,
+          "tokens": 4464
+        },
+        "se_electronics_microcontroller": {
+          "rows": 5,
+          "tokens": 1827
+        },
+        "se_electronics_stm32": {
+          "rows": 5,
+          "tokens": 2337
+        },
+        "se_reverseengineering_arm": {
+          "rows": 5,
+          "tokens": 2633
+        },
+        "se_reverseengineering_assembly": {
+          "rows": 5,
+          "tokens": 1847
+        },
+        "se_reverseengineering_disassembly": {
+          "rows": 5,
+          "tokens": 3279
+        },
+        "se_reverseengineering_x86": {
+          "rows": 4,
+          "tokens": 4514
+        },
+        "se_stackoverflow_arm": {
+          "rows": 4,
+          "tokens": 3179
+        },
+        "se_stackoverflow_assembly": {
+          "rows": 4,
+          "tokens": 3485
+        },
+        "se_stackoverflow_x86_64": {
+          "rows": 4,
+          "tokens": 2997
+        }
+      },
+      "file": "data/lowlevel.jsonl"
+    },
+    "cuda_gpu": {
+      "group": "keep",
+      "description": "CUDA kernels, profiling, GPU architecture, multi-GPU/NCCL",
+      "target_tokens": 50000,
+      "rows": 70,
+      "tokens": 49995,
+      "pool_rows": 124,
+      "pool_tokens": 101111,
+      "tokens_by_format": {
+        "chat": 32587,
+        "raw": 17408
+      },
+      "subdomains": {
+        "code_cu": {
+          "rows": 12,
+          "tokens": 17408
+        },
+        "se_stackoverflow_cuda": {
+          "rows": 12,
+          "tokens": 6734
+        },
+        "se_stackoverflow_cuda_streams": {
+          "rows": 12,
+          "tokens": 6410
+        },
+        "se_stackoverflow_gpgpu": {
+          "rows": 11,
+          "tokens": 7445
+        },
+        "se_stackoverflow_gpu": {
+          "rows": 12,
+          "tokens": 5035
+        },
+        "se_stackoverflow_nvidia": {
+          "rows": 11,
+          "tokens": 6963
+        }
+      },
+      "file": "data/cuda_gpu.jsonl"
+    },
+    "hdl": {
+      "group": "keep",
+      "description": "Verilog/SystemVerilog/VHDL, testbenches, synthesis/timing",
+      "target_tokens": 40000,
+      "rows": 49,
+      "tokens": 39967,
+      "pool_rows": 106,
+      "pool_tokens": 87152,
+      "tokens_by_format": {
+        "chat": 20559,
+        "raw": 19408
+      },
+      "subdomains": {
+        "code_v": {
+          "rows": 7,
+          "tokens": 11592
+        },
+        "code_vhd": {
+          "rows": 5,
+          "tokens": 7816
+        },
+        "se_electronics_fpga": {
+          "rows": 6,
+          "tokens": 3799
+        },
+        "se_electronics_verilog": {
+          "rows": 7,
+          "tokens": 4312
+        },
+        "se_electronics_vhdl": {
+          "rows": 6,
+          "tokens": 2665
+        },
+        "se_stackoverflow_system_verilog": {
+          "rows": 6,
+          "tokens": 2906
+        },
+        "se_stackoverflow_verilog": {
+          "rows": 6,
+          "tokens": 2185
+        },
+        "se_stackoverflow_vhdl": {
+          "rows": 6,
+          "tokens": 4692
+        }
+      },
+      "file": "data/hdl.jsonl"
+    },
+    "physics_sim": {
+      "group": "keep",
+      "description": "Radiation/particle MC, CFD/FEA, EM/optics, custom numerical codes and data",
+      "target_tokens": 50000,
+      "rows": 67,
+      "tokens": 49957,
+      "pool_rows": 141,
+      "pool_tokens": 109333,
+      "tokens_by_format": {
+        "chat": 36377,
+        "raw": 13580
+      },
+      "subdomains": {
+        "code_cc": {
+          "rows": 5,
+          "tokens": 5485
+        },
+        "code_py": {
+          "rows": 6,
+          "tokens": 8095
+        },
+        "radiation_mc": {
+          "rows": 1,
+          "tokens": 205
+        },
+        "se_physics_computational_physics": {
+          "rows": 5,
+          "tokens": 3047
+        },
+        "se_physics_radiation": {
+          "rows": 5,
+          "tokens": 4732
+        },
+        "se_physics_x_rays": {
+          "rows": 5,
+          "tokens": 2491
+        },
+        "se_scicomp_cfd": {
+          "rows": 5,
+          "tokens": 3179
+        },
+        "se_scicomp_finite_element": {
+          "rows": 5,
+          "tokens": 4892
+        },
+        "se_scicomp_fluid_dynamics": {
+          "rows": 5,
+          "tokens": 1795
+        },
+        "se_scicomp_monte_carlo": {
+          "rows": 5,
+          "tokens": 2095
+        },
+        "se_scicomp_ode": {
+          "rows": 5,
+          "tokens": 2229
+        },
+        "se_scicomp_pde": {
+          "rows": 5,
+          "tokens": 3684
+        },
+        "se_stackoverflow_geant4": {
+          "rows": 5,
+          "tokens": 3907
+        },
+        "se_stackoverflow_openfoam": {
+          "rows": 5,
+          "tokens": 4121
+        }
+      },
+      "file": "data/physics_sim.jsonl"
+    },
+    "linux_hpc": {
+      "group": "keep",
+      "description": "Rocky/RHEL admin, bash, containers, airgapped installs, NUMA, build systems",
+      "target_tokens": 30000,
+      "rows": 47,
+      "tokens": 29872,
+      "pool_rows": 101,
+      "pool_tokens": 67297,
+      "tokens_by_format": {
+        "chat": 29872
+      },
+      "subdomains": {
+        "se_serverfault_nvidia": {
+          "rows": 6,
+          "tokens": 4411
+        },
+        "se_serverfault_rocky_linux": {
+          "rows": 5,
+          "tokens": 3929
+        },
+        "se_serverfault_slurm": {
+          "rows": 6,
+          "tokens": 3662
+        },
+        "se_unix_bash": {
+          "rows": 5,
+          "tokens": 1784
+        },
+        "se_unix_docker": {
+          "rows": 5,
+          "tokens": 3916
+        },
+        "se_unix_kernel_modules": {
+          "rows": 5,
+          "tokens": 4663
+        },
+        "se_unix_numa": {
+          "rows": 5,
+          "tokens": 3019
+        },
+        "se_unix_rhel": {
+          "rows": 5,
+          "tokens": 2151
+        },
+        "se_unix_systemd": {
+          "rows": 5,
+          "tokens": 2337
+        }
+      },
+      "file": "data/linux_hpc.jsonl"
+    },
+    "dsp_rf": {
+      "group": "keep",
+      "description": "Signal processing, SDR, filters, FFT, RF front ends",
+      "target_tokens": 30000,
+      "rows": 38,
+      "tokens": 29856,
+      "pool_rows": 109,
+      "pool_tokens": 86384,
+      "tokens_by_format": {
+        "chat": 22237,
+        "raw": 7619
+      },
+      "subdomains": {
+        "code_py": {
+          "rows": 4,
+          "tokens": 7619
+        },
+        "se_dsp_fft": {
+          "rows": 5,
+          "tokens": 2274
+        },
+        "se_dsp_filter_design": {
+          "rows": 5,
+          "tokens": 2644
+        },
+        "se_dsp_filters": {
+          "rows": 4,
+          "tokens": 3327
+        },
+        "se_dsp_modulation": {
+          "rows": 4,
+          "tokens": 3908
+        },
+        "se_dsp_sampling": {
+          "rows": 4,
+          "tokens": 2188
+        },
+        "se_dsp_sdr": {
+          "rows": 4,
+          "tokens": 2660
+        },
+        "se_electronics_antenna": {
+          "rows": 4,
+          "tokens": 2595
+        },
+        "se_electronics_rf": {
+          "rows": 4,
+          "tokens": 2641
+        }
+      },
+      "file": "data/dsp_rf.jsonl"
+    },
+    "tech_writing": {
+      "group": "keep",
+      "description": "Test reports, design docs, specs, briefings",
+      "target_tokens": 25000,
+      "rows": 13,
+      "tokens": 22842,
+      "pool_rows": 13,
+      "pool_tokens": 22842,
+      "tokens_by_format": {
+        "raw": 22842
+      },
+      "subdomains": {
+        "rfc": {
+          "rows": 13,
+          "tokens": 22842
+        }
+      },
+      "file": "data/tech_writing.jsonl"
+    },
+    "engineering": {
+      "group": "keep",
+      "description": "General EE/ME/systems engineering, a touch of materials",
+      "target_tokens": 30000,
+      "rows": 43,
+      "tokens": 29770,
+      "pool_rows": 90,
+      "pool_tokens": 63299,
+      "tokens_by_format": {
+        "chat": 29770
+      },
+      "subdomains": {
+        "se_electronics_op_amp": {
+          "rows": 6,
+          "tokens": 3928
+        },
+        "se_electronics_pcb_design": {
+          "rows": 6,
+          "tokens": 6263
+        },
+        "se_electronics_power_supply": {
+          "rows": 6,
+          "tokens": 3608
+        },
+        "se_engineering_control_engineering": {
+          "rows": 5,
+          "tokens": 2564
+        },
+        "se_engineering_electrical_engineering": {
+          "rows": 5,
+          "tokens": 2122
+        },
+        "se_engineering_mechanical_engineering": {
+          "rows": 5,
+          "tokens": 3319
+        },
+        "se_engineering_structural_engineering": {
+          "rows": 5,
+          "tokens": 3344
+        },
+        "se_engineering_thermodynamics": {
+          "rows": 5,
+          "tokens": 4622
+        }
+      },
+      "file": "data/engineering.jsonl"
+    },
+    "chemistry": {
+      "group": "keep",
+      "description": "Chemistry relevant to engineering: materials, reactions, safety data",
+      "target_tokens": 15000,
+      "rows": 27,
+      "tokens": 14932,
+      "pool_rows": 40,
+      "pool_tokens": 23769,
+      "tokens_by_format": {
+        "chat": 14932
+      },
+      "subdomains": {
+        "se_chemistry_electrochemistry": {
+          "rows": 7,
+          "tokens": 4838
+        },
+        "se_chemistry_inorganic_chemistry": {
+          "rows": 8,
+          "tokens": 4198
+        },
+        "se_chemistry_materials": {
+          "rows": 6,
+          "tokens": 2795
+        },
+        "se_chemistry_safety": {
+          "rows": 6,
+          "tokens": 3101
+        }
+      },
+      "file": "data/chemistry.jsonl"
+    },
+    "lang_keep": {
+      "group": "keep",
+      "description": "Technical text and chat in zh, ar, ru, fa, ko, fr, de (~10k each)",
+      "target_tokens": 70000,
+      "rows": 59,
+      "tokens": 69978,
+      "pool_rows": 101,
+      "pool_tokens": 124931,
+      "tokens_by_format": {
+        "chat": 14765,
+        "raw": 55213
+      },
+      "subdomains": {
+        "se_ru_stackoverflow_cpp": {
+          "rows": 6,
+          "tokens": 4417
+        },
+        "se_ru_stackoverflow_linux": {
+          "rows": 6,
+          "tokens": 4512
+        },
+        "se_ru_stackoverflow_python": {
+          "rows": 6,
+          "tokens": 5836
+        },
+        "wiki_ar": {
+          "rows": 6,
+          "tokens": 8144
+        },
+        "wiki_de": {
+          "rows": 6,
+          "tokens": 7957
+        },
+        "wiki_fa": {
+          "rows": 6,
+          "tokens": 9258
+        },
+        "wiki_fr": {
+          "rows": 6,
+          "tokens": 6424
+        },
+        "wiki_ko": {
+          "rows": 6,
+          "tokens": 8759
+        },
+        "wiki_ru": {
+          "rows": 6,
+          "tokens": 6771
+        },
+        "wiki_zh": {
+          "rows": 5,
+          "tokens": 7900
+        }
+      },
+      "file": "data/lang_keep.jsonl"
+    },
+    "hardware_ctf": {
+      "group": "keep",
+      "description": "RHme board metrology, Intel HEX, Inspector trace files, Google CTF hardware inventories",
+      "target_tokens": 30500,
+      "rows": 56,
+      "tokens": 30114,
+      "pool_rows": 56,
+      "pool_tokens": 30114,
+      "tokens_by_format": {
+        "raw": 20063,
+        "chat": 10051
+      },
+      "subdomains": {
+        "google_ctf": {
+          "rows": 9,
+          "tokens": 2742
+        },
+        "intel_hex": {
+          "rows": 17,
+          "tokens": 4429
+        },
+        "kicad_metrology": {
+          "rows": 2,
+          "tokens": 1376
+        },
+        "pcb_metrology": {
+          "rows": 9,
+          "tokens": 7283
+        },
+        "riscurino_assembly": {
+          "rows": 5,
+          "tokens": 3890
+        },
+        "riscurino_routing": {
+          "rows": 6,
+          "tokens": 3429
+        },
+        "trs_reader": {
+          "rows": 2,
+          "tokens": 667
+        },
+        "trs_statistics": {
+          "rows": 6,
+          "tokens": 6298
+        }
+      },
+      "file": "data/hardware_ctf.jsonl"
+    },
+    "protected_formats": {
+      "group": "protected",
+      "description": "Chat turns, reasoning blocks, tool-call JSON, refusals, multi-turn structure",
+      "target_tokens": 40000,
+      "rows": 56,
+      "tokens": 39849,
+      "pool_rows": 64,
+      "pool_tokens": 45341,
+      "tokens_by_format": {
+        "chat": 39849
+      },
+      "subdomains": {
+        "escaping": {
+          "rows": 1,
+          "tokens": 145
+        },
+        "multilingual": {
+          "rows": 3,
+          "tokens": 556
+        },
+        "pico_board": {
+          "rows": 4,
+          "tokens": 4707
+        },
+        "rea_bytes": {
+          "rows": 1,
+          "tokens": 1011
+        },
+        "rea_inventory": {
+          "rows": 1,
+          "tokens": 1004
+        },
+        "refusal": {
+          "rows": 3,
+          "tokens": 870
+        },
+        "riscv_decoder": {
+          "rows": 25,
+          "tokens": 16935
+        },
+        "tool_error": {
+          "rows": 1,
+          "tokens": 626
+        },
+        "zephyr_binding": {
+          "rows": 17,
+          "tokens": 13995
+        }
+      },
+      "file": "data/protected_formats.jsonl"
+    },
+    "contrast_biomed": {
+      "group": "contrast",
+      "description": "Biology and medicine",
+      "target_tokens": 25000,
+      "rows": 36,
+      "tokens": 24997,
+      "pool_rows": 56,
+      "pool_tokens": 39427,
+      "tokens_by_format": {
+        "chat": 24997
+      },
+      "subdomains": {
+        "se_biology_cell_biology": {
+          "rows": 8,
+          "tokens": 5661
+        },
+        "se_biology_genetics": {
+          "rows": 7,
+          "tokens": 5280
+        },
+        "se_biology_human_biology": {
+          "rows": 7,
+          "tokens": 4488
+        },
+        "se_medicalsciences_cardiology": {
+          "rows": 7,
+          "tokens": 4362
+        },
+        "se_medicalsciences_pharmacology": {
+          "rows": 7,
+          "tokens": 5206
+        }
+      },
+      "file": "data/contrast_biomed.jsonl"
+    },
+    "contrast_finance": {
+      "group": "contrast",
+      "description": "Finance and economics",
+      "target_tokens": 25000,
+      "rows": 35,
+      "tokens": 24811,
+      "pool_rows": 60,
+      "pool_tokens": 41386,
+      "tokens_by_format": {
+        "chat": 24811
+      },
+      "subdomains": {
+        "se_economics_macroeconomics": {
+          "rows": 6,
+          "tokens": 3749
+        },
+        "se_economics_monetary_policy": {
+          "rows": 6,
+          "tokens": 4298
+        },
+        "se_money_investing": {
+          "rows": 6,
+          "tokens": 5155
+        },
+        "se_money_mortgage": {
+          "rows": 6,
+          "tokens": 4186
+        },
+        "se_money_retirement": {
+          "rows": 5,
+          "tokens": 3449
+        },
+        "se_money_taxes": {
+          "rows": 6,
+          "tokens": 3974
+        }
+      },
+      "file": "data/contrast_finance.jsonl"
+    },
+    "contrast_law": {
+      "group": "contrast",
+      "description": "Law and legal writing",
+      "target_tokens": 20000,
+      "rows": 30,
+      "tokens": 19989,
+      "pool_rows": 40,
+      "pool_tokens": 25641,
+      "tokens_by_format": {
+        "chat": 19989
+      },
+      "subdomains": {
+        "se_law_contract_law": {
+          "rows": 8,
+          "tokens": 6086
+        },
+        "se_law_copyright": {
+          "rows": 8,
+          "tokens": 4772
+        },
+        "se_law_criminal_law": {
+          "rows": 7,
+          "tokens": 5851
+        },
+        "se_law_tenant": {
+          "rows": 7,
+          "tokens": 3280
+        }
+      },
+      "file": "data/contrast_law.jsonl"
+    },
+    "contrast_sports_ent": {
+      "group": "contrast",
+      "description": "Sports and entertainment",
+      "target_tokens": 20000,
+      "rows": 41,
+      "tokens": 19922,
+      "pool_rows": 61,
+      "pool_tokens": 30477,
+      "tokens_by_format": {
+        "chat": 19922
+      },
+      "subdomains": {
+        "se_movies_plot_explanation": {
+          "rows": 7,
+          "tokens": 3870
+        },
+        "se_music_guitar": {
+          "rows": 7,
+          "tokens": 3746
+        },
+        "se_music_theory": {
+          "rows": 7,
+          "tokens": 3549
+        },
+        "se_sports_basketball": {
+          "rows": 7,
+          "tokens": 2752
+        },
+        "se_sports_football": {
+          "rows": 7,
+          "tokens": 3648
+        },
+        "se_sports_tennis": {
+          "rows": 6,
+          "tokens": 2357
+        }
+      },
+      "file": "data/contrast_sports_ent.jsonl"
+    },
+    "contrast_fiction": {
+      "group": "contrast",
+      "description": "Creative fiction and roleplay",
+      "target_tokens": 25000,
+      "rows": 20,
+      "tokens": 24848,
+      "pool_rows": 28,
+      "pool_tokens": 34342,
+      "tokens_by_format": {
+        "chat": 11139,
+        "raw": 13709
+      },
+      "subdomains": {
+        "gutenberg": {
+          "rows": 8,
+          "tokens": 13709
+        },
+        "se_worldbuilding_fantasy_races": {
+          "rows": 6,
+          "tokens": 6584
+        },
+        "se_worldbuilding_magic": {
+          "rows": 6,
+          "tokens": 4555
+        }
+      },
+      "file": "data/contrast_fiction.jsonl"
+    },
+    "contrast_lang": {
+      "group": "contrast",
+      "description": "es, ja, hi, pt, it and others (~8k each)",
+      "target_tokens": 40000,
+      "rows": 26,
+      "tokens": 39649,
+      "pool_rows": 51,
+      "pool_tokens": 79708,
+      "tokens_by_format": {
+        "raw": 39649
+      },
+      "subdomains": {
+        "wiki_es": {
+          "rows": 4,
+          "tokens": 6265
+        },
+        "wiki_hi": {
+          "rows": 4,
+          "tokens": 4412
+        },
+        "wiki_id": {
+          "rows": 3,
+          "tokens": 3273
+        },
+        "wiki_it": {
+          "rows": 3,
+          "tokens": 4953
+        },
+        "wiki_ja": {
+          "rows": 3,
+          "tokens": 6000
+        },
+        "wiki_pt": {
+          "rows": 3,
+          "tokens": 4970
+        },
+        "wiki_tr": {
+          "rows": 3,
+          "tokens": 4910
+        },
+        "wiki_vi": {
+          "rows": 3,
+          "tokens": 4866
+        }
+      },
+      "file": "data/contrast_lang.jsonl"
+    }
+  },
+  "totals": {
+    "rows": 1158,
+    "tokens": 930570
+  },
+  "dropped_oversize": {
+    "ghidra": 1,
+    "rea": 11,
+    "python": 2,
+    "cpp": 1,
+    "lowlevel": 1,
+    "cuda_gpu": 1,
+    "physics_sim": 2,
+    "linux_hpc": 1,
+    "lang_keep": 2
+  }
+}

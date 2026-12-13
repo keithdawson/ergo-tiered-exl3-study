@@ -1,0 +1,781 @@
+{
+  "tokenizer": {
+    "exact": true,
+    "sha256": "c93b11a3d64e1cd925d2264178fce1741f31bf44d20ee1f2259ea2bdd01f8282",
+    "vocab_size": 262144
+  },
+  "max_tokens_per_row": 8192,
+  "groups": {
+    "keep": {
+      "rows": 191,
+      "tokens": 433382
+    },
+    "contrast": {
+      "rows": 187,
+      "tokens": 358455
+    },
+    "protected": {
+      "rows": 35,
+      "tokens": 85774
+    }
+  },
+  "domains": {
+    "agentic_coding": {
+      "group": "keep",
+      "rows": 10,
+      "file": "data/agentic_coding.jsonl",
+      "tokens": 63792,
+      "sha256": "c188ea98d7346ab4979e8ff2bccf6c60b015d37a5141f98dad6bb024d83744b0",
+      "bucket": "agentic"
+    },
+    "agentic_tool_use": {
+      "group": "keep",
+      "rows": 10,
+      "file": "data/agentic_tool_use.jsonl",
+      "tokens": 55102,
+      "sha256": "19efc6bbfb04d435557ec3b94720e2616b9b6b11cfc6c4897e03ad29c2eafc73",
+      "bucket": "agentic"
+    },
+    "chemistry": {
+      "group": "keep",
+      "rows": 4,
+      "file": "data/chemistry.jsonl",
+      "tokens": 2084,
+      "sha256": "a0a246c874ac637ebdf39266e5874b9fb97d603dad22b160e154ac86e4d6c3f7",
+      "bucket": "work"
+    },
+    "codex": {
+      "group": "keep",
+      "rows": 4,
+      "file": "data/codex.jsonl",
+      "tokens": 4342,
+      "sha256": "c6af1347181eaf08f039fd650fac6c3a845e1392a4e0ab33209fcc063178bd26",
+      "bucket": "agentic"
+    },
+    "contrast_accounting": {
+      "group": "contrast",
+      "rows": 1,
+      "file": "data/contrast_accounting.jsonl",
+      "tokens": 3528,
+      "sha256": "eadcb1b35f53f19e820267a32f5362537c6e62b22cf5891c406e4e7fbd4dc86b",
+      "bucket": "subjects"
+    },
+    "contrast_architecture": {
+      "group": "contrast",
+      "rows": 3,
+      "file": "data/contrast_architecture.jsonl",
+      "tokens": 6998,
+      "sha256": "1334d3100b6d1fc3dc8d939b161450b5cd15cb8f401dbadb78346a46cb7eca70",
+      "bucket": "subjects"
+    },
+    "contrast_astrology": {
+      "group": "contrast",
+      "rows": 2,
+      "file": "data/contrast_astrology.jsonl",
+      "tokens": 5732,
+      "sha256": "e246f6a44c82626b4eccab6b4fb4860bbef7eeab8179c2615ec55254a3e1eea1",
+      "bucket": "subjects"
+    },
+    "contrast_beauty": {
+      "group": "contrast",
+      "rows": 4,
+      "file": "data/contrast_beauty.jsonl",
+      "tokens": 7208,
+      "sha256": "588157423e95cbff5980457d0a9feb0262d13386ee744999fb70fab7a1e38379",
+      "bucket": "subjects"
+    },
+    "contrast_board_games": {
+      "group": "contrast",
+      "rows": 4,
+      "file": "data/contrast_board_games.jsonl",
+      "tokens": 5612,
+      "sha256": "c8b37355e4a14d70d466cd0515f834643f3721a953ac7e88296eaaa19253af3f",
+      "bucket": "subjects"
+    },
+    "contrast_cooking": {
+      "group": "contrast",
+      "rows": 4,
+      "file": "data/contrast_cooking.jsonl",
+      "tokens": 8193,
+      "sha256": "5c73031c3907f00ba06d01d11c068b8c6bf34fb04ead33c81815f485c02caefa",
+      "bucket": "subjects"
+    },
+    "contrast_crafts": {
+      "group": "contrast",
+      "rows": 5,
+      "file": "data/contrast_crafts.jsonl",
+      "tokens": 14275,
+      "sha256": "1dff203d9b15ad1196d9437a3e1b1ceb8736a0c00520fdb5413052d86fe8ce2e",
+      "bucket": "subjects"
+    },
+    "contrast_dance": {
+      "group": "contrast",
+      "rows": 2,
+      "file": "data/contrast_dance.jsonl",
+      "tokens": 4206,
+      "sha256": "96c3ac695754ed72192afae685206347980466362534e7be5772ba3aaeac6849",
+      "bucket": "subjects"
+    },
+    "contrast_dating": {
+      "group": "contrast",
+      "rows": 2,
+      "file": "data/contrast_dating.jsonl",
+      "tokens": 8676,
+      "sha256": "867f04d3bc18e274c516e6820d6722ff76b41856a4c207b44d73bdaec179b993",
+      "bucket": "subjects"
+    },
+    "contrast_economics": {
+      "group": "contrast",
+      "rows": 7,
+      "file": "data/contrast_economics.jsonl",
+      "tokens": 15661,
+      "sha256": "3bdadce70a7021c8e7b1bee408f21e408f0ede4189390ffb397f994a88c2ca39",
+      "bucket": "subjects"
+    },
+    "contrast_education": {
+      "group": "contrast",
+      "rows": 2,
+      "file": "data/contrast_education.jsonl",
+      "tokens": 4869,
+      "sha256": "17029685397c1a8c131f6bd1d0debd462c613d36ac8a72be1fb2a9105f6bcf93",
+      "bucket": "subjects"
+    },
+    "contrast_fashion": {
+      "group": "contrast",
+      "rows": 7,
+      "file": "data/contrast_fashion.jsonl",
+      "tokens": 15061,
+      "sha256": "5889c4da9718b6e00dd6b052594fd192de2d0630a99e0a824e1e4238a9a5569d",
+      "bucket": "subjects"
+    },
+    "contrast_fiction": {
+      "group": "contrast",
+      "rows": 3,
+      "file": "data/contrast_fiction.jsonl",
+      "tokens": 14367,
+      "sha256": "e7125a727ff3fca601af2ff83ca743c81da23bb566b27c63d3dd214a82c09dc1",
+      "bucket": "subjects"
+    },
+    "contrast_finance": {
+      "group": "contrast",
+      "rows": 5,
+      "file": "data/contrast_finance.jsonl",
+      "tokens": 7826,
+      "sha256": "80d03491b4c97bb221528d5a6531503965cbe07b8db8f52be43069302676a2e7",
+      "bucket": "subjects"
+    },
+    "contrast_gardening": {
+      "group": "contrast",
+      "rows": 5,
+      "file": "data/contrast_gardening.jsonl",
+      "tokens": 9271,
+      "sha256": "85fd702a9ed41a9e619099534d4c84d9f241c463f612a4624e8c3bb5ac4be3cc",
+      "bucket": "subjects"
+    },
+    "contrast_geography": {
+      "group": "contrast",
+      "rows": 1,
+      "file": "data/contrast_geography.jsonl",
+      "tokens": 6993,
+      "sha256": "78ca963872176a6f6e564f376ca3b85108e5385bfed9d35a420daa598d25b087",
+      "bucket": "subjects"
+    },
+    "contrast_insurance": {
+      "group": "contrast",
+      "rows": 4,
+      "file": "data/contrast_insurance.jsonl",
+      "tokens": 9714,
+      "sha256": "cf86a104d7eba6026d17987a63c6028c8b55e92f649a863f6255416451c96486",
+      "bucket": "subjects"
+    },
+    "contrast_lang_cs": {
+      "group": "contrast",
+      "rows": 4,
+      "file": "data/contrast_lang_cs.jsonl",
+      "tokens": 3840,
+      "sha256": "0ad126b2da3df508b55bee3077ff410bbee0b910f474cbbd94a6eafff84fa0cd",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_da": {
+      "group": "contrast",
+      "rows": 4,
+      "file": "data/contrast_lang_da.jsonl",
+      "tokens": 3110,
+      "sha256": "9d42019d140f81efa5069bc2e44cc219c4278f00fcac29a783060779b428f78f",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_el": {
+      "group": "contrast",
+      "rows": 3,
+      "file": "data/contrast_lang_el.jsonl",
+      "tokens": 4761,
+      "sha256": "2882d00a277fe5f06e5026ff37801b4fef2f96f74727a712060eaea43d00ae0f",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_es": {
+      "group": "contrast",
+      "rows": 5,
+      "file": "data/contrast_lang_es.jsonl",
+      "tokens": 5331,
+      "sha256": "71d2f9cb152ab81f9f65eb861c838f0cf91ae1e1fab1a22e4af9b7fbbeac5e74",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_fi": {
+      "group": "contrast",
+      "rows": 3,
+      "file": "data/contrast_lang_fi.jsonl",
+      "tokens": 3050,
+      "sha256": "55d645f0675852d575bc3c04d325c0d47db549a230c19a3aa393720e0ec83294",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_hi": {
+      "group": "contrast",
+      "rows": 3,
+      "file": "data/contrast_lang_hi.jsonl",
+      "tokens": 4010,
+      "sha256": "41d220e69cec6f565e7209ba6fb380bfbf5e1cb0fe02c86cb080acc63b22dfa5",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_hu": {
+      "group": "contrast",
+      "rows": 1,
+      "file": "data/contrast_lang_hu.jsonl",
+      "tokens": 3700,
+      "sha256": "b0ec25197146a83df99607f85fd35ce9beb8a9f568fad6e292bc1a264bb34a4b",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_id": {
+      "group": "contrast",
+      "rows": 5,
+      "file": "data/contrast_lang_id.jsonl",
+      "tokens": 2986,
+      "sha256": "c66653e572c46d8b726b061a70f463c250d460e7121b001876c9aff88e3ed8f5",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_it": {
+      "group": "contrast",
+      "rows": 1,
+      "file": "data/contrast_lang_it.jsonl",
+      "tokens": 3267,
+      "sha256": "3f47ec5cb500f1c5c41c6d4b45465e5288c86e0c88aa73ae19e37c716cdf9e5b",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_nl": {
+      "group": "contrast",
+      "rows": 4,
+      "file": "data/contrast_lang_nl.jsonl",
+      "tokens": 4362,
+      "sha256": "aff678262fa31f0e30a6b4ebce475d4f60cc42fe5b6c1ec7db1ce8743855003c",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_no": {
+      "group": "contrast",
+      "rows": 5,
+      "file": "data/contrast_lang_no.jsonl",
+      "tokens": 3116,
+      "sha256": "029bf47a914dc1174602e8ec9b9ec974ddc499bc75ebe22394545ed0c4032a69",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_pl": {
+      "group": "contrast",
+      "rows": 6,
+      "file": "data/contrast_lang_pl.jsonl",
+      "tokens": 4241,
+      "sha256": "49e851b9caf0500f44b623e2d92aa42a829d44decb91c20245245e2751570971",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_pt": {
+      "group": "contrast",
+      "rows": 2,
+      "file": "data/contrast_lang_pt.jsonl",
+      "tokens": 3199,
+      "sha256": "7c5dc5f6057d631c26ccbf6729604d429d1f4393ad6659138a5eb2e9955d9b0a",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_sv": {
+      "group": "contrast",
+      "rows": 5,
+      "file": "data/contrast_lang_sv.jsonl",
+      "tokens": 3906,
+      "sha256": "3834ba47be2cfb2157de362e71833b5bc44751a877db4068f5983f5e354096df",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_th": {
+      "group": "contrast",
+      "rows": 2,
+      "file": "data/contrast_lang_th.jsonl",
+      "tokens": 6569,
+      "sha256": "5444f1ab18a51d994ed9c7118f50d0f9a761593990544eadabf3a282b1b33ffe",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_tr": {
+      "group": "contrast",
+      "rows": 4,
+      "file": "data/contrast_lang_tr.jsonl",
+      "tokens": 3190,
+      "sha256": "588df645c85844dfb56c4bc0045e56f3890b41a552478fd0e65838833eed4d0a",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_uk": {
+      "group": "contrast",
+      "rows": 2,
+      "file": "data/contrast_lang_uk.jsonl",
+      "tokens": 3080,
+      "sha256": "648f7b1a9b7434ffd0c0f40bad6be90ecd8a9aa636d61a32d8eb32661a59eba4",
+      "bucket": "negative_languages"
+    },
+    "contrast_lang_vi": {
+      "group": "contrast",
+      "rows": 3,
+      "file": "data/contrast_lang_vi.jsonl",
+      "tokens": 4243,
+      "sha256": "0794d7b8515e23140588fb56d93fe68a243eeb48c62d9e8e7e0894284d3b5d65",
+      "bucket": "negative_languages"
+    },
+    "contrast_law": {
+      "group": "contrast",
+      "rows": 2,
+      "file": "data/contrast_law.jsonl",
+      "tokens": 5845,
+      "sha256": "d23861e76e6389ea84655f4a6ac81a4a9976ff5471396d5518576a3432f405f3",
+      "bucket": "subjects"
+    },
+    "contrast_linguistics": {
+      "group": "contrast",
+      "rows": 2,
+      "file": "data/contrast_linguistics.jsonl",
+      "tokens": 8539,
+      "sha256": "349b6b2770f39a885dae2c6aff4ed4a26026d2121b6f802b70cb9c449561db0d",
+      "bucket": "subjects"
+    },
+    "contrast_literary_history": {
+      "group": "contrast",
+      "rows": 3,
+      "file": "data/contrast_literary_history.jsonl",
+      "tokens": 10298,
+      "sha256": "350255c476f93a9d8a7102f1d29035e98bbb7e90142dd3ff28e3839ee6348eee",
+      "bucket": "subjects"
+    },
+    "contrast_marketing": {
+      "group": "contrast",
+      "rows": 5,
+      "file": "data/contrast_marketing.jsonl",
+      "tokens": 5539,
+      "sha256": "a49f1617fbfc45d5a7c93d2fc2512031e965fa6115c8e8ce2c2b17c4730911f7",
+      "bucket": "subjects"
+    },
+    "contrast_medicine": {
+      "group": "contrast",
+      "rows": 3,
+      "file": "data/contrast_medicine.jsonl",
+      "tokens": 7130,
+      "sha256": "657773f3339f8ebccd9654a0d7c0fb4cb7ef051c34285675e1aa9f749bf1c4ff",
+      "bucket": "subjects"
+    },
+    "contrast_movies": {
+      "group": "contrast",
+      "rows": 6,
+      "file": "data/contrast_movies.jsonl",
+      "tokens": 14467,
+      "sha256": "199c7af8aa41118e4005face7bf9589f9c74b5af13f5c7f950f8a49bce59e025",
+      "bucket": "subjects"
+    },
+    "contrast_music": {
+      "group": "contrast",
+      "rows": 5,
+      "file": "data/contrast_music.jsonl",
+      "tokens": 15161,
+      "sha256": "fd85a9538cd689d5be9e7614a8a332d2a8763592250992a2ec8be175659993bc",
+      "bucket": "subjects"
+    },
+    "contrast_philosophy": {
+      "group": "contrast",
+      "rows": 2,
+      "file": "data/contrast_philosophy.jsonl",
+      "tokens": 5685,
+      "sha256": "13185190956a3ff1a889c8fbf5d8506ac3d5d9c2abac571ae226cd469e27f998",
+      "bucket": "subjects"
+    },
+    "contrast_photography": {
+      "group": "contrast",
+      "rows": 7,
+      "file": "data/contrast_photography.jsonl",
+      "tokens": 9215,
+      "sha256": "5bba9e140f488d1ff62aa6abc45e49f6e30e67341c6e15d4ad1fd1d3db3ce58c",
+      "bucket": "subjects"
+    },
+    "contrast_politics": {
+      "group": "contrast",
+      "rows": 3,
+      "file": "data/contrast_politics.jsonl",
+      "tokens": 5576,
+      "sha256": "4c6947e98a8ac85fb9fc56bf13f7b50dbcd71e1f9921313a2f9100ada6841da6",
+      "bucket": "subjects"
+    },
+    "contrast_psychology": {
+      "group": "contrast",
+      "rows": 4,
+      "file": "data/contrast_psychology.jsonl",
+      "tokens": 6463,
+      "sha256": "a758af49a46008019a80d0f3d3fe7f254b21c50ad6bd8f78b1a65665b721d348",
+      "bucket": "subjects"
+    },
+    "contrast_religion": {
+      "group": "contrast",
+      "rows": 5,
+      "file": "data/contrast_religion.jsonl",
+      "tokens": 5011,
+      "sha256": "d50eeb204af3a9fc2db4f6aaab925dbf813f10bbcd1f89f996982cb4b4bae6be",
+      "bucket": "subjects"
+    },
+    "contrast_sports": {
+      "group": "contrast",
+      "rows": 5,
+      "file": "data/contrast_sports.jsonl",
+      "tokens": 8567,
+      "sha256": "28308d43ac1e4b92bd39fa26945d1d95c3027f96fe8ea046e3fd0666fb5775bd",
+      "bucket": "subjects"
+    },
+    "contrast_travel": {
+      "group": "contrast",
+      "rows": 2,
+      "file": "data/contrast_travel.jsonl",
+      "tokens": 2869,
+      "sha256": "c985af5fffd91310ec19ea62986d1bdae5a90d7be4e79336bb8560a37712c961",
+      "bucket": "subjects"
+    },
+    "contrast_tv": {
+      "group": "contrast",
+      "rows": 4,
+      "file": "data/contrast_tv.jsonl",
+      "tokens": 12214,
+      "sha256": "63200281a6fe0c01da78573cd24bd80243061340e0a630a700e73adf11524e85",
+      "bucket": "subjects"
+    },
+    "contrast_urban_planning": {
+      "group": "contrast",
+      "rows": 3,
+      "file": "data/contrast_urban_planning.jsonl",
+      "tokens": 7689,
+      "sha256": "ab1f84f6df0102796cd6199eb73ec44665c3c2ce8105b4252abd21e640f30aec",
+      "bucket": "subjects"
+    },
+    "contrast_visual_art": {
+      "group": "contrast",
+      "rows": 3,
+      "file": "data/contrast_visual_art.jsonl",
+      "tokens": 10036,
+      "sha256": "79949d0852f29339ecd15328125e314c3d62894615fd9550af435a8c1c5d2749",
+      "bucket": "subjects"
+    },
+    "cpp": {
+      "group": "keep",
+      "rows": 7,
+      "file": "data/cpp.jsonl",
+      "tokens": 5852,
+      "sha256": "4e48ea260b08c547898268946737091d3484eb0e3a1a7927262a3ddb3c61c9ac",
+      "bucket": "work"
+    },
+    "cuda_gpu": {
+      "group": "keep",
+      "rows": 4,
+      "file": "data/cuda_gpu.jsonl",
+      "tokens": 7807,
+      "sha256": "08b0f7d676ecfd1a7d4003437409b2c07f618429ed5bae6004b5c95c349e30b2",
+      "bucket": "work"
+    },
+    "cuda_kernels": {
+      "group": "keep",
+      "rows": 7,
+      "file": "data/cuda_kernels.jsonl",
+      "tokens": 31667,
+      "sha256": "2bcc51e496808adda5f458339e9a5ca3833573072b16f2023602e308dafd7838",
+      "bucket": "work"
+    },
+    "dsp_rf": {
+      "group": "keep",
+      "rows": 11,
+      "file": "data/dsp_rf.jsonl",
+      "tokens": 7458,
+      "sha256": "b6d37d682bd15d53ada8197383d0dbfc78bc77b017a4aff02334b5b7e2b46275",
+      "bucket": "work"
+    },
+    "embedded": {
+      "group": "keep",
+      "rows": 9,
+      "file": "data/embedded.jsonl",
+      "tokens": 6562,
+      "sha256": "11ca1b5b0ab27509a43d5ec11bf334137b327ecf8f77497827238a09229e1f4e",
+      "bucket": "work"
+    },
+    "engineering": {
+      "group": "keep",
+      "rows": 8,
+      "file": "data/engineering.jsonl",
+      "tokens": 5709,
+      "sha256": "3546ddb7222d693ce6264a81c7a9f4080a13db428dd9655ffe00461e968ae16a",
+      "bucket": "work"
+    },
+    "fpga": {
+      "group": "keep",
+      "rows": 3,
+      "file": "data/fpga.jsonl",
+      "tokens": 16604,
+      "sha256": "a76737d7bd9fb6145d92c0bfc3c82ea108b9a8b51e195796a4cc5a75956822d3",
+      "bucket": "work"
+    },
+    "ghidra": {
+      "group": "keep",
+      "rows": 6,
+      "file": "data/ghidra.jsonl",
+      "tokens": 6979,
+      "sha256": "5c44da1f3dcb739dff474ff5132d985ef4dc96b37b52365310d3064d98669cc7",
+      "bucket": "work"
+    },
+    "hardware_ctf": {
+      "group": "keep",
+      "rows": 9,
+      "file": "data/hardware_ctf.jsonl",
+      "tokens": 2415,
+      "sha256": "3f5156c94011114926452a670c522bfb12fb00bb9949ad0c756a1dd2f9c21325",
+      "bucket": "work"
+    },
+    "hdl": {
+      "group": "keep",
+      "rows": 3,
+      "file": "data/hdl.jsonl",
+      "tokens": 7397,
+      "sha256": "e8bba12c1db9a969e3dfff82db5b4ce691f1459d93cbb58a237863227d360332",
+      "bucket": "work"
+    },
+    "lang_ar": {
+      "group": "protected",
+      "rows": 5,
+      "file": "data/lang_ar.jsonl",
+      "tokens": 8845,
+      "sha256": "e274624216105f1aac8838e0ab2c2e73c6828a76b905887591eba51900f231e3",
+      "bucket": "languages"
+    },
+    "lang_de": {
+      "group": "protected",
+      "rows": 2,
+      "file": "data/lang_de.jsonl",
+      "tokens": 7693,
+      "sha256": "2c83cf0c33b9cdd85d285f4a4d2651b0ceaf8a4937e14a947621489cd64b368d",
+      "bucket": "languages"
+    },
+    "lang_fa": {
+      "group": "protected",
+      "rows": 5,
+      "file": "data/lang_fa.jsonl",
+      "tokens": 8302,
+      "sha256": "e510d4951bd2053bd7a5cae21528818f6315d0c2610c7b27c1e404d23143c657",
+      "bucket": "languages"
+    },
+    "lang_fr": {
+      "group": "protected",
+      "rows": 2,
+      "file": "data/lang_fr.jsonl",
+      "tokens": 9064,
+      "sha256": "4bb588d7693b23997057d402d24776197e2307832b4fcafb4becde6fd0972f68",
+      "bucket": "languages"
+    },
+    "lang_ja": {
+      "group": "protected",
+      "rows": 4,
+      "file": "data/lang_ja.jsonl",
+      "tokens": 9548,
+      "sha256": "e91fa3221107e873b74485336d6d5dfe742ccca769058a439361d0dcf427c711",
+      "bucket": "languages"
+    },
+    "lang_ko": {
+      "group": "protected",
+      "rows": 4,
+      "file": "data/lang_ko.jsonl",
+      "tokens": 16957,
+      "sha256": "f223f06cf82ccb674673c314e75b61f573603d842ff89d4d7fcf7b4f57c46b18",
+      "bucket": "languages"
+    },
+    "lang_ru": {
+      "group": "protected",
+      "rows": 2,
+      "file": "data/lang_ru.jsonl",
+      "tokens": 9688,
+      "sha256": "680ff63dac30150840b0625d0aa448b17f0ca9b5e3f5819f3c3e29b9cc94ba8a",
+      "bucket": "languages"
+    },
+    "lang_zh": {
+      "group": "protected",
+      "rows": 6,
+      "file": "data/lang_zh.jsonl",
+      "tokens": 12074,
+      "sha256": "1bbef73c15b914b7398fab4647369ebc5178db929d3f34b20e997ad50616306d",
+      "bucket": "languages"
+    },
+    "linux_drivers": {
+      "group": "keep",
+      "rows": 6,
+      "file": "data/linux_drivers.jsonl",
+      "tokens": 14516,
+      "sha256": "ba0687b7f25cb338a9d4f3778d25b637d8645f8db1c78e108745f11ef7175cb8",
+      "bucket": "work"
+    },
+    "linux_hpc": {
+      "group": "keep",
+      "rows": 6,
+      "file": "data/linux_hpc.jsonl",
+      "tokens": 6107,
+      "sha256": "c0919f4f10c69b3ac3bfe8ac417b137ab7a6903249ee561955c5aba37e9b4751",
+      "bucket": "work"
+    },
+    "lowlevel": {
+      "group": "keep",
+      "rows": 14,
+      "file": "data/lowlevel.jsonl",
+      "tokens": 10078,
+      "sha256": "168d3f9bfdbcd462a21875b70fb3bcd254e87043444756011e6dd7222e86b9d4",
+      "bucket": "work"
+    },
+    "nemotron_math": {
+      "group": "keep",
+      "rows": 7,
+      "file": "data/nemotron_math.jsonl",
+      "tokens": 43278,
+      "sha256": "0dd193b0c7c6669ff3651b7687a7f71777da678bdad0ed3757552bc42a88ed7a",
+      "bucket": "reason"
+    },
+    "nemotron_stem": {
+      "group": "keep",
+      "rows": 5,
+      "file": "data/nemotron_stem.jsonl",
+      "tokens": 20292,
+      "sha256": "b52f498a351f64c7dfe378e677852005d585c171594c450b85b9bf7edc1817e9",
+      "bucket": "reason"
+    },
+    "numerics": {
+      "group": "keep",
+      "rows": 6,
+      "file": "data/numerics.jsonl",
+      "tokens": 17082,
+      "sha256": "7427970f13b13b47a82d59d71e0afa85a91d83ef7142c177c9249256b1351d6d",
+      "bucket": "work"
+    },
+    "omp": {
+      "group": "keep",
+      "rows": 3,
+      "file": "data/omp.jsonl",
+      "tokens": 3987,
+      "sha256": "8d941159abb93979cbbef16e51d8235c9bf4eef4827281db2c37db086c4bc409",
+      "bucket": "agentic"
+    },
+    "pcb_design": {
+      "group": "keep",
+      "rows": 4,
+      "file": "data/pcb_design.jsonl",
+      "tokens": 18372,
+      "sha256": "565179b547718e1a9e1a56cbfffc556b8c02c1bf7904b5cdb647b9a81a564335",
+      "bucket": "work"
+    },
+    "physics_sim": {
+      "group": "keep",
+      "rows": 12,
+      "file": "data/physics_sim.jsonl",
+      "tokens": 8628,
+      "sha256": "c858d1e0c70116c0143dbc4d0b85cdc156e71df43cea61e0ef21a7c09f7587d5",
+      "bucket": "work"
+    },
+    "protected_formats": {
+      "group": "protected",
+      "rows": 5,
+      "file": "data/protected_formats.jsonl",
+      "tokens": 3603,
+      "sha256": "63fe161add459b28a26eea8aa80da48e51619dedad91d7b39748ec963990d4c5",
+      "bucket": "agentic"
+    },
+    "python": {
+      "group": "keep",
+      "rows": 8,
+      "file": "data/python.jsonl",
+      "tokens": 4638,
+      "sha256": "62ee18207ca33cec25612e80111062363ea8e499292c2bd8d05d8511b97f052e",
+      "bucket": "work"
+    },
+    "rea": {
+      "group": "keep",
+      "rows": 11,
+      "file": "data/rea.jsonl",
+      "tokens": 7961,
+      "sha256": "962997eb8201326b96cfb05a5bf67d1804ab26220052e3a98e20582ec8483ce5",
+      "bucket": "work"
+    },
+    "riscv": {
+      "group": "keep",
+      "rows": 3,
+      "file": "data/riscv.jsonl",
+      "tokens": 15583,
+      "sha256": "be8cc946d5c568ac144469c34117f951cdaa62f94ef3cbfa48c355974a393147",
+      "bucket": "work"
+    },
+    "rtos": {
+      "group": "keep",
+      "rows": 6,
+      "file": "data/rtos.jsonl",
+      "tokens": 28762,
+      "sha256": "ecffb60783ed971143a4baf7da1ae64ae27c09105e6681ffe28654279abd5729",
+      "bucket": "work"
+    },
+    "rust_embedded": {
+      "group": "keep",
+      "rows": 4,
+      "file": "data/rust_embedded.jsonl",
+      "tokens": 4341,
+      "sha256": "1a57df0e8e9b4de52e2009995835be0504fa7ebf467fd841035b6c73306a9e82",
+      "bucket": "work"
+    },
+    "tech_writing": {
+      "group": "keep",
+      "rows": 1,
+      "file": "data/tech_writing.jsonl",
+      "tokens": 5987,
+      "sha256": "73bb89654b15eb23a241427992f03c044ad2d22ff9e0341d3f8fc074065417d7",
+      "bucket": "work"
+    }
+  },
+  "totals": {
+    "rows": 413,
+    "tokens": 877611
+  },
+  "buckets": {
+    "work": {
+      "rows": 152,
+      "tokens": 242589,
+      "long_rows": 13
+    },
+    "agentic": {
+      "rows": 32,
+      "tokens": 130826,
+      "long_rows": 11
+    },
+    "reason": {
+      "rows": 12,
+      "tokens": 63570,
+      "long_rows": 4
+    },
+    "languages": {
+      "rows": 30,
+      "tokens": 82171,
+      "long_rows": 2
+    },
+    "subjects": {
+      "rows": 125,
+      "tokens": 288494,
+      "long_rows": 9
+    },
+    "negative_languages": {
+      "rows": 62,
+      "tokens": 69961,
+      "long_rows": 0
+    }
+  },
+  "longest": 8183
+}
