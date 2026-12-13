@@ -100,11 +100,32 @@ def show_ep4_schedules() -> None:
         )
 
 
+def show_cross_forward() -> None:
+    print("\n=== 5. Cross-Forward Equal-Byte L1 vs L40 A/B (1,472 MiB saved per arm) ===")
+    scores = json.loads((ROOT / "data/cross-forward/scores.json").read_text(encoding="utf-8"))
+    local = json.loads((ROOT / "data/cross-forward/local_sse.json").read_text(encoding="utf-8"))["arm_totals"]
+    overlaps = json.loads((ROOT / "data/cross-forward/overlaps.json").read_text(encoding="utf-8"))
+    for arm in ["baseline", "less_early", "middle", "more_early"]:
+        a = scores[arm]["assistant"]
+        t = scores[arm]["tool"]
+        if arm == "baseline":
+            desc = "L1=  0, L40= 0 (dSSE=   0.0/  0.0)"
+        else:
+            l1, l40 = local[arm]["L1"], local[arm]["L40"]
+            desc = f"L1={l1['count']:3d}, L40={l40['count']:2d} (dSSE={l1['delta_gated_sse']:6.1f}/{l40['delta_gated_sse']:5.1f})"
+        ov2 = overlaps["2"][arm]
+        print(
+            f"  {arm:10s} | {desc} | asst KL={a['kl']:.6f} NLL={a['nll']:.5f} acc={a['accuracy']:.2%} | "
+            f"tool KL={t['kl']:.6f} acc={t['accuracy']:.2%} | L2_ov={ov2:.4f}"
+        )
+
+
 def main() -> None:
     show_pilot_192()
     show_bitswap_48()
     show_early_splice()
     show_ep4_schedules()
+    show_cross_forward()
 
 
 if __name__ == "__main__":

@@ -77,7 +77,17 @@ To replace proxy assumptions with real weights, we fetched **192 real BF16 exper
 2. **Early `down-2` is benign in a full 64-layer forward pass (`data/early-splice/`):**
    - Splicing 48 real re-encoded BF16 `down` matrices across `L1, L3, L4` into the full 64-layer forward (`48,748` assistant tokens, `16,044` tool tokens, exact `0.0` repeat drift):
    - `candidate_d2` vs `control_d3`: assistant KL **`0.003530` vs `0.003582`** (`Δ = -0.000053`, 95% CI `[-0.000498, +0.000362]`), tool KL **`0.002826` vs `0.002581`** (`Δ = +0.000245`, CI spans zero), tool accuracy **`90.56%` vs `90.49%`**.
-3. **In-flight right now (`cross-forward`):** We are currently running a whole-layer equal-byte A/B test (`1,472 MiB` saved in every arm) comparing compressing **80 L1 + 72 L40** vs **160 L1 + 52 L40** vs **240 L1 + 32 L40** using real BF16 weights. We will push `data/cross-forward/` to this repo as soon as scoring finishes!
+3. **Whole-layer equal-byte cross-layer A/B (`data/cross-forward/` — L1 vs L40, `1,472 MiB` saved in every arm):**
+   - We spliced full-layer real BF16 re-encodes (`L1: 2/3 → 2/2`, `L40: 4/4 → 2/2`) across three equal-byte trade-offs on 38 engineering/tool sessions (`48,748` assistant / `16,044` tool tokens):
+
+   | Arm (`1,472 MiB` saved) | L1 → `2/2` | L40 → `2/2` | L1 ΔSSE | L40 ΔSSE | Asst KL ↓ | Asst NLL ↓ | Asst Acc ↑ | Tool KL ↓ | Tool Acc ↑ | L2 Overlap |
+   |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+   | `baseline` (HBP 3.25) | 0 | 0 | 0 | 0 | 0.000000 | 0.64213 | 82.25% | 0.000000 | 90.51% | 1.0000 |
+   | `less_early` | 80 | 72 | 205.0 | 910.8 | **0.003529** | 0.64274 | 82.23% | **0.002395** | 90.56% | 0.9955 |
+   | `middle` | 160 | 52 | 697.1 | 662.7 | 0.003724 | **0.64187** | **82.30%** | 0.003149 | **90.58%** | 0.9911 |
+   | `more_early` | 240 | 32 | 1379.1 | 419.4 | 0.003738 | 0.64204 | 82.26% | 0.002678 | 90.56% | 0.9855 |
+
+   - **Crucial real-world correction to the static proxy:** All three arms had tiny KL (`0.0035–0.0037` nats) and zero accuracy loss (`middle` actually posted the lowest NLL and highest assistant accuracy `+0.074%` vs `less_early`, 95% CI `[+0.010%, +0.139%]`). **However, pushing L1 all the way to 240/256 experts (`more_early`) did *not* beat `less_early` on KL** and raised long-context (`4097–8192`) tool disagreement (`0.453%` vs `0.298%`, `+0.155%`, 95% CI `[+0.016%, +0.372%]`). Why? Crossing `160 → 240` in L1 leaves the cold tail and hits L1's **hot body** (`L1 ΔSSE` jumps `6.7×`, dropping immediate `L2` routing overlap from `0.9955 → 0.9855` across all 62 remaining layers), while `32 → 72` cold contrast experts in L40 still sit deep in the cold tail. **Takeaway:** Cap early-layer demotions around **~128–160 experts** (protecting L1–15's hot body) while also taking the cold contrast tail (~48–64 experts) in mid/late layers!
 
 ---
 
@@ -141,7 +151,7 @@ Our local test box is a single 24 GB RTX 4090 + 47 GiB RAM, so we could only spl
 - **All 23 research, BF16-fetch, quantization, placement & plotting tools:** [`tools/`](tools/README.md) (including `fetch_ergo_bf16_experts.py` for HTTP range-request single-expert BF16 downloads, `pilot_codec.py`, `splice_probe.py`, `cross_forward.py`, `plan_tiered_exl3.py`, `check_290.py`, `ep4_replay.py`, and chart generators).
 - **[`AGENT_DATA_GUIDE.md`](AGENT_DATA_GUIDE.md)** — Complete file schemas, caveats, and Python loading snippets for your RunPod agent.
 - **Detailed technical notes:** [`ERGO_290_DECISION.md`](docs/ERGO_290_DECISION.md) · [`ERGO_OVERNIGHT_RESULTS.md`](docs/ERGO_OVERNIGHT_RESULTS.md) · [`HBP_V2_PER_EXPERT_NOTE.md`](docs/HBP_V2_PER_EXPERT_NOTE.md) · [`DENSE_6BIT_VS_5BIT_ROI.md`](docs/DENSE_6BIT_VS_5BIT_ROI.md) · [`ROUTING_METHODS.md`](docs/ROUTING_METHODS.md)
-- **Raw aggregate data:** [`data/routing/v2/`](data/routing/v2/) · [`data/pilot-192/`](data/pilot-192/) · [`data/early-splice/`](data/early-splice/) · [`data/check-290/`](data/check-290/) · [`data/ep4-replay/`](data/ep4-replay/)
+- **Raw aggregate data:** [`data/routing/v2/`](data/routing/v2/) · [`data/pilot-192/`](data/pilot-192/) · [`data/early-splice/`](data/early-splice/) · [`data/cross-forward/`](data/cross-forward/) · [`data/check-290/`](data/check-290/) · [`data/ep4-replay/`](data/ep4-replay/)
 - **Reproduce everything on CPU (Python 3.11 + NumPy):**
   ```bash
   python scripts/analyze_routes.py

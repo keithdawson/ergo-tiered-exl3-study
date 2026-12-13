@@ -44,6 +44,14 @@ python scripts/inspect_study.py                       # Prints pilot-192, bit-sw
 - `overlaps.json`: Per-layer top-8 routing overlap across layers `1..63`.
 - `design.json`: Panel metadata, SHA256 hashes of spliced matrices & probe code.
 
+### `data/cross-forward/` — Whole-Layer Equal-Byte L1 vs L40 A/B (`1,472 MiB` saved per arm)
+- Scope: Full-layer real BF16 splices (`L1: 2/3 -> 2/2`, `L40: 4/4 -> 2/2`) across three equal-byte allocations (`less_early`: 80 L1 / 72 L40; `middle`: 160 L1 / 52 L40; `more_early`: 240 L1 / 32 L40) on the 38-session (`48,748` assistant / `16,044` tool token) panel.
+- `plan.json`: Exact expert indices compressed in L1 and L40 for each arm.
+- `scores.json` & `paired.json`: Aggregate KL, NLL, accuracy, top-1 disagreement, and cluster-bootstrapped 95% CIs across overall and context-length bins (`1-512`, `513-2048`, `2049-4096`, `4097-8192`).
+- `overlaps.json`: Per-layer top-8 routing overlap (`L1..L63`), showing `L2` overlap drop from `0.9955` (`less_early`) to `0.9855` (`more_early`).
+- `local_sse.json`: Per-expert local BF16 `shipped` vs `converted` RMS/SSE for all 240 L1 + 72 L40 matrices plus arm totals.
+- `design.json`: Panel metadata and SHA256 hashes of spliced matrices & probe scripts.
+
 ### `data/depth-a/` — Synthetic Depth-Weighting Probe
 - Scope: Controlled synthetic perturbation injected across layer bands (`uniform`, `half_q1..q4`, `half_global`, `half_sliding`, `half_first4`, `half_sliding_matched`) on the same 36-group panel.
 - `scores.json`, `bands.json`: KL, disagreement, NLL, accuracy, and 95% CIs vs `uniform`.
@@ -106,9 +114,9 @@ Our local desktop is a single 24 GB RTX 4090 + 47 GiB RAM, so all full-model KL 
 2. **Ranking signal bake-off (`P_e` output energy vs `gate²` share vs hybrid):**
    - HawkBearPig's `3.08bpw-v2` (`4e6532c0`) ranked experts by gate-weighted **output energy** `P_e = sum_t g_{t,e}^2 * ||y_{t,e}||^2` (plus per-expert error), whereas our v2 routing pass only saved scalar gate sums (`mass`, `tool_mass`).
    - Test on real BF16 layers (`L16–47` and `L48–63`) whether `P_e × Δerr` beats `gate_mass × Δerr` on equal-byte `3/3 -> 2/2 + 4/4` bit swaps, and check whether tool-call protection still needs an explicit `tool_mass` floor so low-energy tool delimiters don't get demoted!
-3. **Contiguous early-layer compression drift (`L1–L15` at `2/2` or `2/3`):**
-   - Our `early-splice` proved 48 experts in `L1, L3, L4` are benign, and our in-flight `cross-forward` test compares full-layer `L1` vs `L40` at equal bytes (`1,472 MiB`).
-   - Full-BF16 RunPod testing can check whether compressing **all 15 early layers (`L1–15`) simultaneously** causes cumulative representation drift into `L16–47` or stays flat!
+3. **Contiguous early-layer compression drift (`L1–L15` at ~128–160 cold-tail experts/layer):**
+   - Our `early-splice` proved 48 experts in `L1, L3, L4` are benign, and `cross-forward` (`data/cross-forward/`) showed that pushing L1 all the way to `240/256` experts crosses into L1's hot body (`L1 ΔSSE` jumps `6.7×`, `L2` routing overlap drops `0.9955 -> 0.9855`, long-context tool disagreement rises `+0.155%`), whereas `middle` (`160` L1 / `52` L40) won on NLL & accuracy and `less_early` (`80` L1 / `72` L40) minimized KL vs HBP 3.25.
+   - Full-BF16 RunPod testing can check `KL(BF16 || arm)` directly (removing the 3.25 reference bias!) and verify whether compressing **~128–160 experts/layer across all 15 early layers (`L1–15`) simultaneously** stays flat or accumulates drift into `L16–47`.
 4. **Asymmetric `3/2` vs `2/3` in late layers + 2-bucket vs 3-bucket per layer:**
    - Our 192-expert pilot found **`2/3` beats `3/2` on 80/80 early experts (L1–7) and 30/32 mid-early (L16–19)**, while **`3/2` beats `2/3` on 65/80 late experts (L35–63, including 16/16 in L40)** — closely matching `3.08bpw-v2`'s `down` promotions in `L16–31` and `up` promotions in `L32–47`.
    - Test whether constraining each layer to **2 distinct `(u, d)` buckets** (simpler fused kernel dispatch) loses negligible KL vs allowing **3 buckets (`2/2`, `3/3`, `4/4`)** in `L32–63`.
@@ -121,4 +129,4 @@ Our local desktop is a single 24 GB RTX 4090 + 47 GiB RAM, so all full-model KL 
 
 - Local expert-output RMS reductions (`-41.5%` tool SSE on 48 late experts) do **not** automatically guarantee proportional end-to-end KL drops until validated by full-model BF16 teacher KL.
 - CPU/GPU microsecond stall estimates in `data/check-290/` and `data/ep4-replay/` are route-replayed simulations, **not** physical Blackwell/EPYC server benchmarks.
-- Our in-flight whole-layer equal-byte A/B (`L1` vs `L40`, `1,472 MiB` saved on real BF16 weights) is running locally at the time of initial publication and will be committed to `data/cross-forward/` once scoring completes.
+- `early-splice` and `cross-forward` measure KL against the shipped `Ergo-EXL3-3.25bpw` checkpoint (not a BF16 teacher), so small KL differences (`~0.0002` nats) can partially reflect divergence from 3.25's quantization noise; ground-truth NLL/accuracy and RunPod BF16 teacher KL are complementary checks.
