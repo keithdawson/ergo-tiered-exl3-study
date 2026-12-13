@@ -134,8 +134,11 @@ Our local test box is a single 24 GB RTX 4090 + 47 GiB RAM, so we could only spl
 
 ---
 
-## 4. Quick Links & Reproduction
+## 4. Related Repos, Tools & Reproduction
 
+- **Companion calibration & routing repo:** [`keithdawson/ergo-calibration`](https://github.com/keithdawson/ergo-calibration) — full 5.5M-token routing study, corpus recipes ([`RECIPES.md`](https://github.com/keithdawson/ergo-calibration/blob/main/RECIPES.md)), layer-streaming router pass, and unit tests.
+- **Runtime / Hyperflare integration branches:** [`hyperflare-inference@ergo-tiered-exl3`](https://github.com/keithdawson/hyperflare-inference/tree/ergo-tiered-exl3) · [`hyperflare-recipes@ergo-tiered-exl3`](https://github.com/keithdawson/hyperflare-recipes/tree/ergo-tiered-exl3) *(tracks mixed-width EXL3 / EP4+CPU integration separately)*.
+- **All 23 research, BF16-fetch, quantization, placement & plotting tools:** [`tools/`](tools/README.md) (including `fetch_ergo_bf16_experts.py` for HTTP range-request single-expert BF16 downloads, `pilot_codec.py`, `splice_probe.py`, `cross_forward.py`, `plan_tiered_exl3.py`, `check_290.py`, `ep4_replay.py`, and chart generators).
 - **[`AGENT_DATA_GUIDE.md`](AGENT_DATA_GUIDE.md)** — Complete file schemas, caveats, and Python loading snippets for your RunPod agent.
 - **Detailed technical notes:** [`ERGO_290_DECISION.md`](docs/ERGO_290_DECISION.md) · [`ERGO_OVERNIGHT_RESULTS.md`](docs/ERGO_OVERNIGHT_RESULTS.md) · [`HBP_V2_PER_EXPERT_NOTE.md`](docs/HBP_V2_PER_EXPERT_NOTE.md) · [`DENSE_6BIT_VS_5BIT_ROI.md`](docs/DENSE_6BIT_VS_5BIT_ROI.md) · [`ROUTING_METHODS.md`](docs/ROUTING_METHODS.md)
 - **Raw aggregate data:** [`data/routing/v2/`](data/routing/v2/) · [`data/pilot-192/`](data/pilot-192/) · [`data/early-splice/`](data/early-splice/) · [`data/check-290/`](data/check-290/) · [`data/ep4-replay/`](data/ep4-replay/)

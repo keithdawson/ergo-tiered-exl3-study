@@ -65,6 +65,11 @@ python scripts/inspect_study.py                       # Prints pilot-192, bit-sw
 ### `data/hbp-reference/`
 - `recipe-3.25bpw.json`: Copy of `HawkBearPig/Ergo-EXL3-3.25bpw` (`7bdc9cac`) `tools/recipe.json` used as the exact baseline layer weights and native `(u, d)` widths for offline reproduction.
 
+### `tools/` & Companion Repositories
+- [`tools/README.md`](tools/README.md): All 23 lab scripts (selective BF16 HTTP range-request fetcher `fetch_ergo_bf16_experts.py`, `exllamav3` pilot encoder `pilot_codec.py`, `splice_probe.py`, `cross_forward.py`, `plan_tiered_exl3.py`, `check_290.py`, `ep4_replay.py`, and plotting scripts), with Windows scratch paths parameterized via env vars for Linux/RunPod.
+- Companion routing & corpus repo: [`keithdawson/ergo-calibration`](https://github.com/keithdawson/ergo-calibration)
+- Runtime integration branches: [`hyperflare-inference@ergo-tiered-exl3`](https://github.com/keithdawson/hyperflare-inference/tree/ergo-tiered-exl3) · [`hyperflare-recipes@ergo-tiered-exl3`](https://github.com/keithdawson/hyperflare-recipes/tree/ergo-tiered-exl3)
+
 ---
 
 ## 3. Minimal Python Snippets for RunPod Agents
