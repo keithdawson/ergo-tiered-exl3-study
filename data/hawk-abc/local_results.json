@@ -1,0 +1,62 @@
+{
+  "A_cap160": {
+    "layers": {
+      "10": {
+        "n22": 160,
+        "gated_sse": 860.6124383507097,
+        "tool_sse": 87.93496303162283
+      },
+      "40": {
+        "n22": 32,
+        "gated_sse": 417.9702631071685,
+        "tool_sse": 35.86079972621657
+      }
+    },
+    "routed_GiB": 365.375,
+    "sha256_u_d_interleaved_i8": "beb946df428e3f6d2d558a935890a4932f3a782d5fc93a8b3f8e97f8e178dc3c",
+    "gated_sse": 1278.582701457878,
+    "tool_sse": 123.7957627578394,
+    "pct_change_gated_sse": 0.0,
+    "pct_change_tool_sse": 0.0
+  },
+  "B_split": {
+    "layers": {
+      "10": {
+        "n22": 128,
+        "gated_sse": 495.5846264958604,
+        "tool_sse": 64.10903966626297
+      },
+      "40": {
+        "n22": 48,
+        "gated_sse": 611.4265331360981,
+        "tool_sse": 99.88532656920174
+      }
+    },
+    "routed_GiB": 365.375,
+    "sha256_u_d_interleaved_i8": "a9ebfb7a4b74324ccf4209360cbfd129589c3c561670f32b9062de8a09849292",
+    "gated_sse": 1107.0111596319584,
+    "tool_sse": 163.99436623546472,
+    "pct_change_gated_sse": -13.41888495990824,
+    "pct_change_tool_sse": 32.471711940786705
+  },
+  "C_tool": {
+    "layers": {
+      "10": {
+        "n22": 128,
+        "gated_sse": 495.5846264958604,
+        "tool_sse": 64.10903966626297
+      },
+      "40": {
+        "n22": 48,
+        "gated_sse": 529.8684542161877,
+        "tool_sse": 49.03430324692778
+      }
+    },
+    "routed_GiB": 365.375,
+    "sha256_u_d_interleaved_i8": "69dbc368b942e84591fd99f945fefefa648b6ef0eb89b4b3ddd09be797e0a8b3",
+    "gated_sse": 1025.4530807120482,
+    "tool_sse": 113.14334291319075,
+    "pct_change_gated_sse": -19.79767288085502,
+    "pct_change_tool_sse": -8.604833967933267
+  }
+}
