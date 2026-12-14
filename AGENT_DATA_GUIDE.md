@@ -87,6 +87,12 @@ python scripts/inspect_study.py                       # Prints pilot-192, bit-sw
   - `{balanced,anti}_{72,76}_{density,minimax}`: `(63, 256)` bool — CPU-offloaded expert mask (`True` = CPU sidecar, `False` = GPU VRAM) under 72 or 76 GiB/GPU routed caps.
 - `replay.json`: Mean and p95 collision rates, busiest-GPU active experts, and CPU stall microseconds across `C1T1`, `C2T1`, `C1T9`, `C2T9`, `C8T9`.
 
+### `data/overnight-l40-bitswap/`, `data/overnight-early5-cascade/`, `data/overnight-bf16-midlate/` — Dec 14 Overnight GPU Validation Suite
+- `data/overnight-l40-bitswap/`: Whole-layer `L40` (all 256 experts) equal-byte `3.00 bpw` (`6,144 MiB`) bit-swap experiment comparing `uniform_33`, `three_bucket_64`, `three_bucket_96`, `two_bucket_128`, and `asym_43` against `fresh_44` (`plan.json`, `scores.json`, `paired.json`, `local_experts.csv`, `overlap_trajectory.csv`).
+- `data/overnight-early5-cascade/`: 5-layer simultaneous early cascade test (`L1, L3, L4, L5, L7` down-only → `2/2` at `64`, `96`, `128`/layer vs `fresh_native`; `plan.json`, `scores.json`, `paired.json`, `overlap_trajectory.csv`).
+- `data/overnight-bf16-midlate/`: 96 new BF16 experts across the 6 previously unmeasured blind-spot layers (`L24, L28, L32, L48, L52, L56`, all 7 widths `2/2..4/4` per expert; `plan.json`, `summary.csv`, `summary.json`, `experts/l{ll}e{eee}.json`). Combine with `data/pilot-192/` for the full 18-layer / 288-expert BF16 depth curve.
+- `data/placement-v2/dspark_ring_kv.csv`: 48-row TP4 KV layout sweep for the bounded 32K DSpark circular ring optimization (`docs/DSPARK_32K_RING_OPTIMIZATION.md`).
+
 ### `data/hbp-reference/`
 - `recipe-3.25bpw.json`: Copy of `HawkBearPig/Ergo-EXL3-3.25bpw` (`7bdc9cac`) `tools/recipe.json` used as the exact baseline layer weights and native `(u, d)` widths for offline reproduction.
 

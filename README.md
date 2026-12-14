@@ -148,6 +148,21 @@ Can we *sacrifice* cold experts to 2-bit specifically to **fund 4-bit promotions
 
 There is a crisp **U-shaped sweet spot**: trading ~10–15% of experts down to 2-bit to promote sensitive late-layer experts to 4-bit cuts measured local tool-call squared error by **41.5%** at identical bytes, while pushing too far starts hurting overall error again.
 
+#### End-to-End Validation Suite (Dec 14 Overnight GPU Runs — [`OVERNIGHT_GPU_EXPERIMENTS_REPORT.md`](docs/OVERNIGHT_GPU_EXPERIMENTS_REPORT.md))
+
+We validated three major follow-up questions end-to-end on the RTX 4090 (pristine `H.clone()`, exact `0.000000` repeat drift):
+
+1. **Whole-layer `L40` equal-byte (`3.00 bpw` / `6,144 MiB`) bit-swapping (`data/overnight-l40-bitswap/`):**
+   ![Whole-layer L40 equal-byte bit-swap](charts/overnight-l40-bitswap.png)
+   - **`three_bucket_64` (`64×2/2 + 128×3/3 + 64×4/4`) swept every metric vs `uniform_33` (`256×3/3`)**: Assistant `KL_fresh` **`0.000549` vs `0.000689` (`−20.4%`**, 95% CI `[−0.000293, −0.000047]`), Tool `KL_fresh` **`0.000227` vs `0.000301` (`−24.7%`)**, best NLL (`0.64187`), highest accuracy (`82.27%`), and ONLY arm improving local BF16 RMS (`8.19%` vs `8.47%`). Pure 2-bucket (`128×2/2 + 128×4/4`) and `asym_43` (`96/128×4-3/32`) also statistically beat `uniform_33` on Assistant KL (`−18.4%` / `−18.7%`), though forcing 128 experts to `2/2` hurt Tool KL (`0.000280`).
+2. **5-layer simultaneous early cascade stress test (`L1, L3, L4, L5, L7` down-only → `2/2`, `data/overnight-early5-cascade/`):**
+   ![5-layer simultaneous early cascade stress test](charts/overnight-early5-cascade.png)
+   - Zero runaway cascade through **`64–96` experts/layer (`1,536–2,304 MiB` saved, `≤18%` fit exposure)**: `early_64` (`0.003408` Asst / `0.001648` Tool `KL_fresh`, best Tool NLL `0.32424`) and `early_96` (`0.003274` Asst / `0.001432` Tool `KL_fresh`, best `4K–8K` Tool `0.000667`) matched/beat `shipped` vs `fresh_native`. Pushing to `early_128` (`3,072 MiB`) hit a statistically significant knee (`+0.000218` Asst KL vs `e96`, `+0.000120` `4K–8K` Tool KL vs `e96`, `+0.00148` Tool NLL vs `e64`).
+3. **Complete 18-layer / 288-expert BF16 depth map (`L24, L28, L32, L48, L52, L56` added in `data/overnight-bf16-midlate/`):**
+   ![Complete 18-layer 288-expert BF16 depth curve](charts/overnight-bf16-18layer.png)
+   - Pinpoints the exact `2/3 ↔ 3/2` & `3/4 ↔ 4/3` reversal to **`L24 → L28`**: `L24` still favors `down` (`10/16`), **`L28` already flipped to `up`** (`3/2` wins `12/16`, **`4/3` beats `3/4` on `11/16`** — `−11.4%` RMS over HBP 3.25's `3/4` at zero extra bytes!), and **`L48, L52, L56` are unanimous `48/48` (100%!) for `up > down`**.
+   - **High-ROI `4/3` goldmine in `L48–L56`:** `3/3 → 4/3` (`+4 MiB/expert`) yields **`5.78–6.67` KL-weighted `ΔRMS²`/bit (×10⁻³)** — capturing ~70% of full `4/4` MSE reduction for half the bytes!
+
 ---
 
 ### Choice 6: Target **~2.90 bpw** Routed + Support **K=4 on GPU** + Smart EP4/CPU Placement
@@ -190,8 +205,8 @@ Our local test box is a single 24 GB RTX 4090 + 47 GiB RAM, so we could only spl
 - **Runtime / Hyperflare integration branches:** [`hyperflare-inference@ergo-tiered-exl3`](https://github.com/keithdawson/hyperflare-inference/tree/ergo-tiered-exl3) · [`hyperflare-recipes@ergo-tiered-exl3`](https://github.com/keithdawson/hyperflare-recipes/tree/ergo-tiered-exl3) *(tracks mixed-width EXL3 / EP4+CPU integration separately)*.
 - **All 23 research, BF16-fetch, quantization, placement & plotting tools:** [`tools/`](tools/README.md) (including `fetch_ergo_bf16_experts.py` for HTTP range-request single-expert BF16 downloads, `pilot_codec.py`, `splice_probe.py`, `cross_forward.py`, `plan_tiered_exl3.py`, `check_290.py`, `ep4_replay.py`, and chart generators).
 - **[`AGENT_DATA_GUIDE.md`](AGENT_DATA_GUIDE.md)** — Complete file schemas, caveats, and Python loading snippets for your RunPod agent.
-- **Detailed technical notes:** [`DSPARK_32K_RING_OPTIMIZATION.md`](docs/DSPARK_32K_RING_OPTIMIZATION.md) · [`EXPERIMENTS_1_2_3_REPORT.md`](docs/EXPERIMENTS_1_2_3_REPORT.md) · [`ERGO_290_DECISION.md`](docs/ERGO_290_DECISION.md) · [`ERGO_OVERNIGHT_RESULTS.md`](docs/ERGO_OVERNIGHT_RESULTS.md) · [`HBP_V2_PER_EXPERT_NOTE.md`](docs/HBP_V2_PER_EXPERT_NOTE.md) · [`DENSE_6BIT_VS_5BIT_ROI.md`](docs/DENSE_6BIT_VS_5BIT_ROI.md) · [`ROUTING_METHODS.md`](docs/ROUTING_METHODS.md)
-- **Raw aggregate data:** [`data/routing/v2/`](data/routing/v2/) · [`data/pilot-192/`](data/pilot-192/) · [`data/early-splice/`](data/early-splice/) · [`data/cross-forward/`](data/cross-forward/) · [`data/l10-l40-union/`](data/l10-l40-union/) · [`data/energy-ranking/`](data/energy-ranking/) · [`data/placement-2m/`](data/placement-2m/) · [`data/placement-v2/`](data/placement-v2/) · [`data/check-290/`](data/check-290/) · [`data/ep4-replay/`](data/ep4-replay/)
+- **Detailed technical notes:** [`OVERNIGHT_GPU_EXPERIMENTS_REPORT.md`](docs/OVERNIGHT_GPU_EXPERIMENTS_REPORT.md) · [`DSPARK_32K_RING_OPTIMIZATION.md`](docs/DSPARK_32K_RING_OPTIMIZATION.md) · [`EXPERIMENTS_1_2_3_REPORT.md`](docs/EXPERIMENTS_1_2_3_REPORT.md) · [`ERGO_290_DECISION.md`](docs/ERGO_290_DECISION.md) · [`ERGO_OVERNIGHT_RESULTS.md`](docs/ERGO_OVERNIGHT_RESULTS.md) · [`HBP_V2_PER_EXPERT_NOTE.md`](docs/HBP_V2_PER_EXPERT_NOTE.md) · [`DENSE_6BIT_VS_5BIT_ROI.md`](docs/DENSE_6BIT_VS_5BIT_ROI.md) · [`ROUTING_METHODS.md`](docs/ROUTING_METHODS.md)
+- **Raw aggregate data:** [`data/routing/v2/`](data/routing/v2/) · [`data/pilot-192/`](data/pilot-192/) · [`data/overnight-bf16-midlate/`](data/overnight-bf16-midlate/) · [`data/overnight-l40-bitswap/`](data/overnight-l40-bitswap/) · [`data/overnight-early5-cascade/`](data/overnight-early5-cascade/) · [`data/early-splice/`](data/early-splice/) · [`data/cross-forward/`](data/cross-forward/) · [`data/l10-l40-union/`](data/l10-l40-union/) · [`data/energy-ranking/`](data/energy-ranking/) · [`data/placement-2m/`](data/placement-2m/) · [`data/placement-v2/`](data/placement-v2/) · [`data/check-290/`](data/check-290/) · [`data/ep4-replay/`](data/ep4-replay/)
 - **Reproduce everything on CPU (Python 3.11 + NumPy):**
   ```bash
   python scripts/analyze_routes.py
