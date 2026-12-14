@@ -25,7 +25,8 @@ This directory contains the actual Python scripts used to fetch selective BF16 e
 |---|---|
 | `splice_probe.py` / `splice_summary.py` | Splices real re-encoded BF16 matrices into the 64-layer forward pass (`early-splice` L1/L3/L4 `down-2` test) and computes cluster-bootstrapped paired KL / tool-call accuracy. Respects `ERGO_STATE_DIR`. |
 | `cross_plan.py` / `cross_encode.py` / `cross_forward.py` / `cross_summary.py` | Equal-byte cross-layer A/B suite (`1,472 MiB` saved across L1 vs L40: `less_early`, `middle`, `more_early`). Respects `ERGO_PILOT_STORE`, `ERGO_CROSS_TMP`, `ERGO_STATE_DIR`. |
-| `gemini_l10_plan_fetch.py` / `gemini_l10_capture.py` / `gemini_l10_encode.py` / `gemini_l10_forward.py` | Clean 224-expert same-width union L10 + L40 A/B (`1,536 MiB` saved) scoring **direct `KL(fresh_native || arm)`** + `KL(shipped || arm)` with CPU-staged per-profile VRAM swapping (`data/l10-l40-union/`). |
+| `gemini_l10_v2_fetch_stage.py` / `gemini_l10_v2_encode.py` / `gemini_l10_v2_forward.py` | Pristine-Hessian `v2` L10 + L40 224-expert same-width union runner (`H.clone()` verified width-order invariant) producing `data/l10-l40-union/`. |
+| `gemini_test2_cpu.py` | Dual-socket NUMA mirrored vs sharded true 63-layer step p95 simulator + 30% tool-weighted `P_e` vs `gate²` check (`data/placement-v2/`). |
 | `gemini_energy_ranking.py` | Zero-leak fit-only `P_e = Σ g² · mean(y_shipped²)` vs `gate²` ranking check on the 192-expert pilot (`data/energy-ranking/`). |
 | `kl_depth_probe.py` / `depth_summary.py` | Controlled synthetic depth-band perturbation probe across all 63 layers (`data/depth-a/`). Respects `ERGO_STATE_DIR`. |
 
@@ -49,6 +50,7 @@ This directory contains the actual Python scripts used to fetch selective BF16 e
 | `plot_pilot.py` | `charts/ergo-pilot.png` |
 | `plot_290.py` | `charts/check-290-trade.png` |
 | `plot_discord_cards.py` | `charts/discord-domain-routing.png`, `charts/discord-quant-physics.png` |
+| `plot_exp3.py` | `charts/exp3-l10-l40-union.png` |
 
 ---
 

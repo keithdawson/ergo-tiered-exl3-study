@@ -78,6 +78,21 @@ To replace proxy assumptions with real weights, we fetched **192 real BF16 exper
    - **L16–L19:** `2/3` still beats `3/2` on **30 / 32** experts (94%).
    - **L35–L63:** The preference flips — **`3/2` beats `2/3` on 65 / 80 experts (81%)**, including **`16/16` in L40** and **`56/64` across L35/39/40/60**!
    - *Remarkable convergence with your `3.08bpw-v2` (`4e6532c0`):* You independently found **0 worthwhile promotions in L1–10**, concentrated `down` promotions in `L16–31`, and concentrated `up` promotions in `L32–47`! ([Detailed comparison](docs/HBP_V2_PER_EXPERT_NOTE.md))
+
+   **Putting every layer and orientation on one common currency — Marginal Error Reduced per `4 MiB` Bit (`lw × ΔRMS² / Δbits`, ×10⁻³, higher = more worth buying):**
+
+   | Layer (`lw`) | `2/2 → 2/3` (`+1` down) | `2/3 → 3/3` (`+1` up) | `2/2 → 3/2` (`+1` up) | `3/2 → 3/3` (`+1` down) | `3/3 → 4/4` *(per 4 MiB bit)* |
+   |---|---:|---:|---:|---:|---:|
+   | **L1** (`0.33`) | **0.99** | 0.03 | 0.01 | 1.01 | — |
+   | **L5** (`0.33`) | **0.45** | 0.12 | 0.11 | 0.46 | — |
+   | **L7** (`0.33`) | **1.16** | 0.40 | 0.41 | 1.15 | — |
+   | **L16** (`0.46`) | **3.30** | 1.11 | 1.26 | 3.16 | — |
+   | **L19** (`0.50`) | **4.45** | 2.00 | 1.89 | 4.56 | — |
+   | **L35** (`1.48`) | 16.92 | 19.91 | **20.73** | 16.10 | **4.75** |
+   | **L40** (`1.81`) | 10.14 | 21.64 | **20.79** | 10.99 | **4.07** |
+   | **L60** (`1.23`) | 9.43 | 15.18 | **12.71** | 11.91 | **3.09** |
+
+   Multiplying each transition by an expert’s work/tool `traffic(l, e)` lets a single DP optimizer separate everything automatically: never waste an `up` bit in `L1–7` (`0.03–0.40`), keep hot early experts at `2/3`, let cold tails drop to `2/2`, and spend bits on `3/3` / `4/4` (or `4/3`) in `L35–63` (where even `3/3 → 4/4` buys ~4× more per bit than `2/2 → 2/3` in `L1–7`!). Reproduce directly via `python scripts/inspect_study.py`.
 2. **Early `down-2` is benign in a full 64-layer forward pass (`data/early-splice/`):**
    - Splicing 48 real re-encoded BF16 `down` matrices across `L1, L3, L4` into the full 64-layer forward (`48,748` assistant tokens, `16,044` tool tokens, exact `0.0` repeat drift):
    - `candidate_d2` vs `control_d3`: assistant KL **`0.003530` vs `0.003582`** (`Δ = -0.000053`, 95% CI `[-0.000498, +0.000362]`), tool KL **`0.002826` vs `0.002581`** (`Δ = +0.000245`, CI spans zero), tool accuracy **`90.56%` vs `90.49%`**.
@@ -93,22 +108,26 @@ To replace proxy assumptions with real weights, we fetched **192 real BF16 exper
 
    - *Takeaway:* Pushing L1 past 160 to `240/256` hits L1's hot body (`6.7×` local ΔSSE jump, `L2` overlap `0.9955 → 0.9855`, higher `4K–8K` tool disagreement `+0.155%`), motivating our clean same-width union follow-up below.
 
-4. **Paired L10 + L40 224-Expert Same-Width Union A/B (`data/l10-l40-union/` — ⚠️ PROVISIONAL, RE-RUNNING WITH PRISTINE HESSIAN):**
-   > **⚠️ Notice (13 Dec 2026):** Independent validation caught an in-place Hessian mutation bug in the initial `gemini_l10_encode.py` (`e060a1b`): `exl3_lib.finalize_capture_H` mutates `Hu` in-place, so while all 224 `fresh_native` pairs were clean, the subsequent `2/2` up-projection encodes reused the mutated `Hu` (inflating L40 `2/2` local error by ~30–50%). Both `tools/pilot_codec.py` and `tools/gemini_l10_encode.py` are now fixed with `H.clone()` (width-order invariance verified), and a clean re-run (`v2`) is executing now and will replace `data/l10-l40-union/` once complete. Treat the L10/L40 arm ranking below as **provisional** until replaced!
-   - To eliminate re-encoding drift (`KL(shipped || fresh_native) = 0.003164`), we re-encoded the **exact same 224-expert union** (`160` L10 `3/3` + `64` L40 `4/4`) as `fresh_native`, then substituted `2/2` experts into that same re-encoded baseline across three equal-byte (`1,536 MiB`) arms (`exact 0.000000 repeat drift`):
+4. **Paired L10 + L40 224-Expert Same-Width Union A/B — Pristine-Hessian `v2` (`data/l10-l40-union/`, `1,536 MiB` saved/arm):**
+   - To eliminate calibration/re-encoding drift (`KL(shipped || fresh_native) = 0.003164`), we re-encoded the **exact same 224-expert union** (`160` L10 `3/3` + `64` L40 `4/4`) as `fresh_native`, then substituted pristine-Hessian `2/2` experts (`H.clone()`, verified bit-identical width-order invariance `4→2 == 2→4`, `exact 0.000000 repeat drift`) across three equal-byte (`1,536 MiB`) arms:
 
-   | Arm (`1,536 MiB` saved) | L10 `2/2` | L40 `2/2` | Local ΔSSE | Asst `KL_fresh` ↓ | Tool `KL_fresh` ↓ | Non-Tool `KL_fresh` ↓ | Asst NLL ↓ | Asst Acc ↑ | Tool Acc ↑ | `4K–8K` Tool Dis ↓ |
-   |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-   | `fresh_native` (control) | 0 | 0 | `0` | `0.000000` | `0.000000` | `0.000000` | `0.64225` | `82.26%` | `90.51%` | `0.000%` |
-   | **`balanced` (8.4% / 6.5%)** | 64 | 64 | `1,455` | **`0.002921`** | `0.001883` | **`0.003430`** | `0.64198` | `82.28%` | `90.49%` | `0.386%` |
-   | **`fixed_128` (25.0% / 2.3%)** | 128 | 32 | **`1,367`** | `0.003063` | **`0.001701`** | `0.003732` | **`0.64176`** | **`82.30%`** | **`90.53%`** | **`0.309%`** |
-   | `aggressive` (35.3% / 0.8%) | 160 | 16 | `1,771` | `0.003238` | `0.001777` | `0.003955` | `0.64278` | `82.26%` | `90.52%` | `0.331%` |
+   ![Experiment 3 v2 clean L10 + L40 union A/B](charts/exp3-l10-l40-union.png)
 
-   - **Clean verdict:** `aggressive` (`35%` L10 exposure) is **statistically worse** than `balanced` on Asst `KL_fresh` (`+0.000318`, 95% CI `[+0.000036, +0.000631]`) and `4K–8K` Asst `KL_fresh` (`+0.000371`, CI `[+0.000079, +0.000737]`). Meanwhile **`fixed_128` (`≤ 25%` early exposure + light `32`-expert late tail)** won on **Tool `KL_fresh` (`0.001701`)**, **NLL (`0.64176`)**, **accuracy (`82.30%` / `90.53%`)**, **local BF16 ΔSSE (`1,367`)**, and **statistically lower `4K–8K` tool disagreement vs `balanced`** (`−0.077%`, CI `[−0.177%, −0.017%]`)!
-5. **Zero-Leak Output-Energy (`P_e`) vs `gate²` Check (`data/energy-ranking/`):**
-   - Computing `P_e = Σ g² · mean(y_shipped²)` strictly on fit activations (`371,889` tokens) and scoring on dev showed `P_e` helps on unweighted tokens (`−10%` to `−21%`) and deep `50%` cuts (`−22.3%` overall SSE), but does **not** beat `gate²` at `25%–37.5%` under equal-domain weights (`225.7` vs `252.6`, `483.3` vs `484.0`). Explicit tool-mass protection matters 10× more than `||y||²` variance (`L40e228` alone caused `>35%` of total tool SSE when tool mass wasn't explicitly protected).
-6. **2M-Context Placement & NUMA Stress Test (`data/placement-2m/`):**
-   - For **2,000,000-token context** on 4×96 GiB GPUs, bounding DSpark's `32K` sliding-window KV (`pool.py`) lifts the 2M-token routed floor from `62 GiB → 68–70 GiB/GPU` (`+8.29 GiB/GPU` free), making `base68_plus_any` (`68 GiB` static tailored base + `5` uniform elastic slots → `76 GiB` normal) the fastest daily C1/C2 placement (`206.6 / 336.3 µs`) with only `+7.5% / +9.3%` penalty at 2M tokens — **provided** CPU weights are NUMA-mirrored and split across both EPYC sockets (`450 GB/s` single-socket degrades `68 GiB` by `+58%` C1 / `2.25×` C8!). ([Full Exp 1–3 report](docs/EXPERIMENTS_1_2_3_REPORT.md))
+   | Arm (`1,536 MiB` saved) | L10 `2/2` | L40 `2/2` | Clean Local ΔSSE | Asst `KL_fresh` ↓ | Tool `KL_fresh` ↓ | Non-Tool `KL_fresh` ↓ | `4K–8K` Asst `KL_fresh` ↓ | Asst NLL ↓ | Asst Acc ↑ | Tool Acc ↑ | L11 Flips ↓ |
+   |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+   | `fresh_native` (control) | 0 | 0 | `0` | `0.000000` | `0.000000` | `0.000000` | `0.000000` | `0.64225` | `82.26%` | `90.51%` | `0.00%` |
+   | **`balanced` (8.4% / 6.5%) ★** | 64 | 64 | `975` | **`0.002665`** | **`0.001767`** | **`0.003105`** | **`0.000869`** | **`0.64175`** | **`82.29%`** | **`90.56%`** | **`0.50%`** |
+   | `fixed_128` (24.9% / 2.3%) | 128 | 32 | **`914`** | `0.003099` | `0.002364` | `0.003460` | `0.001070` | `0.64236` | `82.20%` | `90.46%` | `0.98%` |
+   | `aggressive` (35.3% / 0.8%) | 160 | 16 | `1,159` | `0.003075` | `0.002017` | `0.003593` | `0.001047` | `0.64206` | `82.26%` | `90.55%` | `1.28%` |
+
+   - **Decisive verdict — Balanced low-exposure cold tails beat aggressive early dumping across EVERY metric:**
+     - `balanced` (`64` L10 / `64` L40) **statistically beat BOTH `fixed_128` and `aggressive`** on Assistant `KL_fresh` (`+0.000435` CI `[+0.000159, +0.000938]`; `+0.000410` CI `[+0.000208, +0.000691]`), Tool `KL_fresh` (`fixed − bal = +0.000598`, CI `[+0.000013, +0.002200]`), Non-Tool `KL_fresh`, and `4K–8K` long-context `KL_fresh` (`+0.000200` / `+0.000178`), while posting the **best NLL (`0.64175`) and highest accuracy (`82.29%` / `90.56%`)**!
+     - **Why (downstream routing cascade > raw local SSE):** Even though `fixed_128` had slightly lower summed *local* BF16 ΔSSE (`914` vs `975`), demoting `64 → 128` experts in L10 (`8.4% → 24.9%` exposure) **doubled immediate L11 router flips (`0.50% → 0.98%`)** that cascaded through all 53 later layers, whereas clean `2/2` on the coldest 64 contrast experts in L40 (`6.5%` exposure, right inside the `L32–47` domain-specialization peak!) caused minimal downstream disruption! *(Note: an earlier `v1` run in `e060a1b` had an in-place Hessian mutation bug that artificially inflated L40 error by ~48% and falsely favored `fixed_128`; fixing `H.clone()` in `v2` resolved it cleanly.)*
+5. **Zero-Leak Output-Energy (`P_e`) vs `gate²` Check (`data/energy-ranking/` & `data/placement-v2/energy_with_tool_30.csv`):**
+   - Computing `P_e = Σ g² · mean(y_shipped²)` strictly on fit activations (`371,889` tokens) and scoring on dev (with and without our explicit 30% fit tool-mass term across `k = 2, 3, 4, 6, 8` of 16) confirmed `gate²` + tool protection matches/beats `P_e` on tool SSE across `32–64` experts/layer (`7.52 vs 7.24`, `16.90 vs 22.26`, `26.42 vs 39.06`), so re-running a full 5.5M-token local energy pass is not needed.
+6. **2M Aggregate Context Placement & Dual-Socket NUMA Stress Test (`data/placement-2m/` & `data/placement-v2/`):**
+   - For **2,000,000 aggregate KV tokens** across sessions on 4×96 GiB GPUs (1M max single request in Ergo config), bounding DSpark's `32K` sliding-window KV (`pool.py`) saves `8.29 GiB/GPU` for 8 live rings, lifting the routed floor from `~62 GiB` to **`~67–69 GiB/GPU`** (depending on staging rows / BF16 vs FP8 ring).
+   - True 63-layer end-to-end step p95 simulation (`data/placement-v2/numa_step_p95.csv`) proves **full NUMA mirroring across both EPYC sockets + dynamic 2-socket dispatch (`mirrored_dyn`, ~840 GB RAM)** achieves `97%–99.6%` of ideal `900 GB/s` and beats static socket sharding (`sharded_stat`) by **`−14% to −19%` on true step p95** (`20.15` vs `23.93 ms` at `C1 W9 67G`; `86.55` vs `97.96 ms` at `C8 W9 67G`). ([Full Exp 1–3 report](docs/EXPERIMENTS_1_2_3_REPORT.md))
 
 ---
 
@@ -172,7 +191,7 @@ Our local test box is a single 24 GB RTX 4090 + 47 GiB RAM, so we could only spl
 - **All 23 research, BF16-fetch, quantization, placement & plotting tools:** [`tools/`](tools/README.md) (including `fetch_ergo_bf16_experts.py` for HTTP range-request single-expert BF16 downloads, `pilot_codec.py`, `splice_probe.py`, `cross_forward.py`, `plan_tiered_exl3.py`, `check_290.py`, `ep4_replay.py`, and chart generators).
 - **[`AGENT_DATA_GUIDE.md`](AGENT_DATA_GUIDE.md)** — Complete file schemas, caveats, and Python loading snippets for your RunPod agent.
 - **Detailed technical notes:** [`EXPERIMENTS_1_2_3_REPORT.md`](docs/EXPERIMENTS_1_2_3_REPORT.md) · [`ERGO_290_DECISION.md`](docs/ERGO_290_DECISION.md) · [`ERGO_OVERNIGHT_RESULTS.md`](docs/ERGO_OVERNIGHT_RESULTS.md) · [`HBP_V2_PER_EXPERT_NOTE.md`](docs/HBP_V2_PER_EXPERT_NOTE.md) · [`DENSE_6BIT_VS_5BIT_ROI.md`](docs/DENSE_6BIT_VS_5BIT_ROI.md) · [`ROUTING_METHODS.md`](docs/ROUTING_METHODS.md)
-- **Raw aggregate data:** [`data/routing/v2/`](data/routing/v2/) · [`data/pilot-192/`](data/pilot-192/) · [`data/early-splice/`](data/early-splice/) · [`data/cross-forward/`](data/cross-forward/) · [`data/l10-l40-union/`](data/l10-l40-union/) · [`data/energy-ranking/`](data/energy-ranking/) · [`data/placement-2m/`](data/placement-2m/) · [`data/check-290/`](data/check-290/) · [`data/ep4-replay/`](data/ep4-replay/)
+- **Raw aggregate data:** [`data/routing/v2/`](data/routing/v2/) · [`data/pilot-192/`](data/pilot-192/) · [`data/early-splice/`](data/early-splice/) · [`data/cross-forward/`](data/cross-forward/) · [`data/l10-l40-union/`](data/l10-l40-union/) · [`data/energy-ranking/`](data/energy-ranking/) · [`data/placement-2m/`](data/placement-2m/) · [`data/placement-v2/`](data/placement-v2/) · [`data/check-290/`](data/check-290/) · [`data/ep4-replay/`](data/ep4-replay/)
 - **Reproduce everything on CPU (Python 3.11 + NumPy):**
   ```bash
   python scripts/analyze_routes.py

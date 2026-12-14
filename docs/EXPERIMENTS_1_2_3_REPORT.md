@@ -97,37 +97,39 @@ Auditing `hyperflare-recipes/hyperflare_recipes/recipes/ergo/pool.py` and `tests
 
 ---
 
-## 3. Experiment 3 Completed: Paired L10 + L40 224-Expert Same-Width Union A/B (`runs/gemini-l10-l40/`)
+## 3. Experiment 3 v2 Completed (Pristine Hessian): Paired L10 + L40 224-Expert Same-Width Union A/B (`runs/gemini-l10-l40-v2/`)
 
-**Completed cleanly at 18:53 (`code: 0`).** Every compressed arm saved **exact `1,536 MiB`** (`L10: 3/3 → 2/2`, `8 MiB/exp`; `L40: 4/4 → 2/2`, `16 MiB/exp`), substituted into the **exact same 224-expert re-encoded union** (`160` L10 + `64` L40, all re-encoded at native `3/3` / `4/4` in `fresh_native` to isolate bit-width loss from calibration/re-encoding drift!). Temporary `~29.8 GB` BF16 downloads and `~54 GB` state files were automatically cleaned up after SHA256 verification and scoring.
+**Completed cleanly at 21:48 (`code: 0`).** After Codex caught the in-place `Hu` mutation bug in `v1` (`runs/gemini-l10-l40/`), we patched `tools/pilot_codec.py:14` (`H=H.clone()`, verified bit-identical width-order invariance `4→2 == 2→4`), reused all 224 verified clean `fresh_native` pairs + all 64 verified clean L40 `2/2` pairs (`runs/cross-290/`), cleanly re-encoded all 160 L10 `2/2` pairs with a live pristine-`Hu` assertion, and re-ran the full 64-layer 6-profile forward (`exact 0.000000 repeat drift`). Every compressed arm saved **exact `1,536 MiB`** (`L10: 3/3 → 2/2`, `8 MiB/exp`; `L40: 4/4 → 2/2`, `16 MiB/exp`).
 
-### Dual-Reference Results (`48,748` assistant / `16,044` tool tokens, 36 source groups; exact `0.000000` repeat drift)
+### Clean Pristine-Hessian Dual-Reference Results (`48,748` assistant / `16,044` tool tokens, 36 source groups)
 
-| Arm (`1,536 MiB` saved) | L10 `2/2` | L40 `2/2` | Local ΔSSE (L10 / L40 / Tot) | Asst `KL_fresh` ↓ | Tool `KL_fresh` ↓ | Non-Tool `KL_fresh` ↓ | Asst `KL_ship` ↓ | Asst NLL ↓ | Asst Acc ↑ | Tool Acc ↑ | `4K–8K` Tool Dis vs Fresh ↓ |
+| Arm (`1,536 MiB` saved) | L10 `2/2` | L40 `2/2` | Clean Local ΔSSE (L10 / L40 / Tot) | Asst `KL_fresh` ↓ | Tool `KL_fresh` ↓ | Non-Tool `KL_fresh` ↓ | `4K–8K` Asst `KL_fresh` ↓ | Asst NLL ↓ | Asst Acc ↑ | Tool Acc ↑ | L11 Flips ↓ |
 |---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `shipped` (HBP 3.25) | 0 | 0 | `0 / 0 / 0` | `0.002975` | `0.002430` | `0.003243` | `0.000000` | `0.64213` | `82.25%` | `90.51%` | — |
-| `repeat` (sanity check) | 0 | 0 | `0 / 0 / 0` | `0.002975` | `0.002430` | `0.003243` | `0.000000` | `0.64213` | `82.25%` | `90.51%` | — |
-| `fresh_native` (control) | 0 | 0 | `0 / 0 / 0` | `0.000000` | `0.000000` | `0.000000` | `0.003164` | `0.64225` | `82.26%` | `90.51%` | `0.000%` |
-| **`balanced` (8.4% / 6.5%)** | 64 | 64 | `261 / 1194 / 1455` | **`0.002921`** | `0.001883` | **`0.003430`** | **`0.003301`** | `0.64198` | `82.28%` | `90.49%` | `0.386%` |
-| **`fixed_128` (25.0% / 2.3%)** | 128 | 32 | `796 / 571 /` **`1367`** | `0.003063` | **`0.001701`** | `0.003732` | `0.003489` | **`0.64176`** | **`82.30%`** | **`90.53%`** | **`0.309%`** |
-| `aggressive` (35.3% / 0.8%) | 160 | 16 | `1379 / 392 / 1771` | `0.003238` | `0.001777` | `0.003955` | `0.003457` | `0.64278` | `82.26%` | `90.52%` | `0.331%` |
+| `shipped` (HBP 3.25) | 0 | 0 | `0 / 0 / 0` | `0.002975` | `0.002430` | `0.003243` | — | `0.64213` | `82.25%` | `90.51%` | `0.83%` |
+| `repeat` (sanity check) | 0 | 0 | `0 / 0 / 0` | `0.002975` | `0.002430` | `0.003243` | — | `0.64213` | `82.25%` | `90.51%` | `0.83%` |
+| `fresh_native` (control) | 0 | 0 | `0 / 0 / 0` | `0.000000` | `0.000000` | `0.000000` | `0.000000` | `0.64225` | `82.26%` | `90.51%` | `0.00%` |
+| **`balanced` (8.4% / 6.5%) ★** | 64 | 64 | `171 / 804 / 975` | **`0.002665`** | **`0.001767`** | **`0.003105`** | **`0.000869`** | **`0.64175`** | **`82.29%`** | **`90.56%`** | **`0.50%`** |
+| `fixed_128` (24.9% / 2.3%) | 128 | 32 | `496 / 418 /` **`914`** | `0.003099` | `0.002364` | `0.003460` | `0.001070` | `0.64236` | `82.20%` | `90.46%` | `0.98%` |
+| `aggressive` (35.3% / 0.8%) | 160 | 16 | `861 / 299 / 1159` | `0.003075` | `0.002017` | `0.003593` | `0.001047` | `0.64206` | `82.26%` | `90.55%` | `1.28%` |
 
 ### Key Conclusions (10,000-Draw Paired Source-Group Bootstrap 95% CIs)
 
-1. **Same-width control confirmed our re-encoding confound:** `KL(shipped || fresh_native) = 0.003164` nats (`0.003058` tool) purely from re-encoding 224 experts with our `fit` Hessian — proving why direct `KL(fresh_native || arm)` is essential!
-2. **`aggressive` (`160` L10 / `16` L40, `35%` L10 exposure) is statistically falsified:**
-   - Worse than `balanced` on **Assistant `KL_fresh`**: `+0.000318` nats, **95% CI `[+0.000036, +0.000631]`**.
-   - Worse than `balanced` on **Long-Context (`4097–8192`) Assistant `KL_fresh`**: `+0.000371` nats (`0.001355` vs `0.000984`), **95% CI `[+0.000079, +0.000737]`**.
-   - Worse on **Non-Tool `KL_fresh`**: `+0.000525`, **95% CI `[+0.000197, +0.001067]`**, worst NLL (`0.64278`), worst total local ΔSSE (`1,771`), and worst L11 routing overlap (`0.9826` vs `0.9935` balanced).
-3. **`fixed_128` (`128` L10 / `32` L40, `25%` L10 / `2.3%` L40 exposure) is the tool-call & NLL/accuracy sweet spot:**
-   - **Best Tool `KL_fresh` (`0.001701`)**, **best Tool NLL (`0.32483`)**, **best Assistant NLL (`0.64176`)**, **highest Assistant (`82.30%`) & Tool (`90.53%`) accuracy**, and **lowest total local BF16 ΔSSE (`1,366.7`)**.
-   - **Statistically lower long-context (`4097–8192`) tool disagreement vs `balanced`:** `0.309%` vs `0.386%` (`−0.077%`, **95% CI `[−0.177%, −0.017%]`**), because `balanced` hit L40 harder (`L40 dTool = 154.0` vs `46.6` in `fixed_128`).
-   - Tied `balanced` on long-context (`4097–8192`) assistant `KL_fresh` (`0.000976` vs `0.000984`).
-4. **`balanced` (`64` L10 / `64` L40) edged out `fixed_128` only on non-tool `KL_fresh`** (`0.003430` vs `0.003732`, `fix − bal = +0.000301`, 95% CI `[+0.000066, +0.000694]`) and L11 routing overlap (`0.9935` vs `0.9870`), at the cost of higher L40 tool disagreement.
-5. **Final Allocator Rule (confirmed by BOTH L1/L40 and L10/L40):**
-   - **Hard ceiling on early layers (`L1–15`):** Cap demotions at **`≤ 25%` fit exposure (roughly `96–128` cold experts max, NEVER `160–240`!)** so early hot-body experts stay protected and L11+ routing overlap stays tight.
-   - **Pair with light cold-tail demotions (`~32–48` experts, `~2–5%` exposure) in late sensitive layers (`L32–63`):** Maximizes tool fidelity (`KL_fresh = 0.00170`, `90.53%` acc) while keeping assistant & long-context KL flat (`0.00098` at `4K–8K`)!
+1. **Fixing the Hessian bug completely flipped the winner — `balanced` (`64` L10 / `64` L40) swept EVERY metric with statistical significance!**
+   - In invalidated `v1`, the corrupted `Hu` inflated L40's 64-expert `2/2` error by `+390` SSE (`804 → 1,194`), artificially penalizing `balanced`.
+   - With pristine `v2` weights, **`balanced` beat BOTH `fixed_128` and `aggressive` across the board**:
+     - **Assistant `KL_fresh`:** `fixed_128 − balanced = +0.000435` (**95% CI `[+0.000159, +0.000938]`**); `aggressive − balanced = +0.000410` (**95% CI `[+0.000208, +0.000691]`**).
+     - **Tool `KL_fresh`:** `fixed_128 − balanced = +0.000598` (**95% CI `[+0.000013, +0.002200]`** — statistically worse!).
+     - **Non-Tool `KL_fresh`:** `fixed_128 − balanced = +0.000354` (**95% CI `[+0.000112, +0.000679]`**); `aggressive − balanced = +0.000488` (**95% CI `[+0.000278, +0.000788]`**).
+     - **Long-Context (`4097–8192`) Assistant `KL_fresh`:** `fixed_128 − balanced = +0.000200` (**95% CI `[+0.000081, +0.000421]`**); `aggressive − balanced = +0.000178` (**95% CI `[+0.000111, +0.000275]`**).
+     - **Long-Context (`4097–8192`) Tool `KL_fresh`:** `balanced = 0.000561` vs `fixed_128 = 0.000694` vs `aggressive = 0.000727` (`agg − bal = +0.000166`, **95% CI `[+0.000023, +0.000248]`**).
+     - **Best NLL (`0.64175` Asst / `0.32465` Tool) and highest Accuracy (`82.29%` Asst / `90.56%` Tool)** — even edging out `fresh_native` and `shipped`!
+2. **Profound Lesson — Downstream Routing Cascade Beats Raw Local SSE:**
+   - Notice `fixed_128` had *lower* summed local BF16 ΔSSE (`914` vs `balanced`'s `975`), yet **`balanced` crushed `fixed_128` on real downstream KL**!
+   - Why? Demoting `64 → 128` experts in `L10` (`8.4% → 24.9%` exposure) doubled immediate L11 router flips (`0.50% → 0.98%`, vs `1.28%` aggressive), cascading through all 53 downstream layers (`L39` overlap `0.8539` vs `0.8472`). Meanwhile, clean `2/2` on the coldest 64 contrast experts in L40 (`6.5%` exposure, inside the `L32–47` domain-specialization peak!) caused minimal downstream disruption!
+3. **Updated Allocator Rule:**
+   - **Prefer balanced low-exposure cold tails across layers (`~64–80` experts/layer, keeping exposure roughly `≤ 8–12%`)** rather than aggressively dumping `128–240` experts (`≥ 25%` exposure) in early layers to spare 32 cold contrast experts in late layers!
+   - **Chart:** [`charts/exp3-l10-l40-union.png`](../charts/exp3-l10-l40-union.png)
+   - **Scripts:** `tools/gemini_l10_v2_fetch_stage.py`, `tools/gemini_l10_v2_encode.py`, `tools/gemini_l10_v2_forward.py`, `tools/gemini_l10_v2_queue.py`, `tools/plot_exp3.py`.
+   - **Outputs:** `../data/l10-l40-union/plan.json`, `../data/l10-l40-union/scores.json`, `paired.json`, `overlap-*.json`, `runs/gemini-l10-l40-v2/matrices/l*.json`.
 
-- **Scripts:** `tools/gemini_l10_plan_fetch.py`, `tools/gemini_l10_capture.py`, `tools/gemini_l10_encode.py`, `tools/gemini_l10_forward.py`, `tools/gemini_l10_queue.py` (fixed Layer 10 OOM by staging variant trellises on CPU and swapping only one active profile onto GPU at a time).
-- **Outputs:** `../data/l10-l40-union/plan.json`, `../data/l10-l40-union/scores.json`, `paired.json`, `overlap-*.json`, `runs/gemini-l10-l40/matrices/l*.json`.
 

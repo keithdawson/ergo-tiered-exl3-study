@@ -138,6 +138,29 @@ def show_l10_l40_union() -> None:
         )
 
 
+def show_marginal_gain_per_bit() -> None:
+    print("\n=== 7. KL-Weighted Error Reduced per 4 MiB Bit (x1e-3, from 192 BF16 experts x HBP lw) ===")
+    rec = json.loads((ROOT / "data/hbp-reference/recipe-3.25bpw.json").read_text(encoding="utf-8"))
+    lw = {int(k): float(v) for k, v in rec["layer_weights"].items()}
+    by_l: dict[int, list[dict]] = {}
+    for p in sorted((ROOT / "data/pilot-192/experts").glob("l*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        by_l.setdefault(int(d["layer"]), []).append(d)
+    print("Layer   lw   | 2/2->2/3  2/3->3/3  2/2->3/2  3/2->3/3  3/3->4/4 (per bit)")
+    for l in sorted(by_l):
+        rows = by_l[l]
+        def med_p(key: str):
+            vals = [r["scores"][key]["relative_rms"] ** 2 for r in rows if key in r["scores"]]
+            return float(np.median(vals)) if vals else None
+        p22, p23, p32, p33, p44 = med_p("u2d2"), med_p("u2d3"), med_p("u3d2"), med_p("u3d3"), med_p("u4d4")
+        w = lw[l]
+        s44 = f"{w * (p33 - p44) / 2.0 * 1e3:8.2f}" if p44 is not None else "     n/a"
+        print(
+            f"L{l:02d}   {w:4.2f}  | {w*(p22-p23)*1e3:8.2f}  {w*(p23-p33)*1e3:8.2f}  "
+            f"{w*(p22-p32)*1e3:8.2f}  {w*(p32-p33)*1e3:8.2f}  {s44}"
+        )
+
+
 def main() -> None:
     show_pilot_192()
     show_bitswap_48()
@@ -145,6 +168,7 @@ def main() -> None:
     show_ep4_schedules()
     show_cross_forward()
     show_l10_l40_union()
+    show_marginal_gain_per_bit()
 
 
 if __name__ == "__main__":

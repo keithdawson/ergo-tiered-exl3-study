@@ -52,9 +52,13 @@ python scripts/inspect_study.py                       # Prints pilot-192, bit-sw
 - `local_sse.json`: Per-expert local BF16 `shipped` vs `converted` RMS/SSE for all 240 L1 + 72 L40 matrices plus arm totals.
 - `design.json`: Panel metadata and SHA256 hashes of spliced matrices & probe scripts.
 
-### `data/l10-l40-union/` — ⚠️ PROVISIONAL (Re-Running Clean `v2`) — Paired L10 + L40 224-Expert Same-Width Union A/B
-- **⚠️ Warning:** In commit `e060a1b`, `gemini_l10_encode.py` passed `Hu` without `.clone()` into `encode()` for `native` then `2/2`. Because `exl3_lib` mutates `H` in-place, the `fresh_native` arm is clean, but the `2/2` arms used a mutated `Hu`. Do **not** rely on the `e060a1b` arm rankings until the clean `v2` replacement is pushed! (`tools/pilot_codec.py` and `tools/gemini_l10_encode.py` are already fixed with `H.clone()`.)
-- Scope: Eliminates calibration/re-encoding drift by re-encoding the exact same 224-expert union (`160` L10 `3/3` + `64` L40 `4/4`) as `fresh_native`, then substituting `2/2` experts into that same baseline (`balanced`: 64/64; `fixed_128`: 128/32; `aggressive`: 160/16).
+### `data/l10-l40-union/` — Pristine-Hessian `v2` Paired L10 + L40 224-Expert Same-Width Union A/B (`1,536 MiB` saved/arm)
+- **Status:** Replaced provisional `v1` with clean pristine-Hessian `v2` (`H.clone()` verified bit-identical width-order invariant `4->2 == 2->4`, `exact 0.000000 repeat drift`).
+- Scope: Eliminates calibration/re-encoding drift by re-encoding the exact same 224-expert union (`160` L10 `3/3` + `64` L40 `4/4`) as `fresh_native`, then substituting clean `2/2` experts into that same baseline (`balanced`: 64/64; `fixed_128`: 128/32; `aggressive`: 160/16). **`balanced` won unanimously across all KL, NLL, and accuracy slices.**
+
+### `data/placement-v2/` — Dual-Socket NUMA Mirrored vs Sharded True Step p95 & Tool-Weighted Energy Check
+- `numa_step_p95.csv`: End-to-end 63-layer step latency (mean & true step p95 across 1,024 batches) comparing `ideal_pool900`, `mirrored_dyn`, `sharded_stat`, and `single_sock` (`450 GB/s + 88 cores`) across `66 / 67 / 68 / 72 / 76 GiB/GPU`.
+- `energy_with_tool_30.csv`: Zero-leak `gate²` vs `P_e` with explicit 30% fit tool-mass weighting across `k = 2, 3, 4, 6, 8` of 16 experts/layer.
 - `plan.json`, `scores.json`, `paired.json`: Direct `KL(fresh_native || arm)`, `KL(shipped || arm)`, NLL, accuracy, top-1 disagreement (overall & `1-512 .. 4097-8192`), and 10,000-draw paired source-group 95% CIs.
 - `overlaps.json`: Per-layer top-8 routing overlap vs both `shipped` and `fresh_native`.
 - `local_sse.json`: Per-expert local BF16 `shipped`, `fresh_native`, and `u2d2` metrics for all 224 experts + arm totals.

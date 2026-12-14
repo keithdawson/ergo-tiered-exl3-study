@@ -746,5 +746,41 @@
         "tool_pct": 1.18
       }
     }
+  },
+  "dev_excluded_ranking_mass": {
+    "10": {
+      "balanced": {
+        "n": 64,
+        "keep_mean_pct": null,
+        "score_mass_pct": 5.75
+      },
+      "fixed_128": {
+        "n": 128,
+        "keep_mean_pct": null,
+        "score_mass_pct": 18.88
+      },
+      "aggressive": {
+        "n": 160,
+        "keep_mean_pct": null,
+        "score_mass_pct": 28.38
+      }
+    },
+    "40": {
+      "balanced": {
+        "n": 64,
+        "keep_mean_pct": null,
+        "score_mass_pct": 5.3
+      },
+      "fixed_128": {
+        "n": 32,
+        "keep_mean_pct": null,
+        "score_mass_pct": 1.75
+      },
+      "aggressive": {
+        "n": 16,
+        "keep_mean_pct": null,
+        "score_mass_pct": 0.6
+      }
+    }
   }
 }
