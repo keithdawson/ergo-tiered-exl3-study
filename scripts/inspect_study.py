@@ -120,12 +120,31 @@ def show_cross_forward() -> None:
         )
 
 
+def show_l10_l40_union() -> None:
+    print("\n=== 6. L10 + L40 224-Expert Same-Width Union A/B (1,536 MiB saved, Direct KL vs fresh_native) ===")
+    scores = json.loads((ROOT / "data/l10-l40-union/scores.json").read_text(encoding="utf-8"))
+    local = json.loads((ROOT / "data/l10-l40-union/local_sse.json").read_text(encoding="utf-8"))["arm_totals"]
+    for arm in ["shipped", "repeat", "fresh_native", "balanced", "fixed_128", "aggressive"]:
+        a = scores[arm]["assistant"]
+        t = scores[arm]["tool"]
+        if arm in local:
+            l10, l40 = local[arm]["L10"], local[arm]["L40"]
+            desc = f"L10={l10['count']:3d}, L40={l40['count']:2d} (dSSE={l10['delta_gated_sse_vs_fresh']:6.1f}/{l40['delta_gated_sse_vs_fresh']:6.1f})"
+        else:
+            desc = "L10=  0, L40= 0 (control)                 "
+        print(
+            f"  {arm:12s} | {desc} | KL_fresh asst={a['kl_vs_fresh']:.6f} tool={t['kl_vs_fresh']:.6f} | "
+            f"NLL={a['nll']:.5f} acc={a['accuracy']:.2%} tool_acc={t['accuracy']:.2%}"
+        )
+
+
 def main() -> None:
     show_pilot_192()
     show_bitswap_48()
     show_early_splice()
     show_ep4_schedules()
     show_cross_forward()
+    show_l10_l40_union()
 
 
 if __name__ == "__main__":

@@ -25,6 +25,8 @@ This directory contains the actual Python scripts used to fetch selective BF16 e
 |---|---|
 | `splice_probe.py` / `splice_summary.py` | Splices real re-encoded BF16 matrices into the 64-layer forward pass (`early-splice` L1/L3/L4 `down-2` test) and computes cluster-bootstrapped paired KL / tool-call accuracy. Respects `ERGO_STATE_DIR`. |
 | `cross_plan.py` / `cross_encode.py` / `cross_forward.py` / `cross_summary.py` | Equal-byte cross-layer A/B suite (`1,472 MiB` saved across L1 vs L40: `less_early`, `middle`, `more_early`). Respects `ERGO_PILOT_STORE`, `ERGO_CROSS_TMP`, `ERGO_STATE_DIR`. |
+| `gemini_l10_plan_fetch.py` / `gemini_l10_capture.py` / `gemini_l10_encode.py` / `gemini_l10_forward.py` | Clean 224-expert same-width union L10 + L40 A/B (`1,536 MiB` saved) scoring **direct `KL(fresh_native || arm)`** + `KL(shipped || arm)` with CPU-staged per-profile VRAM swapping (`data/l10-l40-union/`). |
+| `gemini_energy_ranking.py` | Zero-leak fit-only `P_e = Σ g² · mean(y_shipped²)` vs `gate²` ranking check on the 192-expert pilot (`data/energy-ranking/`). |
 | `kl_depth_probe.py` / `depth_summary.py` | Controlled synthetic depth-band perturbation probe across all 63 layers (`data/depth-a/`). Respects `ERGO_STATE_DIR`. |
 
 ## 3. Tier Planning, Bit-Swap Optimization & EP4/CPU Simulation
@@ -34,6 +36,7 @@ This directory contains the actual Python scripts used to fetch selective BF16 e
 | `plan_tiered_exl3.py` | KL-weighted dual-bucket EXL3 dynamic-programming tier planner + Pandora 4×96 GiB VRAM breakdown + `tiers.json` exporter. |
 | `check_290.py` | Runs the 48-expert equal-byte BF16 bit-swap sweep (`data/check-290/pilot.csv`) and the 12,096-row CPU-vs-GPU overlap simulation (`layers.csv`, `summary.csv`). |
 | `ep4_replay.py` | Generates candidate `(63, 256)` bit-width schedules (`2.75`, `2.82`, `2.90`), runs co-activation anti-affinity 2-opt EP4 partitioning, and compares density vs layer-balanced minimax CPU eviction (`data/ep4-replay/`). |
+| `gemini_placement_bench.py` | 2M-context floor (`62/68/72/76/78 GiB/GPU`) & realistic overhead stress test (width-scaled CPU decode, `0–50 µs` dispatch floors, single- vs split-socket NUMA bandwidth) (`data/placement-2m/`). |
 | `limited_cpu.py` | Selects dispatch-limited 4-bit CPU exception candidates. |
 | `night_fit.py` | Fits empirical per-layer error models from the 192-expert BF16 pilot. |
 | `check_neon_assumptions.py` | Independent verification of routing overlap, KL-per-byte weighting, and VRAM/CPU bandwidth assumptions. |
@@ -45,6 +48,7 @@ This directory contains the actual Python scripts used to fetch selective BF16 e
 | `plot_exposure.py` | `charts/v1-exposure.png`, `charts/v2-exposure.png` |
 | `plot_pilot.py` | `charts/ergo-pilot.png` |
 | `plot_290.py` | `charts/check-290-trade.png` |
+| `plot_discord_cards.py` | `charts/discord-domain-routing.png`, `charts/discord-quant-physics.png` |
 
 ---
 

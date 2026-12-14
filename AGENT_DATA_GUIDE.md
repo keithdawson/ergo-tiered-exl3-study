@@ -52,6 +52,18 @@ python scripts/inspect_study.py                       # Prints pilot-192, bit-sw
 - `local_sse.json`: Per-expert local BF16 `shipped` vs `converted` RMS/SSE for all 240 L1 + 72 L40 matrices plus arm totals.
 - `design.json`: Panel metadata and SHA256 hashes of spliced matrices & probe scripts.
 
+### `data/l10-l40-union/` — Paired L10 + L40 224-Expert Same-Width Union A/B (`1,536 MiB` saved/arm)
+- Scope: Eliminates calibration/re-encoding drift by re-encoding the exact same 224-expert union (`160` L10 `3/3` + `64` L40 `4/4`) as `fresh_native`, then substituting `2/2` experts into that same baseline (`balanced`: 64/64; `fixed_128`: 128/32; `aggressive`: 160/16).
+- `plan.json`, `scores.json`, `paired.json`: Direct `KL(fresh_native || arm)`, `KL(shipped || arm)`, NLL, accuracy, top-1 disagreement (overall & `1-512 .. 4097-8192`), and 10,000-draw paired source-group 95% CIs.
+- `overlaps.json`: Per-layer top-8 routing overlap vs both `shipped` and `fresh_native`.
+- `local_sse.json`: Per-expert local BF16 `shipped`, `fresh_native`, and `u2d2` metrics for all 224 experts + arm totals.
+
+### `data/energy-ranking/` — Zero-Leak Output Energy (`P_e`) vs `gate²` on 192-Expert Pilot
+- `experts.csv`, `summary.json`: Fit-only `gate²` and `P_e = Σ g² · mean(y_shipped²)` (equal-domain and raw token weighted, zero dev leak) evaluated on independent dev incremental SSE (`u2d2 - fresh_native` and `u2d2 - shipped`) at `k = 4, 6, 8` of 16 experts/layer.
+
+### `data/placement-2m/` — 2M-Context Floor & Realistic Hardware Overhead Placement Stress Test
+- `summary.csv`, `memory.csv`, `masks.npz`: Mean & p95 service times, worst excess layers, and exact `(63, 256)` CPU masks across `62 / 68 / 72 / 76 / 78 GiB/GPU`, comparing `flexible`, `c12_marginal`, `base72_plus_any`, and `base68_plus_any` under width-scaled CPU decode, `0–50 µs` dispatch floors, and single-socket (`450 GB/s`) vs split-socket (`900 GB/s`) bandwidth.
+
 ### `data/depth-a/` — Synthetic Depth-Weighting Probe
 - Scope: Controlled synthetic perturbation injected across layer bands (`uniform`, `half_q1..q4`, `half_global`, `half_sliding`, `half_first4`, `half_sliding_matched`) on the same 36-group panel.
 - `scores.json`, `bands.json`: KL, disagreement, NLL, accuracy, and 95% CIs vs `uniform`.

@@ -1,0 +1,1136 @@
+{
+  "1": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    },
+    "vs_fresh_native": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    }
+  },
+  "2": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    },
+    "vs_fresh_native": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    }
+  },
+  "3": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    },
+    "vs_fresh_native": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    }
+  },
+  "4": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    },
+    "vs_fresh_native": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    }
+  },
+  "5": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    },
+    "vs_fresh_native": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    }
+  },
+  "6": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    },
+    "vs_fresh_native": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    }
+  },
+  "7": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    },
+    "vs_fresh_native": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    }
+  },
+  "8": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    },
+    "vs_fresh_native": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    }
+  },
+  "9": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    },
+    "vs_fresh_native": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    }
+  },
+  "10": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    },
+    "vs_fresh_native": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 1.0,
+      "balanced": 1.0,
+      "fixed_128": 1.0,
+      "aggressive": 1.0
+    }
+  },
+  "11": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.9916780264720109,
+      "balanced": 0.9894866833765739,
+      "fixed_128": 0.9855638860794746,
+      "aggressive": 0.9824069595297773
+    },
+    "vs_fresh_native": {
+      "shipped": 0.9916780264720109,
+      "repeat": 0.9916780264720109,
+      "fresh_native": 1.0,
+      "balanced": 0.9935010920070944,
+      "fixed_128": 0.986972868387494,
+      "aggressive": 0.9826039238966331
+    }
+  },
+  "12": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.9914141858317577,
+      "balanced": 0.9894454582765343,
+      "fixed_128": 0.9861456180466998,
+      "aggressive": 0.9835172888908432
+    },
+    "vs_fresh_native": {
+      "shipped": 0.9914141858317577,
+      "repeat": 0.9914141858317577,
+      "fresh_native": 1.0,
+      "balanced": 0.9926930800463187,
+      "fixed_128": 0.9871515104876655,
+      "aggressive": 0.9835740879175645
+    }
+  },
+  "13": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.9903075209240285,
+      "balanced": 0.9887363865558536,
+      "fixed_128": 0.9857709276930068,
+      "aggressive": 0.9832946733506296
+    },
+    "vs_fresh_native": {
+      "shipped": 0.9903075209240285,
+      "repeat": 0.9903075209240285,
+      "fresh_native": 1.0,
+      "balanced": 0.9914554109317972,
+      "fixed_128": 0.9866879571405538,
+      "aggressive": 0.9833560529440218
+    }
+  },
+  "14": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.9882160341820208,
+      "balanced": 0.9865716107471088,
+      "fixed_128": 0.983602487430925,
+      "aggressive": 0.9813341908154142
+    },
+    "vs_fresh_native": {
+      "shipped": 0.9882160341820208,
+      "repeat": 0.9882160341820208,
+      "fresh_native": 1.0,
+      "balanced": 0.9893978203831553,
+      "fixed_128": 0.9845131040851326,
+      "aggressive": 0.9812984623953799
+    }
+  },
+  "15": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.9876965979215221,
+      "balanced": 0.9860686645266259,
+      "fixed_128": 0.9832855122172874,
+      "aggressive": 0.9811418070152295
+    },
+    "vs_fresh_native": {
+      "shipped": 0.9876965979215221,
+      "repeat": 0.9876965979215221,
+      "fresh_native": 1.0,
+      "balanced": 0.9885971373290533,
+      "fixed_128": 0.9842730823915689,
+      "aggressive": 0.9813699192354485
+    }
+  },
+  "16": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.9850316242322971,
+      "balanced": 0.9834275097840904,
+      "fixed_128": 0.9807515427348548,
+      "aggressive": 0.9785895152661126
+    },
+    "vs_fresh_native": {
+      "shipped": 0.9850316242322971,
+      "repeat": 0.9850316242322971,
+      "fresh_native": 1.0,
+      "balanced": 0.9860906512466471,
+      "fixed_128": 0.9815852058689885,
+      "aggressive": 0.9787818990662973
+    }
+  },
+  "17": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.9826726323966991,
+      "balanced": 0.9809503393283789,
+      "fixed_128": 0.9783174296058514,
+      "aggressive": 0.9762818257772305
+    },
+    "vs_fresh_native": {
+      "shipped": 0.9826726323966991,
+      "repeat": 0.9826726323966991,
+      "fresh_native": 1.0,
+      "balanced": 0.9836143969042698,
+      "fixed_128": 0.9793104964601381,
+      "aggressive": 0.9763496181639623
+    }
+  },
+  "18": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.9779958738255428,
+      "balanced": 0.976240600677191,
+      "fixed_128": 0.9734482872345104,
+      "aggressive": 0.9714520762792607
+    },
+    "vs_fresh_native": {
+      "shipped": 0.9779958738255428,
+      "repeat": 0.9779958738255428,
+      "fresh_native": 1.0,
+      "balanced": 0.9791245254532929,
+      "fixed_128": 0.9745448748955631,
+      "aggressive": 0.9714529923925949
+    }
+  },
+  "19": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.9760656230303564,
+      "balanced": 0.9741491139351831,
+      "fixed_128": 0.9717626386995588,
+      "aggressive": 0.9698690324377409
+    },
+    "vs_fresh_native": {
+      "shipped": 0.9760656230303564,
+      "repeat": 0.9760656230303564,
+      "fresh_native": 1.0,
+      "balanced": 0.9769267695645164,
+      "fixed_128": 0.9727227254738138,
+      "aggressive": 0.970015610571215
+    }
+  },
+  "20": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.9709134016387435,
+      "balanced": 0.9689712413702124,
+      "fixed_128": 0.9661404511674948,
+      "aggressive": 0.9639353663720446
+    },
+    "vs_fresh_native": {
+      "shipped": 0.9709134016387435,
+      "repeat": 0.9709134016387435,
+      "fresh_native": 1.0,
+      "balanced": 0.9717424842062061,
+      "fixed_128": 0.9671774914618237,
+      "aggressive": 0.9640562933321607
+    }
+  },
+  "21": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.960777523709013,
+      "balanced": 0.9586191606936078,
+      "fixed_128": 0.9553293977104496,
+      "aggressive": 0.9532140920217522
+    },
+    "vs_fresh_native": {
+      "shipped": 0.960777523709013,
+      "repeat": 0.960777523709013,
+      "fresh_native": 1.0,
+      "balanced": 0.961788912829984,
+      "fixed_128": 0.9565221772715946,
+      "aggressive": 0.953230582061768
+    }
+  },
+  "22": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.9507570760593934,
+      "balanced": 0.948637189804025,
+      "fixed_128": 0.9447382114536154,
+      "aggressive": 0.9424305219647333
+    },
+    "vs_fresh_native": {
+      "shipped": 0.9507570760593934,
+      "repeat": 0.9507570760593934,
+      "fresh_native": 1.0,
+      "balanced": 0.9518930565938173,
+      "fixed_128": 0.9461884188616743,
+      "aggressive": 0.9420961405977456
+    }
+  },
+  "23": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.9484787021972062,
+      "balanced": 0.9461939155416795,
+      "fixed_128": 0.942919726485203,
+      "aggressive": 0.940354609149407
+    },
+    "vs_fresh_native": {
+      "shipped": 0.9484787021972062,
+      "repeat": 0.9484787021972062,
+      "fresh_native": 1.0,
+      "balanced": 0.9494452017648007,
+      "fixed_128": 0.944142737786377,
+      "aggressive": 0.9407292995031001
+    }
+  },
+  "24": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.9372114242997229,
+      "balanced": 0.9347031059906483,
+      "fixed_128": 0.9306199888600618,
+      "aggressive": 0.9281556439910295
+    },
+    "vs_fresh_native": {
+      "shipped": 0.9372114242997229,
+      "repeat": 0.9372114242997229,
+      "fresh_native": 1.0,
+      "balanced": 0.9382072394940123,
+      "fixed_128": 0.9318292584612228,
+      "aggressive": 0.9281858757310585
+    }
+  },
+  "25": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.9253056154082934,
+      "balanced": 0.9222897703120648,
+      "fixed_128": 0.9182194787681573,
+      "aggressive": 0.9153437990120634
+    },
+    "vs_fresh_native": {
+      "shipped": 0.9253056154082934,
+      "repeat": 0.9253056154082934,
+      "fresh_native": 1.0,
+      "balanced": 0.9263866291426645,
+      "fixed_128": 0.919785116456327,
+      "aggressive": 0.9159081248259384
+    }
+  },
+  "26": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.9147483253448251,
+      "balanced": 0.9113284742682086,
+      "fixed_128": 0.9074606437711622,
+      "aggressive": 0.9046362663617842
+    },
+    "vs_fresh_native": {
+      "shipped": 0.9147483253448251,
+      "repeat": 0.9147483253448251,
+      "fresh_native": 1.0,
+      "balanced": 0.9158540741392199,
+      "fixed_128": 0.9088247365258051,
+      "aggressive": 0.9051153936355775
+    }
+  },
+  "27": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.9081477287718218,
+      "balanced": 0.9048057473286135,
+      "fixed_128": 0.9004450478577606,
+      "aggressive": 0.8974319511015346
+    },
+    "vs_fresh_native": {
+      "shipped": 0.9081477287718218,
+      "repeat": 0.9081477287718218,
+      "fresh_native": 1.0,
+      "balanced": 0.9090592615393636,
+      "fixed_128": 0.9014820881520895,
+      "aggressive": 0.8975391363616376
+    }
+  },
+  "28": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.9044026574615599,
+      "balanced": 0.900855466631488,
+      "fixed_128": 0.8966825703941486,
+      "aggressive": 0.8940056872315788
+    },
+    "vs_fresh_native": {
+      "shipped": 0.9044026574615599,
+      "repeat": 0.9044026574615599,
+      "fresh_native": 1.0,
+      "balanced": 0.9055038256892837,
+      "fixed_128": 0.897984367442065,
+      "aggressive": 0.8942796051185085
+    }
+  },
+  "29": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8939140758981575,
+      "balanced": 0.8901021283144981,
+      "fixed_128": 0.8852375665098281,
+      "aggressive": 0.8825084648872081
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8939140758981575,
+      "repeat": 0.8939140758981575,
+      "fresh_native": 1.0,
+      "balanced": 0.8946515471321989,
+      "fixed_128": 0.8865769242044472,
+      "aggressive": 0.8830279011477068
+    }
+  },
+  "30": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.88517710302977,
+      "balanced": 0.8810225290591149,
+      "fixed_128": 0.8762605719478768,
+      "aggressive": 0.8734691746185304
+    },
+    "vs_fresh_native": {
+      "shipped": 0.88517710302977,
+      "repeat": 0.88517710302977,
+      "fresh_native": 1.0,
+      "balanced": 0.8859347287571641,
+      "fixed_128": 0.8774863315890535,
+      "aggressive": 0.8740041848057107
+    }
+  },
+  "31": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8825231227005556,
+      "balanced": 0.8783044207965056,
+      "fixed_128": 0.8738209621388682,
+      "aggressive": 0.8712540125764039
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8825231227005556,
+      "repeat": 0.8825231227005556,
+      "fresh_native": 1.0,
+      "balanced": 0.8831543247878282,
+      "fixed_128": 0.8751630681734899,
+      "aggressive": 0.8714830409099571
+    }
+  },
+  "32": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8782650279231344,
+      "balanced": 0.8744677381528224,
+      "fixed_128": 0.8698890037084268,
+      "aggressive": 0.8670023305923222
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8782650279231344,
+      "repeat": 0.8782650279231344,
+      "fresh_native": 1.0,
+      "balanced": 0.8786342215968221,
+      "fixed_128": 0.870776717529279,
+      "aggressive": 0.8669372865455931
+    }
+  },
+  "33": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8673330475059731,
+      "balanced": 0.8635064421089662,
+      "fixed_128": 0.8584366709174326,
+      "aggressive": 0.8562050188352901
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8673330475059731,
+      "repeat": 0.8673330475059731,
+      "fresh_native": 1.0,
+      "balanced": 0.868361842780294,
+      "fixed_128": 0.8594627178517509,
+      "aggressive": 0.8558065095349076
+    }
+  },
+  "34": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8648723670902775,
+      "balanced": 0.8605785438928221,
+      "fixed_128": 0.8561866965686059,
+      "aggressive": 0.8533320874191989
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8648723670902775,
+      "repeat": 0.8648723670902775,
+      "fresh_native": 1.0,
+      "balanced": 0.8654055450507894,
+      "fixed_128": 0.8572054145962505,
+      "aggressive": 0.8531452002990194
+    }
+  },
+  "35": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8605785438928221,
+      "balanced": 0.8565879542089911,
+      "fixed_128": 0.851640942204242,
+      "aggressive": 0.8489832974216907
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8605785438928221,
+      "repeat": 0.8605785438928221,
+      "fresh_native": 1.0,
+      "balanced": 0.8611996687334184,
+      "fixed_128": 0.8527741743986632,
+      "aggressive": 0.8492682086686308
+    }
+  },
+  "36": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8575352153965672,
+      "balanced": 0.8537177711329024,
+      "fixed_128": 0.849079489321783,
+      "aggressive": 0.8467095041261744
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8575352153965672,
+      "repeat": 0.8575352153965672,
+      "fresh_native": 1.0,
+      "balanced": 0.8584742315641353,
+      "fixed_128": 0.8498746756958797,
+      "aggressive": 0.846832263312959
+    }
+  },
+  "37": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8571357899828503,
+      "balanced": 0.853440188792636,
+      "fixed_128": 0.8493451621887047,
+      "aggressive": 0.8464310056725738
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8571357899828503,
+      "repeat": 0.8571357899828503,
+      "fresh_native": 1.0,
+      "balanced": 0.8577514181434414,
+      "fixed_128": 0.8499846092959852,
+      "aggressive": 0.8463082464857893
+    }
+  },
+  "38": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8580977089837738,
+      "balanced": 0.854318741480146,
+      "fixed_128": 0.8503290679096492,
+      "aggressive": 0.8476558492004163
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8580977089837738,
+      "repeat": 0.8580977089837738,
+      "fresh_native": 1.0,
+      "balanced": 0.8589652683112733,
+      "fixed_128": 0.851034475176993,
+      "aggressive": 0.847693409847119
+    }
+  },
+  "39": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8488110681148586,
+      "balanced": 0.8448168139776908,
+      "fixed_128": 0.840237163419961,
+      "aggressive": 0.8375428741040412
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8488110681148586,
+      "repeat": 0.8488110681148586,
+      "fresh_native": 1.0,
+      "balanced": 0.849454179675476,
+      "fixed_128": 0.8413630667077086,
+      "aggressive": 0.8377050261641968
+    }
+  },
+  "40": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.848778088034827,
+      "balanced": 0.8455716913650821,
+      "fixed_128": 0.8404570306201721,
+      "aggressive": 0.838218049631356
+    },
+    "vs_fresh_native": {
+      "shipped": 0.848778088034827,
+      "repeat": 0.848778088034827,
+      "fresh_native": 1.0,
+      "balanced": 0.849824289462498,
+      "fixed_128": 0.8414345235477771,
+      "aggressive": 0.8379184805710684
+    }
+  },
+  "41": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8405971959603067,
+      "balanced": 0.8355109347287571,
+      "fixed_128": 0.831205202057957,
+      "aggressive": 0.8292016621960336
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8405971959603067,
+      "repeat": 0.8405971959603067,
+      "fresh_native": 1.0,
+      "balanced": 0.8401263137065212,
+      "fixed_128": 0.8327167890594082,
+      "aggressive": 0.8293491564428419
+    }
+  },
+  "42": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8445282382774137,
+      "balanced": 0.839487782712575,
+      "fixed_128": 0.8360175454025769,
+      "aggressive": 0.8337391715403896
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8445282382774137,
+      "repeat": 0.8445282382774137,
+      "fresh_native": 1.0,
+      "balanced": 0.8444274658106503,
+      "fixed_128": 0.8370197733902056,
+      "aggressive": 0.8338087961537898
+    }
+  },
+  "43": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8346726910279525,
+      "balanced": 0.8299922680034593,
+      "fixed_128": 0.8255711050525483,
+      "aggressive": 0.8234017486771323
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8346726910279525,
+      "repeat": 0.8346726910279525,
+      "fresh_native": 1.0,
+      "balanced": 0.8343016651275963,
+      "fixed_128": 0.8270350541606203,
+      "aggressive": 0.8234200709438166
+    }
+  },
+  "44": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8314287337115049,
+      "balanced": 0.8264175937733609,
+      "fixed_128": 0.8220367398091553,
+      "aggressive": 0.8198582223003972
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8314287337115049,
+      "repeat": 0.8314287337115049,
+      "fresh_native": 1.0,
+      "balanced": 0.8311713058645911,
+      "fixed_128": 0.8230206455300998,
+      "aggressive": 0.8196960702402416
+    }
+  },
+  "45": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8270579569939757,
+      "balanced": 0.8222456136493558,
+      "fixed_128": 0.8180507306919954,
+      "aggressive": 0.8158777098632426
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8270579569939757,
+      "repeat": 0.8270579569939757,
+      "fresh_native": 1.0,
+      "balanced": 0.8272814886475236,
+      "fixed_128": 0.8192581680664879,
+      "aggressive": 0.8164118039370887
+    }
+  },
+  "46": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8186370432258916,
+      "balanced": 0.8135196341409788,
+      "fixed_128": 0.8093678085103264,
+      "aggressive": 0.8065782434076485
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8186370432258916,
+      "repeat": 0.8186370432258916,
+      "fresh_native": 1.0,
+      "balanced": 0.8185820764258388,
+      "fixed_128": 0.8104964601380766,
+      "aggressive": 0.8069117086613019
+    }
+  },
+  "47": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8251616023921552,
+      "balanced": 0.8207138721545519,
+      "fixed_128": 0.8167241985840552,
+      "aggressive": 0.8141682423816015
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8251616023921552,
+      "repeat": 0.8251616023921552,
+      "fresh_native": 1.0,
+      "balanced": 0.8248189760051595,
+      "fixed_128": 0.8171373656977852,
+      "aggressive": 0.8139410462747168
+    }
+  },
+  "48": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8182724301188748,
+      "balanced": 0.8140390704014775,
+      "fixed_128": 0.8096472230772613,
+      "aggressive": 0.8075969614352931
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8182724301188748,
+      "repeat": 0.8182724301188748,
+      "fresh_native": 1.0,
+      "balanced": 0.8180571434853349,
+      "fixed_128": 0.8106586121982323,
+      "aggressive": 0.8075548202219193
+    }
+  },
+  "49": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8114318118523078,
+      "balanced": 0.8061339284405552,
+      "fixed_128": 0.8023677865236064,
+      "aggressive": 0.7997806824677894
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8114318118523078,
+      "repeat": 0.8114318118523078,
+      "fresh_native": 1.0,
+      "balanced": 0.8109929935652199,
+      "fixed_128": 0.8032545842311244,
+      "aggressive": 0.7996487621476628
+    }
+  },
+  "50": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8080385280623836,
+      "balanced": 0.8037456209782624,
+      "fixed_128": 0.7993171291206778,
+      "aggressive": 0.7970772320185274
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8080385280623836,
+      "repeat": 0.8080385280623836,
+      "fresh_native": 1.0,
+      "balanced": 0.8082574791492605,
+      "fixed_128": 0.8000060463480058,
+      "aggressive": 0.7962747167377571
+    }
+  },
+  "51": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8096151591105639,
+      "balanced": 0.8047093722058544,
+      "fixed_128": 0.8007545109420576,
+      "aggressive": 0.7983066561130411
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8096151591105639,
+      "repeat": 0.8096151591105639,
+      "fresh_native": 1.0,
+      "balanced": 0.8090068598566466,
+      "fixed_128": 0.8014452603960541,
+      "aggressive": 0.7975499464989813
+    }
+  },
+  "52": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.7966219236914237,
+      "balanced": 0.7918553860135145,
+      "fixed_128": 0.787509344356009,
+      "aggressive": 0.7855919191475016
+    },
+    "vs_fresh_native": {
+      "shipped": 0.7966219236914237,
+      "repeat": 0.7966219236914237,
+      "fresh_native": 1.0,
+      "balanced": 0.7961547058909751,
+      "fixed_128": 0.7885399718569984,
+      "aggressive": 0.7853299107339167
+    }
+  },
+  "53": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8030411298242528,
+      "balanced": 0.7987060815267578,
+      "fixed_128": 0.7939001509754775,
+      "aggressive": 0.7918590504668513
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8030411298242528,
+      "repeat": 0.8030411298242528,
+      "fresh_native": 1.0,
+      "balanced": 0.8030521231842633,
+      "fixed_128": 0.7948492443897219,
+      "aggressive": 0.7916217771132903
+    }
+  },
+  "54": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.7959714832241326,
+      "balanced": 0.7908275068525278,
+      "fixed_128": 0.7866133855151488,
+      "aggressive": 0.7838797033258579
+    },
+    "vs_fresh_native": {
+      "shipped": 0.7959714832241326,
+      "repeat": 0.7959714832241326,
+      "fresh_native": 1.0,
+      "balanced": 0.795370512876889,
+      "fixed_128": 0.787436055289272,
+      "aggressive": 0.7840940738460637
+    }
+  },
+  "55": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.7958276534306612,
+      "balanced": 0.7906406197323483,
+      "fixed_128": 0.7867013323952333,
+      "aggressive": 0.7841243055860927
+    },
+    "vs_fresh_native": {
+      "shipped": 0.7958276534306612,
+      "repeat": 0.7958276534306612,
+      "fresh_native": 1.0,
+      "balanced": 0.7950865177432831,
+      "fixed_128": 0.7879133503363969,
+      "aggressive": 0.7842882898729168
+    }
+  },
+  "56": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.7888102252905912,
+      "balanced": 0.783716635152368,
+      "fixed_128": 0.7800182856221509,
+      "aggressive": 0.7782043812204096
+    },
+    "vs_fresh_native": {
+      "shipped": 0.7888102252905912,
+      "repeat": 0.7888102252905912,
+      "fresh_native": 1.0,
+      "balanced": 0.7885152367969747,
+      "fixed_128": 0.7807191123228236,
+      "aggressive": 0.7777783885200006
+    }
+  },
+  "57": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.7956774108438504,
+      "balanced": 0.7912736540462894,
+      "fixed_128": 0.787156640722337,
+      "aggressive": 0.7852034870937954
+    },
+    "vs_fresh_native": {
+      "shipped": 0.7956774108438504,
+      "repeat": 0.7956774108438504,
+      "fresh_native": 1.0,
+      "balanced": 0.7953787578968969,
+      "fixed_128": 0.7881103147032525,
+      "aggressive": 0.7852520411005086
+    }
+  },
+  "58": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.7933651407882972,
+      "balanced": 0.7887433490171936,
+      "fixed_128": 0.7850999662870293,
+      "aggressive": 0.7828270891048473
+    },
+    "vs_fresh_native": {
+      "shipped": 0.7933651407882972,
+      "repeat": 0.7933651407882972,
+      "fresh_native": 1.0,
+      "balanced": 0.7928676912478196,
+      "fixed_128": 0.7857375811676414,
+      "aggressive": 0.7821528296908667
+    }
+  },
+  "59": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.7985375166732627,
+      "balanced": 0.7943197308825469,
+      "fixed_128": 0.7904977060522111,
+      "aggressive": 0.788904584964015
+    },
+    "vs_fresh_native": {
+      "shipped": 0.7985375166732627,
+      "repeat": 0.7985375166732627,
+      "fresh_native": 1.0,
+      "balanced": 0.7978403544259267,
+      "fixed_128": 0.7908778930859094,
+      "aggressive": 0.7884107998768743
+    }
+  },
+  "60": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8115206748457265,
+      "balanced": 0.8073147985283555,
+      "fixed_128": 0.804940232766076,
+      "aggressive": 0.8030521231842633
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8115206748457265,
+      "repeat": 0.8115206748457265,
+      "fresh_native": 1.0,
+      "balanced": 0.8106164709848585,
+      "fixed_128": 0.8056007504800434,
+      "aggressive": 0.802486881257054
+    }
+  },
+  "61": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8105789103381558,
+      "balanced": 0.8068695674479281,
+      "fixed_128": 0.8043869003122114,
+      "aggressive": 0.8026133048971754
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8105789103381558,
+      "repeat": 0.8105789103381558,
+      "fresh_native": 1.0,
+      "balanced": 0.8094438459170661,
+      "fixed_128": 0.804802815765944,
+      "aggressive": 0.8015240461427964
+    }
+  },
+  "62": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8143349750084282,
+      "balanced": 0.8104304999780133,
+      "fixed_128": 0.8074210676751242,
+      "aggressive": 0.8056657945267724
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8143349750084282,
+      "repeat": 0.8143349750084282,
+      "fresh_native": 1.0,
+      "balanced": 0.8132310584407019,
+      "fixed_128": 0.8079899740556704,
+      "aggressive": 0.8054669979332483
+    }
+  },
+  "63": {
+    "vs_shipped": {
+      "shipped": 1.0,
+      "repeat": 1.0,
+      "fresh_native": 0.8258642613194963,
+      "balanced": 0.8222758453893848,
+      "fixed_128": 0.8202869633408089,
+      "aggressive": 0.8187002550459522
+    },
+    "vs_fresh_native": {
+      "shipped": 0.8258642613194963,
+      "repeat": 0.8258642613194963,
+      "fresh_native": 1.0,
+      "balanced": 0.8252632909722527,
+      "fixed_128": 0.8206094352344517,
+      "aggressive": 0.8179948477786084
+    }
+  }
+}

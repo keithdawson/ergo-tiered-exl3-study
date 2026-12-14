@@ -39,6 +39,8 @@ We ran the unchanged `Ergo-EXL3-3.25bpw` (`7bdc9cac`) router over **5.5M tokens*
 
 ![Routing exposure across 90 domains on 5.5M tokens](charts/v2-exposure.png)
 
+![Domain specialization by layer depth and expert breadth across 90 domains](charts/discord-domain-routing.png)
+
 | Experts selected / layer | Uniform random | Keep domains | Tool spans | Contrast domains | Highest keep domain |
 |---:|---:|---:|---:|---:|---|
 | 32 | 12.50% | 3.61% | 5.52% | 11.76% | `agentic_tool_use` 5.93% |
@@ -68,6 +70,8 @@ To replace proxy assumptions with real weights, we fetched **192 real BF16 exper
 
 ![192-expert BF16 pilot depth reversal and EP4 CPU stall](charts/ergo-pilot.png)
 
+![Ergo EXL3 quantization physics: 2/3 vs 3/2 depth reversal and equal-byte bit swaps](charts/discord-quant-physics.png)
+
 **Three major findings from real BF16 weights:**
 1. **Clean up/down reversal with depth at 5 total bits:**
    - **L1–L7:** `2/3` beats `3/2` on **80 / 80** experts (100%!).
@@ -87,7 +91,23 @@ To replace proxy assumptions with real weights, we fetched **192 real BF16 exper
    | `middle` | 160 | 52 | 697.1 | 662.7 | 0.003724 | **0.64187** | **82.30%** | 0.003149 | **90.58%** | 0.9911 |
    | `more_early` | 240 | 32 | 1379.1 | 419.4 | 0.003738 | 0.64204 | 82.26% | 0.002678 | 90.56% | 0.9855 |
 
-   - **Crucial real-world correction to the static proxy:** All three arms had tiny KL (`0.0035–0.0037` nats) and zero accuracy loss (`middle` actually posted the lowest NLL and highest assistant accuracy `+0.074%` vs `less_early`, 95% CI `[+0.010%, +0.139%]`). **However, pushing L1 all the way to 240/256 experts (`more_early`) did *not* beat `less_early` on KL** and raised long-context (`4097–8192`) tool disagreement (`0.453%` vs `0.298%`, `+0.155%`, 95% CI `[+0.016%, +0.372%]`). Why? Crossing `160 → 240` in L1 leaves the cold tail and hits L1's **hot body** (`L1 ΔSSE` jumps `6.7×`, dropping immediate `L2` routing overlap from `0.9955 → 0.9855` across all 62 remaining layers), while `32 → 72` cold contrast experts in L40 still sit deep in the cold tail. **Takeaway:** Cap early-layer demotions around **~128–160 experts** (protecting L1–15's hot body) while also taking the cold contrast tail (~48–64 experts) in mid/late layers!
+   - *Takeaway:* Pushing L1 past 160 to `240/256` hits L1's hot body (`6.7×` local ΔSSE jump, `L2` overlap `0.9955 → 0.9855`, higher `4K–8K` tool disagreement `+0.155%`), motivating our clean same-width union follow-up below.
+
+4. **Paired L10 + L40 224-Expert Same-Width Union A/B (`data/l10-l40-union/` — direct `KL(fresh_native || arm)`, `1,536 MiB` saved per arm):**
+   - To eliminate re-encoding drift (`KL(shipped || fresh_native) = 0.003164`), we re-encoded the **exact same 224-expert union** (`160` L10 `3/3` + `64` L40 `4/4`) as `fresh_native`, then substituted `2/2` experts into that same re-encoded baseline across three equal-byte (`1,536 MiB`) arms (`exact 0.000000 repeat drift`):
+
+   | Arm (`1,536 MiB` saved) | L10 `2/2` | L40 `2/2` | Local ΔSSE | Asst `KL_fresh` ↓ | Tool `KL_fresh` ↓ | Non-Tool `KL_fresh` ↓ | Asst NLL ↓ | Asst Acc ↑ | Tool Acc ↑ | `4K–8K` Tool Dis ↓ |
+   |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+   | `fresh_native` (control) | 0 | 0 | `0` | `0.000000` | `0.000000` | `0.000000` | `0.64225` | `82.26%` | `90.51%` | `0.000%` |
+   | **`balanced` (8.4% / 6.5%)** | 64 | 64 | `1,455` | **`0.002921`** | `0.001883` | **`0.003430`** | `0.64198` | `82.28%` | `90.49%` | `0.386%` |
+   | **`fixed_128` (25.0% / 2.3%)** | 128 | 32 | **`1,367`** | `0.003063` | **`0.001701`** | `0.003732` | **`0.64176`** | **`82.30%`** | **`90.53%`** | **`0.309%`** |
+   | `aggressive` (35.3% / 0.8%) | 160 | 16 | `1,771` | `0.003238` | `0.001777` | `0.003955` | `0.64278` | `82.26%` | `90.52%` | `0.331%` |
+
+   - **Clean verdict:** `aggressive` (`35%` L10 exposure) is **statistically worse** than `balanced` on Asst `KL_fresh` (`+0.000318`, 95% CI `[+0.000036, +0.000631]`) and `4K–8K` Asst `KL_fresh` (`+0.000371`, CI `[+0.000079, +0.000737]`). Meanwhile **`fixed_128` (`≤ 25%` early exposure + light `32`-expert late tail)** won on **Tool `KL_fresh` (`0.001701`)**, **NLL (`0.64176`)**, **accuracy (`82.30%` / `90.53%`)**, **local BF16 ΔSSE (`1,367`)**, and **statistically lower `4K–8K` tool disagreement vs `balanced`** (`−0.077%`, CI `[−0.177%, −0.017%]`)!
+5. **Zero-Leak Output-Energy (`P_e`) vs `gate²` Check (`data/energy-ranking/`):**
+   - Computing `P_e = Σ g² · mean(y_shipped²)` strictly on fit activations (`371,889` tokens) and scoring on dev showed `P_e` helps on unweighted tokens (`−10%` to `−21%`) and deep `50%` cuts (`−22.3%` overall SSE), but does **not** beat `gate²` at `25%–37.5%` under equal-domain weights (`225.7` vs `252.6`, `483.3` vs `484.0`). Explicit tool-mass protection matters 10× more than `||y||²` variance (`L40e228` alone caused `>35%` of total tool SSE when tool mass wasn't explicitly protected).
+6. **2M-Context Placement & NUMA Stress Test (`data/placement-2m/`):**
+   - For **2,000,000-token context** on 4×96 GiB GPUs, bounding DSpark's `32K` sliding-window KV (`pool.py`) lifts the 2M-token routed floor from `62 GiB → 68–70 GiB/GPU` (`+8.29 GiB/GPU` free), making `base68_plus_any` (`68 GiB` static tailored base + `5` uniform elastic slots → `76 GiB` normal) the fastest daily C1/C2 placement (`206.6 / 336.3 µs`) with only `+7.5% / +9.3%` penalty at 2M tokens — **provided** CPU weights are NUMA-mirrored and split across both EPYC sockets (`450 GB/s` single-socket degrades `68 GiB` by `+58%` C1 / `2.25×` C8!). ([Full Exp 1–3 report](docs/EXPERIMENTS_1_2_3_REPORT.md))
 
 ---
 
@@ -150,8 +170,8 @@ Our local test box is a single 24 GB RTX 4090 + 47 GiB RAM, so we could only spl
 - **Runtime / Hyperflare integration branches:** [`hyperflare-inference@ergo-tiered-exl3`](https://github.com/keithdawson/hyperflare-inference/tree/ergo-tiered-exl3) · [`hyperflare-recipes@ergo-tiered-exl3`](https://github.com/keithdawson/hyperflare-recipes/tree/ergo-tiered-exl3) *(tracks mixed-width EXL3 / EP4+CPU integration separately)*.
 - **All 23 research, BF16-fetch, quantization, placement & plotting tools:** [`tools/`](tools/README.md) (including `fetch_ergo_bf16_experts.py` for HTTP range-request single-expert BF16 downloads, `pilot_codec.py`, `splice_probe.py`, `cross_forward.py`, `plan_tiered_exl3.py`, `check_290.py`, `ep4_replay.py`, and chart generators).
 - **[`AGENT_DATA_GUIDE.md`](AGENT_DATA_GUIDE.md)** — Complete file schemas, caveats, and Python loading snippets for your RunPod agent.
-- **Detailed technical notes:** [`ERGO_290_DECISION.md`](docs/ERGO_290_DECISION.md) · [`ERGO_OVERNIGHT_RESULTS.md`](docs/ERGO_OVERNIGHT_RESULTS.md) · [`HBP_V2_PER_EXPERT_NOTE.md`](docs/HBP_V2_PER_EXPERT_NOTE.md) · [`DENSE_6BIT_VS_5BIT_ROI.md`](docs/DENSE_6BIT_VS_5BIT_ROI.md) · [`ROUTING_METHODS.md`](docs/ROUTING_METHODS.md)
-- **Raw aggregate data:** [`data/routing/v2/`](data/routing/v2/) · [`data/pilot-192/`](data/pilot-192/) · [`data/early-splice/`](data/early-splice/) · [`data/cross-forward/`](data/cross-forward/) · [`data/check-290/`](data/check-290/) · [`data/ep4-replay/`](data/ep4-replay/)
+- **Detailed technical notes:** [`EXPERIMENTS_1_2_3_REPORT.md`](docs/EXPERIMENTS_1_2_3_REPORT.md) · [`ERGO_290_DECISION.md`](docs/ERGO_290_DECISION.md) · [`ERGO_OVERNIGHT_RESULTS.md`](docs/ERGO_OVERNIGHT_RESULTS.md) · [`HBP_V2_PER_EXPERT_NOTE.md`](docs/HBP_V2_PER_EXPERT_NOTE.md) · [`DENSE_6BIT_VS_5BIT_ROI.md`](docs/DENSE_6BIT_VS_5BIT_ROI.md) · [`ROUTING_METHODS.md`](docs/ROUTING_METHODS.md)
+- **Raw aggregate data:** [`data/routing/v2/`](data/routing/v2/) · [`data/pilot-192/`](data/pilot-192/) · [`data/early-splice/`](data/early-splice/) · [`data/cross-forward/`](data/cross-forward/) · [`data/l10-l40-union/`](data/l10-l40-union/) · [`data/energy-ranking/`](data/energy-ranking/) · [`data/placement-2m/`](data/placement-2m/) · [`data/check-290/`](data/check-290/) · [`data/ep4-replay/`](data/ep4-replay/)
 - **Reproduce everything on CPU (Python 3.11 + NumPy):**
   ```bash
   python scripts/analyze_routes.py
