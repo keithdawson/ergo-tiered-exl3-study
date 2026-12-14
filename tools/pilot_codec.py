@@ -11,7 +11,8 @@ q.NO_SWAP=True
 def encode(W,H,count,k,key,seed,verify=False,export=None):
     args=dict(seed=seed,K=int(k),devices=[DEV],device_ratios=None,apply_out_scales=None,
               debug_dir='runs/codec-debug',key=key,mul1=True,scaled_hessian=True)
-    h=dict(H=H,count=count,finalized=False,num_total=0,first_key=key,inf_nan=torch.zeros(2,dtype=torch.long,device=DEV),device=DEV)
+    # Clone H defensively: exl3_lib.finalize_capture_H mutates H in-place (damping, sign flips, Hadamard).
+    h=dict(H=H.clone(),count=count,finalized=False,num_total=0,first_key=key,inf_nan=torch.zeros(2,dtype=torch.long,device=DEV),device=DEV)
     _,err,obj=q.quantize_exl3(W.float().clone(),h,args,False)
     assert not args['q_fallback'] and int(obj['mul1'].item())&0xffffffff==0x83dcd12d and 'mcg' not in obj
     result=reconstruct(obj['trellis'],obj['suh'],obj['svh'],dtype=torch.float32)

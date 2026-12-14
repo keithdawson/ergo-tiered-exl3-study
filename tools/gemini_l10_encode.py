@@ -90,7 +90,7 @@ def encode_layer(l: int, experts: list[int], native_k: int) -> None:
         encoded_pairs = {}
         for k in (native_k, 2):
             up_path = MAT / f"{name}-u{k}.safetensors"
-            u_val, u_det = encode(raw["up_proj"], Hu, 1, k, "up", l, verify=(i % 32 == 0), export=up_path)
+            u_val, u_det = encode(raw["up_proj"], Hu.clone(), 1, k, "up", l, verify=(i % 32 == 0), export=up_path)
             info["codec"][f"u{k}"] = u_det
             info["sha"][up_path.name] = hashlib.sha256(up_path.read_bytes()).hexdigest()
 

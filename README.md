@@ -93,7 +93,8 @@ To replace proxy assumptions with real weights, we fetched **192 real BF16 exper
 
    - *Takeaway:* Pushing L1 past 160 to `240/256` hits L1's hot body (`6.7×` local ΔSSE jump, `L2` overlap `0.9955 → 0.9855`, higher `4K–8K` tool disagreement `+0.155%`), motivating our clean same-width union follow-up below.
 
-4. **Paired L10 + L40 224-Expert Same-Width Union A/B (`data/l10-l40-union/` — direct `KL(fresh_native || arm)`, `1,536 MiB` saved per arm):**
+4. **Paired L10 + L40 224-Expert Same-Width Union A/B (`data/l10-l40-union/` — ⚠️ PROVISIONAL, RE-RUNNING WITH PRISTINE HESSIAN):**
+   > **⚠️ Notice (13 Dec 2026):** Independent validation caught an in-place Hessian mutation bug in the initial `gemini_l10_encode.py` (`e060a1b`): `exl3_lib.finalize_capture_H` mutates `Hu` in-place, so while all 224 `fresh_native` pairs were clean, the subsequent `2/2` up-projection encodes reused the mutated `Hu` (inflating L40 `2/2` local error by ~30–50%). Both `tools/pilot_codec.py` and `tools/gemini_l10_encode.py` are now fixed with `H.clone()` (width-order invariance verified), and a clean re-run (`v2`) is executing now and will replace `data/l10-l40-union/` once complete. Treat the L10/L40 arm ranking below as **provisional** until replaced!
    - To eliminate re-encoding drift (`KL(shipped || fresh_native) = 0.003164`), we re-encoded the **exact same 224-expert union** (`160` L10 `3/3` + `64` L40 `4/4`) as `fresh_native`, then substituted `2/2` experts into that same re-encoded baseline across three equal-byte (`1,536 MiB`) arms (`exact 0.000000 repeat drift`):
 
    | Arm (`1,536 MiB` saved) | L10 `2/2` | L40 `2/2` | Local ΔSSE | Asst `KL_fresh` ↓ | Tool `KL_fresh` ↓ | Non-Tool `KL_fresh` ↓ | Asst NLL ↓ | Asst Acc ↑ | Tool Acc ↑ | `4K–8K` Tool Dis ↓ |
