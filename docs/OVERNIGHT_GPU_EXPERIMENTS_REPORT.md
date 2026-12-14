@@ -12,10 +12,10 @@
    - Pure 2-bucket `two_bucket_128` (`128×2/2 + 128×4/4`) and `asym_43` (`96×2/2 + 128×4/3 + 32×4/4`) also statistically beat `uniform_33` on Assistant `KL_fresh` (`−18.4%` and `−18.7%`), confirming both bit-swapping and late-layer `4/3` efficiency — **but** pushing `2/2` to `128` experts (`24.5%` tool exposure) hurt Tool KL (`0.000280` vs `0.000227`) and local RMS (`9.32%`).
    - *Design lesson:* Keep the cold `2/2` tail compact (`≤ 64–80` experts in late layers) and protect the middle body at `3/3` (or fund a `64×2/2 + 192×4/4` 2-bucket late layer cross-layer using early-layer savings!).
 
-2. **Job 2 (`data/overnight-early5-cascade/`): Compressing 5 early `2/3` layers simultaneously (`L1, L3, L4, L5, L7` down-only → `2/2`) is completely benign through `64–96` experts/layer (`1,536–2,304 MiB` saved), then hits a statistically significant knee at `128`/layer (`3,072 MiB`).**
-   - `early_64` (`−1,536 MiB`, `7–10%` fit score) and `early_96` (`−2,304 MiB`, `13–18%` fit score) showed **zero runaway cascade** across all 63 layers (`L63` overlap `80.96%` and `80.81%` vs `80.81%` for `shipped`; `Asst KL_fresh: 0.003408` and `0.003274` vs `0.003472` shipped; `Tool KL_fresh: 0.001648` and `0.001432` vs `0.001673` shipped).
-   - Pushing to `early_128` (`−3,072 MiB`, `21–28%` fit score) triggered statistically significant regressions: `e128 − e96` Asst `KL_fresh = +0.000218` (**95% CI `[+0.000039, +0.000469]`**), `4K–8K` Tool `KL_fresh = +0.000120` (**CI `[+0.000015, +0.000272]`**), and `e128 − e64` Tool NLL `+0.001482` (**CI `[+0.000037, +0.003958]`**).
-   - *Contrast with Exp 3 v2 (`L10` `3/3→2/2`):* Down-only `2/3 → 2/2` in `L1–L7` (`lw = 0.33`) stays safe up to **`64–96`/layer**, whereas `3/3 → 2/2` (touching `up_proj`) in `L10` already hurt at `128`/layer — cleanly distinguishing `up`-preserving early demotions from full `3/3 → 2/2` demotions!
+2. **Job 2 (`data/overnight-early5-cascade/`): Compressing 5 early `2/3` layers simultaneously (`L1, L3, L4, L5, L7` down-only → `2/2`) produces NO runaway cascade and NO sharp KL cliff up to `128`/layer (`3,072 MiB`), with only mild monotonic creep in immediate `L08` router flips and Tool NLL.**
+   - Because any perturbation at `L1` (even re-encoding `shipped` at the exact same bit width with a different Hessian) amplifies across 62 downstream top-8 routers to a `~19.2%` flip floor (`~0.0034` nats), all four arms sit inside the same `~3.3–3.5 × 10⁻³` KL band (`shipped = 0.003472`, `early_64 = 0.003408`, `early_96 = 0.003274`, `early_128 = 0.003493`). Neither `e96 − e64` (`−0.000134`, `16/36` groups worse, n.s.) nor `e128 − e64` (`+0.000084`, `19/36` groups worse, n.s.) is significant on Assistant KL — the `e96` dip is noise inside the `L1` butterfly-effect floor.
+   - The real, clean monotonic signals are gentle: immediate `L08` router flips climb `1.44%` (`e64`) → `1.76%` (`e96`) → `2.08%` (`e128`), Tool Disagreement climbs `0.573% → 0.586% → 0.648%`, and Tool NLL climbs `0.32424 → 0.32453 → 0.32572` (`15/22` tool groups worse at `128` vs `64`, `Δ = +0.00148`, 95% CI `[+0.00004, +0.00396]`).
+   - *Contrast with Exp 3 v2 (`L10` `3/3→2/2`):* Down-only `2/3 → 2/2` in `L1–L7` (`lw = 0.33`) is dramatically more forgiving than `3/3 → 2/2` (touching `up_proj`) in `L10` — safely supporting `64–96`/layer (`≤ 18%` fit exposure) with zero cascade blowup!
 
 3. **Job 3 (`data/overnight-bf16-midlate/`): Filling the 6-layer blind spot (`L24, L28, L32, L48, L52, L56`, 96 new BF16 experts → 18 layers / 288 total BF16 experts) pinpoints the exact `2/3 ↔ 3/2` & `3/4 ↔ 4/3` reversal between `L24` and `L28` and uncovers a high-ROI `3/3 → 4/3` zone in `L48–L56`!**
    - `L24`: `2/3` still wins `10/16` (`3/2` wins `6/16`; `4/3` beats `3/4` on `6/16`).
@@ -62,17 +62,15 @@ Inside a single layer constrained to `3.00 bpw`, `three_bucket_64` clearly outpe
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `fresh_native` (union control) | `0` | `0%` | `100.00%` | `100.00%` | `0.000000` | `0.000000` | `0.000000` | `0.32501` | `0.000%` |
 | `shipped` (HBP 3.25) | `0` | `0%` | `98.46%` | `80.81%` | `0.003472` | `0.001673` | `0.000721` | `0.32539` | `0.524%` |
-| **`early_64`** (`64/layer`) | `1,536` | `7.0–10.0%` | **`98.56%`** | **`80.96%`** | `0.003408` | `0.001648` | `0.000796` | **`0.32424`** | `0.573%` |
-| **`early_96` ★** (`96/layer`) | **`2,304`** | `13.3–18.2%` | `98.24%` | `80.81%` | **`0.003274`** | **`0.001432`** | **`0.000667`** | `0.32453` | `0.586%` |
-| `early_128` (`128/layer`) | `3,072` | `21.3–28.4%` | `97.92%` | `80.59%` | `0.003493` | `0.001597` | `0.000787` | `0.32572` | `0.648%` |
+| **`early_64`** (`64/layer`) | `1,536` | `7.0–10.0%` | **`98.56%`** (`1.44%` flips) | **`80.96%`** | `0.003408` | `0.001648` | `0.000796` | **`0.32424`** | `0.573%` |
+| **`early_96`** (`96/layer`) | `2,304` | `13.3–18.2%` | `98.24%` (`1.76%` flips) | `80.81%` | `0.003274` | `0.001432` | `0.000667` | `0.32453` | `0.586%` |
+| `early_128` (`128/layer`) | `3,072` | `21.3–28.4%` | `97.92%` (`2.08%` flips) | `80.59%` | `0.003493` | `0.001597` | `0.000787` | `0.32572` | `0.648%` |
 
-**Statistically significant knee between `96` and `128`/layer (paired bootstrap 95% CIs):**
-- `early_128 − early_96` on **Assistant `KL_fresh`**: **`+0.000218`**, 95% CI **`[+0.000039, +0.000469]`** *(significant)*
-- `early_128 − early_96` on **`4K–8K` Tool `KL_fresh`**: **`+0.000120`**, 95% CI **`[+0.000015, +0.000272]`** *(significant)*
-- `early_128 − early_64` on **Tool NLL**: **`+0.001482`**, 95% CI **`[+0.000037, +0.003958]`** *(significant)*
-- All contrasts between `early_64` and `early_96` span zero cleanly.
+**Honest statistical breakdown (10,000-draw paired source-group bootstrap, 36 groups):**
+- **No sharp KL cliff:** Perturbing `L1` (even re-encoding `shipped` at the same bit width) creates a `~0.0034` nat chaotic router-amplification floor across 62 downstream layers — ~15× larger than the bit-width delta between `64`, `96`, and `128`. Consequently, `early_96 − early_64` (`−0.000134`, 95% CI `[−0.000415, +0.000119]`, `16/36` groups worse) and `early_128 − early_64` (`+0.000084`, 95% CI `[−0.000200, +0.000442]`, `19/36` groups worse) both span zero cleanly. While `early_128 − early_96` clears 95% (`+0.000218`, CI `[+0.000039, +0.000469]`, `23/36` groups higher), that largely reflects comparing against `early_96`'s noisy dip (`0.00327`) rather than a cliff above `shipped` (`0.00347`) or `early_64` (`0.00341`).
+- **Real, mild monotonic creep:** Two signals move cleanly with `64 → 96 → 128`: immediate `L08` router flips right after the 5 spliced layers (`1.44% → 1.76% → 2.08%`), Tool Disagreement (`0.573% → 0.586% → 0.648%`), and Tool NLL (`0.32424 → 0.32453 → 0.32572`, with `15/22` tool groups worse at `128` than `64`, `Δ = +0.001482`, 95% CI `[+0.000037, +0.003958]`).
 
-**Design verdict:** Early `2/3 → 2/2` down-only compression across `L1–L7` does **not** trigger runaway multi-layer routing cascade through **`64–96` experts/layer (`≤ 18%` fit score exposure)** — safely recovering `~2.3 GiB` across just 5 layers! Stop before `128`/layer (`> 21–28%` exposure).
+**Design verdict:** Early `2/3 → 2/2` down-only compression across `L1–L7` is **highly forgiving** — zero runaway cascade even across 5 layers simultaneously! Capping early `2/3` layers around **`64–96` experts/layer (`≤ 18%` fit score exposure)** cleanly captures `~2.3 GiB` across these 5 layers while staying ahead of the mild `L08` flip and Tool NLL creep seen at `128`/layer.
 
 ---
 

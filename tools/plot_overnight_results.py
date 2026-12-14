@@ -6,7 +6,6 @@
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
 import numpy as np
 import matplotlib
@@ -165,12 +164,11 @@ def plot_job2() -> None:
     ax1.legend(loc="lower left", fontsize=8.8)
 
     arms = ["shipped", "early_64", "early_96", "early_128"]
-    xlabels = ["shipped\n(0 MiB)", "early_64\n(−1,536 MiB)", "early_96 ★\n(−2,304 MiB)", "early_128\n(−3,072 MiB)"]
+    xlabels = ["shipped\n(0 MiB)", "early_64\n(−1,536 MiB)", "early_96\n(−2,304 MiB)", "early_128\n(−3,072 MiB)"]
     x = np.arange(len(arms))
     asst = [paired["assistant/all"]["kl_vs_fresh"][a] * 1e3 for a in arms]
     tool = [paired["tool/all"]["kl_vs_fresh"][a] * 1e3 for a in arms]
     long_t = [paired["tool/4097-8192"]["kl_vs_fresh"][a] * 1e3 for a in arms]
-    tnll = [paired["tool/all"]["nll"][a] for a in arms]
 
     w = 0.25
     ax2.bar(x - w, asst, w, color="#1e40af", label="Assistant KL_fresh (×10⁻³)")
@@ -182,24 +180,24 @@ def plot_job2() -> None:
         ax2.text(x[i] + w, long_t[i] + 0.06, f"{long_t[i]:.2f}", ha="center", va="bottom", fontsize=8.0)
 
     ax2.annotate(
-        "Significant knee at 128/layer:\n• Asst KL +0.000218* vs e96\n• 4K–8K Tool KL +0.000120* vs e96\n• Tool NLL +0.00148* vs e64",
-        xy=(3, asst[3]),
-        xytext=(1.18, 4.18),
-        arrowprops=dict(arrowstyle="->", color="#dc2626", lw=1.5),
-        fontsize=8.3,
-        bbox=dict(boxstyle="round,pad=0.35", facecolor="#fef2f2", edgecolor="#ef4444"),
+        "No sharp KL cliff (e128−e64 Asst KL +0.08×10⁻³, n.s.;\ne96 dip is within the ~3.4×10⁻³ L1 chaos floor).\nMonotonic creep: L08 flips 1.44%→1.76%→2.08%;\nTool NLL +0.00148* at e128 vs e64 (15/22 groups).",
+        xy=(2.75, asst[3] + 0.25),
+        xytext=(1.02, 4.10),
+        arrowprops=dict(arrowstyle="->", color="#475569", lw=1.3),
+        fontsize=8.0,
+        bbox=dict(boxstyle="round,pad=0.35", facecolor="#f8fafc", edgecolor="#64748b"),
     )
     ax2.set_xticks(x)
     ax2.set_xticklabels(xlabels, fontsize=9.2)
     ax2.set_ylabel("End-to-End KL vs fresh_native (×10⁻³ nats)")
-    ax2.set_title("B. Flat Through 96/layer, Statistically Significant Knee at 128/layer")
-    ax2.set_ylim(0, 5.15)
+    ax2.set_title("B. End-to-End KL Stays Inside the L1 Re-Encode Floor (~3.4×10⁻³)")
+    ax2.set_ylim(0, 5.25)
     ax2.legend(loc="upper left", fontsize=8.3)
 
     fig.suptitle(
         "Overnight Job 2: 5-Layer Simultaneous Early Cascade Stress Test (L1, L3, L4, L5, L7 down_proj → 2-bit, 0.000000 Repeat Drift)\n"
-        "Early 2/3→2/2 down-only demotions stay completely benign through 64–96 experts/layer (≤18% fit exposure)",
-        fontsize=11.6,
+        "No runaway cascade or KL cliff up to 128/layer; mild monotonic creep in L08 flips & Tool NLL favors capping at 64–96/layer",
+        fontsize=11.4,
         fontweight="bold",
         y=1.03,
     )
