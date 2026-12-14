@@ -60,8 +60,9 @@ def plot_job1() -> None:
     ]
     colors = ["#64748b", "#0f766e", "#0284c7", "#7c3aed", "#d97706"]
 
-    asst_kl = [paired["assistant/all"]["kl_vs_fresh"][a] * 1e4 for a in arms]
-    tool_kl = [paired["tool/all"]["kl_vs_fresh"][a] * 1e4 for a in arms]
+    asst_ship = [paired["assistant/all"]["kl_vs_ship"][a] * 1e4 for a in arms]
+    tool_ship = [paired["tool/all"]["kl_vs_ship"][a] * 1e4 for a in arms]
+    asst_fresh = [paired["assistant/all"]["kl_vs_fresh"][a] * 1e4 for a in arms]
     nll_vals = [paired["assistant/all"]["nll"][a] for a in arms]
 
     dev_rms, tool_rms = [], []
@@ -76,57 +77,60 @@ def plot_job1() -> None:
         dev_rms.append(100.0 * np.sqrt(sa / ref_a))
         tool_rms.append(100.0 * np.sqrt(st / ref_t))
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.2))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8, 5.4))
     x = np.arange(len(arms))
-    w = 0.36
-    b1 = ax1.bar(x - w / 2, asst_kl, w, color=colors, edgecolor="#1e293b", linewidth=0.8, label="Assistant KL_fresh (×10⁻⁴)")
-    b2 = ax1.bar(x + w / 2, tool_kl, w, color=colors, alpha=0.52, edgecolor="#1e293b", linewidth=0.8, hatch="//", label="Tool KL_fresh (×10⁻⁴)")
+    w = 0.27
+    b1 = ax1.bar(x - w, asst_ship, w, color=colors, edgecolor="#1e293b", linewidth=0.9, label="Asst KL vs shipped 3.25 (unbiased, 0 shared tensors)")
+    b2 = ax1.bar(x, tool_ship, w, color=colors, alpha=0.52, edgecolor="#1e293b", linewidth=0.8, hatch="//", label="Tool KL vs shipped 3.25 (unbiased)")
+    b3 = ax1.bar(x + w, asst_fresh, w, color="#e2e8f0", edgecolor="#475569", linewidth=0.8, linestyle="--", label="Asst KL vs fresh_44 (shares 4/4 tensors — biased!)")
 
-    sig_asst = {1: "-20.4%*", 2: "-14.7%", 3: "-18.4%*", 4: "-18.7%*"}
     for i, bar in enumerate(b1):
-        txt = f"{asst_kl[i]:.2f}" + (f"\n({sig_asst[i]})" if i in sig_asst else "")
-        ax1.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.14, txt, ha="center", va="bottom", fontsize=8.5, fontweight="bold" if i == 1 else "normal")
+        pct = f"\n({100*(asst_ship[i]/asst_ship[0]-1):+.1f}%)" if i > 0 else ""
+        ax1.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.12, f"{asst_ship[i]:.2f}{pct}", ha="center", va="bottom", fontsize=7.8, fontweight="bold" if i == 1 else "normal")
     for i, bar in enumerate(b2):
-        pct = f"\n({100*(tool_kl[i]/tool_kl[0]-1):+.0f}%)" if i > 0 else ""
-        ax1.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.14, f"{tool_kl[i]:.2f}{pct}", ha="center", va="bottom", fontsize=8.2, color="#334155")
+        pct = f"\n({100*(tool_ship[i]/tool_ship[0]-1):+.0f}%)" if i > 0 else ""
+        ax1.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.12, f"{tool_ship[i]:.2f}{pct}", ha="center", va="bottom", fontsize=7.6, color="#334155")
+    for i, bar in enumerate(b3):
+        ax1.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.12, f"{asst_fresh[i]:.2f}", ha="center", va="bottom", fontsize=7.4, color="#64748b")
 
     ax1.set_xticks(x)
-    ax1.set_xticklabels(labels, fontsize=8.8)
-    ax1.set_ylabel("End-to-End KL vs fresh_44 (×10⁻⁴ nats, lower = better)")
-    ax1.set_title("A. End-to-End Model KL at Exact 3.00 bpw (6,144 MiB)")
-    ax1.set_ylim(0, max(asst_kl) * 1.28)
-    ax1.legend(loc="upper right", fontsize=8.8)
+    ax1.set_xticklabels(labels, fontsize=8.6)
+    ax1.set_ylabel("End-to-End KL (×10⁻⁴ nats, lower = better)")
+    ax1.set_title("A. Unbiased KL_ship (All CIs Cross 0) vs Biased KL_fresh")
+    ax1.set_ylim(0, max(asst_ship) * 1.38)
+    ax1.legend(loc="upper right", fontsize=7.9)
 
-    # Panel B: Local BF16 Dev RMS vs End-to-End Assistant KL & NLL
-    offsets = [(0.05, 0.16), (0.05, 0.22), (0.04, 0.20), (-0.18, 0.22), (-0.28, -0.34)]
+    # Panel B: Local BF16 Dev RMS (Unbiased vs True BF16!) vs Unbiased Asst KL_ship
+    offsets = [(0.05, 0.12), (0.05, 0.14), (0.04, 0.14), (-0.28, -0.26), (-0.26, -0.24)]
     for i in range(len(arms)):
-        ax2.scatter(dev_rms[i], asst_kl[i], s=180, color=colors[i], edgecolor="#0f172a", linewidth=1.2, zorder=5)
+        ax2.scatter(dev_rms[i], asst_ship[i], s=180, color=colors[i], edgecolor="#0f172a", linewidth=1.2, zorder=5)
         dx, dy = offsets[i]
-        short = ["uniform 3/3", "3-bucket 64 ★", "3-bucket 96", "2-bucket 128", "asym 4/3"][i]
+        short = ["uniform 3/3", "3-bucket 64", "3-bucket 96", "2-bucket 128", "asym 4/3"][i]
+        extra = "\n(+19% at 4K–8K*)" if i == 3 else ""
         ax2.annotate(
-            f"{short}\nNLL {nll_vals[i]:.5f}",
-            (dev_rms[i], asst_kl[i]),
-            xytext=(dev_rms[i] + dx, asst_kl[i] + dy),
-            fontsize=8.6,
+            f"{short}\nNLL {nll_vals[i]:.5f}{extra}",
+            (dev_rms[i], asst_ship[i]),
+            xytext=(dev_rms[i] + dx, asst_ship[i] + dy),
+            fontsize=8.3,
             fontweight="bold" if i == 1 else "normal",
             color="#0f172a",
         )
     ax2.axvline(dev_rms[0], color="#94a3b8", linestyle=":", linewidth=1.2)
-    ax2.axhline(asst_kl[0], color="#94a3b8", linestyle=":", linewidth=1.2)
-    ax2.set_xlabel("Whole-Layer L40 Local BF16 Dev RMS (%, lower = better)")
-    ax2.set_ylabel("End-to-End Assistant KL_fresh (×10⁻⁴ nats, lower = better)")
-    ax2.set_title("B. Sweet Spot: Only 3-Bucket 64 Wins Local RMS, End-to-End KL & NLL")
+    ax2.axhline(asst_ship[0], color="#94a3b8", linestyle=":", linewidth=1.2)
+    ax2.set_xlabel("Whole-Layer L40 Local BF16 Dev RMS (%, unbiased vs BF16 truth)")
+    ax2.set_ylabel("Unbiased End-to-End Asst KL vs Shipped 3.25 (×10⁻⁴ nats)")
+    ax2.set_title("B. True BF16 RMS Agrees: Only 3-Bucket 64 Beats 3/3 (−6.5% MSE)")
     ax2.set_xlim(7.95, 9.68)
-    ax2.set_ylim(4.8, 7.55)
+    ax2.set_ylim(6.05, 7.45)
 
     fig.suptitle(
-        "Overnight Job 1: Whole-Layer L40 Equal-Byte Bit-Swapping (All 5 Arms = Exact 6,144 MiB, 0.000000 Repeat Drift)\n"
-        "* = statistically significant vs uniform 3/3 (10,000-draw paired source-group bootstrap, 48,748 asst / 16,044 tool tokens)",
-        fontsize=11.8,
+        "Overnight Job 1 (Corrected Framing): Whole-Layer L40 Equal-Byte 3.00 bpw (6,144 MiB) Bit-Swapping\n"
+        "KL_fresh shares 4/4 tensors with bucketed arms (creating ~12–17% artifact); unbiased KL_ship & true BF16 RMS favor 3-bucket 64 only mildly, while 2-bucket 128 hurts (+21% BF16 MSE, +19% 4K–8K KL*)",
+        fontsize=10.6,
         fontweight="bold",
         y=1.03,
     )
-    plt.tight_layout()
+    plt.tight_layout(w_pad=2.5)
     save_both(fig, "overnight-l40-bitswap.png")
 
 

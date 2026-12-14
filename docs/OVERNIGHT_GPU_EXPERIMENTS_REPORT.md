@@ -7,10 +7,12 @@
 
 ## Executive Summary — Three Decisive Findings
 
-1. **Job 1 (`data/overnight-l40-bitswap/`): Equal-byte bit-swapping (`3/3 → 2/2 + 4/4`) delivers a statistically significant `−20.4%` end-to-end Assistant KL drop (`−24.7%` Tool KL) on whole-layer `L40`!**
-   - At exact `3.0000 bpw` (`6,144 MiB` — identical bytes to `uniform_33`), **`three_bucket_64` (`64×2/2 + 128×3/3 + 64×4/4`)** beat `uniform_33` on **every single metric** (`Asst KL_fresh: 0.000549` vs `0.000689`, `Δ = −0.000141`, **95% CI `[−0.000293, −0.000047]`**; `Tool KL_fresh: 0.000227` vs `0.000301`; lowest NLL `0.64187`; highest accuracy `82.27%`; and ONLY arm beating `uniform_33` on local BF16 RMS `8.19%` vs `8.47%`).
-   - Pure 2-bucket `two_bucket_128` (`128×2/2 + 128×4/4`) and `asym_43` (`96×2/2 + 128×4/3 + 32×4/4`) also statistically beat `uniform_33` on Assistant `KL_fresh` (`−18.4%` and `−18.7%`), confirming both bit-swapping and late-layer `4/3` efficiency — **but** pushing `2/2` to `128` experts (`24.5%` tool exposure) hurt Tool KL (`0.000280` vs `0.000227`) and local RMS (`9.32%`).
-   - *Design lesson:* Keep the cold `2/2` tail compact (`≤ 64–80` experts in late layers) and protect the middle body at `3/3` (or fund a `64×2/2 + 192×4/4` 2-bucket late layer cross-layer using early-layer savings!).
+1. **Job 1 (`data/overnight-l40-bitswap/`) — *Corrected Framing (Shared-Tensor Artifact Removed)*: True BF16 RMS and unbiased `KL_ship` show a mild `−3.5%` to `−6.5%` advantage for `three_bucket_64`, while `two_bucket_128` hurts (`+21%` BF16 MSE, `+19%` `4K–8K` `KL_ship*`).**
+   - **Important methodological correction (caught in Round-2 review):** Our initial headline (`−20.4%` Asst `KL_fresh`) was largely a **shared-tensor reference artifact** — `three_bucket_64` and `two_bucket_128` reuse the exact byte-identical `4/4` tensors that make up the `fresh_44` reference (`59%–82%` of L40 traffic contributes `0.0` divergence by construction, worth ~12%–17% of `uniform_33`'s `KL_fresh`!).
+   - **Unbiased picture (vs shipped HBP 3.25 `4/4`, which shares ZERO tensors with any arm, AND vs true BF16 local RMS):**
+     - **`three_bucket_64` (`64×2/2 + 128×3/3 + 64×4/4`)** is the **only** arm that improves over `uniform_33` on true BF16 local RMS (`8.19%` vs `8.47%` = **`−6.5%` error power**), and trends mildly better on unbiased `KL_ship` (`−3.5%` Asst `[−1.4e-4, +6.7e-5]`, `−16.7%` Tool `[−2.8e-4, +3.7e-5]`, all overall CIs cross zero; only `1–512` pos clears zero at `−22.4%`).
+     - **`two_bucket_128` (`128×2/2 + 128×4/4`)** is **worse than `uniform_33`** on true BF16 local RMS (`9.32%` vs `8.47%` = **`+21%` error power**), flat on overall `KL_ship` (`+0.3%`), and **statistically worse (`+19.0%*`, CI `[+7.1e-6, +7.4e-5]`) at `4,097–8,192`**!
+   - *Takeaway:* Never score a splice against a reference that shares tensors with a treated arm; always report `KL_ship` alongside `KL_fresh` and break out position bands (`1–512` carries 37% of mean KL from 4.6% of targets!), and use a full **BF16 teacher pass** to settle close calls cleanly.
 
 2. **Job 2 (`data/overnight-early5-cascade/`): Compressing 5 early `2/3` layers simultaneously (`L1, L3, L4, L5, L7` down-only → `2/2`) produces NO runaway cascade and NO sharp KL cliff up to `128`/layer (`3,072 MiB`), with only mild monotonic creep in immediate `L08` router flips and Tool NLL.**
    - Because any perturbation at `L1` (even re-encoding `shipped` at the exact same bit width with a different Hessian) amplifies across 62 downstream top-8 routers to a `~19.2%` flip floor (`~0.0034` nats), all four arms sit inside the same `~3.3–3.5 × 10⁻³` KL band (`shipped = 0.003472`, `early_64 = 0.003408`, `early_96 = 0.003274`, `early_128 = 0.003493`). Neither `e96 − e64` (`−0.000134`, `16/36` groups worse, n.s.) nor `e128 − e64` (`+0.000084`, `19/36` groups worse, n.s.) is significant on Assistant KL — the `e96` dip is noise inside the `L1` butterfly-effect floor.
@@ -31,24 +33,16 @@
 
 **Protocol:** Re-encoded all 256 `L40` experts (`lw = 1.812`, native `4/4`) cleanly from BF16 at `u4/d4`, `u3/d3`, cold-128 `u2/d2`, and mid-128 `d3u4` (down 3-bit calibrated on `u4`'s exact activations so `asym_43` has zero activation-Hessian mismatch). Ran a single-stream baseline prefix `L0..L39`, broadcast exact fp32 hidden states to 8 profile slots at `L40`, and ran `L40..L63` across all 8 profiles on the 38-session dev panel (`48,748` assistant / `16,044` tool tokens). Repeat drift: **`0.000000`**.
 
-| Arm (`L40`, all 5 test arms = exact `6,144 MiB` = `3.0000 bpw`) | `2/2` Fit / Tool Exp. | Local Dev RMS ↓ | Local Tool RMS ↓ | Asst `KL_fresh` ↓ | Tool `KL_fresh` ↓ | `4K–8K` Tool `KL_fresh` ↓ | Asst NLL ↓ | Asst Acc ↑ | Asst `KL_ship` ↓ |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `fresh_44` (`8,192 MiB` ref) | `0% / 0%` | `4.30%` | `4.31%` | `0.000000` | `0.000000` | `0.000000` | `0.64209` | `82.25%` | `0.000516` |
-| `uniform_33` (`256×3/3`) | `0% / 0%` | `8.47%` | `8.47%` | `0.000689` | `0.000301` | `0.000142` | `0.64193` | `82.24%` | `0.000684` |
-| **`three_bucket_64` (`64/128/64`) ★** | **`5.3% / 8.0%`** | **`8.19%`** | **`8.42%`** | **`0.000549`** | **`0.000227`** | **`0.000122`** | **`0.64187`** | **`82.27%`** | **`0.000660`** |
-| `three_bucket_96` (`96/64/96`) | `10.7% / 15.6%` | `8.87%` | `8.80%` | `0.000588` | `0.000296` | `0.000131` | `0.64218` | `82.24%` | `0.000691` |
-| `two_bucket_128` (`128×2/2+128×4/4`) | `18.2% / 24.5%` | `9.32%` | `9.10%` | `0.000563` | `0.000280` | `0.000148` | `0.64220` | `82.25%` | `0.000686` |
-| `asym_43` (`96×2/2+128×4/3+32×4/4`) | `10.7% / 15.6%` | `8.98%` | `8.97%` | `0.000560` | `0.000263` | `0.000137` | `0.64218` | `82.23%` | `0.000678` |
+| Arm (`L40`, all 5 test arms = exact `6,144 MiB` = `3.0000 bpw`) | `2/2` Fit / Tool Exp. | Local BF16 RMS ↓ | Unbiased Asst `KL_ship` ↓ | Unbiased Tool `KL_ship` ↓ | `4K–8K` Asst `KL_ship` ↓ | Biased* Asst `KL_fresh` | Asst NLL ↓ | Asst Acc ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `fresh_44` (`8,192 MiB` ref) | `0% / 0%` | `4.30%` | `0.000516` | `0.000222` | `0.000178` | `0.000000` | `0.64209` | `82.25%` |
+| `uniform_33` (`256×3/3`) | `0% / 0%` | `8.47%` | `0.000684` | `0.000344` | `0.000223` | `0.000689` | `0.64193` | `82.24%` |
+| **`three_bucket_64` (`64/128/64`)** | `5.3% / 8.0%` | **`8.19%` (`−6.5%` MSE)** | **`0.000660` (`−3.5%`)** | **`0.000286` (`−16.7%`)** | `0.000246` | `0.000549` | **`0.64187`** | **`82.27%`** |
+| `three_bucket_96` (`96/64/96`) | `10.7% / 15.6%` | `8.87%` (`+9.7%` MSE) | `0.000691` (`+0.9%`) | `0.000359` (`+4.5%`) | `0.000263` | `0.000588` | `0.64218` | `82.24%` |
+| `two_bucket_128` (`128×2/2+128×4/4`) | `18.2% / 24.5%` | `9.32%` (`+21.1%` MSE) | `0.000686` (`+0.3%`) | `0.000371` (`+8.1%`) | **`0.000265` (`+19.0%*`)** | `0.000563` | `0.64220` | `82.25%` |
+| `asym_43` (`96×2/2+128×4/3+32×4/4`) | `10.7% / 15.6%` | `8.98%` (`+12.4%` MSE) | `0.000678` (`−0.9%`) | `0.000300` (`−12.6%`) | `0.000237` | `0.000560` | `0.64218` | `82.23%` |
 
-**Selected 10,000-draw paired source-group bootstrap 95% CIs (`KL_fresh`):**
-- `three_bucket_64 − uniform_33` (Assistant): **`−0.000141` (`−20.4%`)**, 95% CI **`[−0.000293, −0.000047]`** *(significant)*
-- `two_bucket_128 − uniform_33` (Assistant): **`−0.000127` (`−18.4%`)**, 95% CI **`[−0.000319, −0.000019]`** *(significant)*
-- `asym_43 − uniform_33` (Assistant): **`−0.000129` (`−18.7%`)**, 95% CI **`[−0.000302, −0.000024]`** *(significant)*
-- `three_bucket_64 − uniform_33` (Non-Tool): **`−0.000174` (`−19.7%`)**, 95% CI **`[−0.000377, −0.000051]`** *(significant)*
-- `asym_43 − three_bucket_64` (Tool): **`+0.000036`**, 95% CI **`[+0.000003, +0.000110]`** *(significant win for `three_bucket_64`)*
-
-**Practical takeaway on 2-bucket vs 3-bucket kernels:**
-Inside a single layer constrained to `3.00 bpw`, `three_bucket_64` clearly outperforms forced `128/128` 2-bucket because `128` cold `2/2` experts pushes tool exposure to `24.5%`. **Across the whole model**, however, you can get the best of both worlds with **2-bucket kernels per layer** by keeping late layers at `~64×2/2 + 192×4/4` (or `64×2/2 + 192×4/3` in `L48–56`), funding the extra hot experts from early/mid-layer cold tails rather than cannibalizing experts `64..127` of `L40`!
+*\*Why `KL_fresh` is biased here:* Each bucketed arm shares the exact byte-identical `4/4` tensors with `fresh_44` (`59%–82%` of traffic contributes `0` divergence by construction), whereas `uniform_33` shares none and pays $\varepsilon^2(3/3) + \varepsilon^2(4/4)$ everywhere. Against **shipped 3.25 (`4/4`, zero shared tensors)**, every overall contrast vs `uniform_33` crosses zero (`three_bucket_64`: `−3.5%` CI `[−1.4e-4, +6.7e-5]`, Tool `−16.7%` CI `[−2.8e-4, +3.7e-5]`), while `two_bucket_128` is **statistically worse (`+19.0%`, CI `[+7.1e-6, +7.4e-5]`) at `4,097–8,192`** — matching the unbiased true-BF16 local RMS picture cleanly! Full BF16 teacher KL is required to settle the exact `three_bucket_64` vs `uniform_33` magnitude.
 
 ---
 
