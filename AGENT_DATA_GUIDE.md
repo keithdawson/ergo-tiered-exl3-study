@@ -93,6 +93,17 @@ python scripts/inspect_study.py                       # Prints pilot-192, bit-sw
 - `data/overnight-bf16-midlate/`: 96 new BF16 experts across the 6 previously unmeasured blind-spot layers (`L24, L28, L32, L48, L52, L56`, all 7 widths `2/2..4/4` per expert; `plan.json`, `summary.csv`, `summary.json`, `experts/l{ll}e{eee}.json`). Combine with `data/pilot-192/` for the full 18-layer / 288-expert BF16 depth curve.
 - `data/placement-v2/dspark_ring_kv.csv`: 48-row TP4 KV layout sweep for the bounded 32K DSpark circular ring optimization (`docs/DSPARK_32K_RING_OPTIMIZATION.md`).
 
+### `data/buy-sell-map/` & `data/hbp-308v2-bf16-eval/` — Empirical Per-Bit Buy/Sell Map & Published `3.08 v2` BF16 Eval
+- Companion document: [`docs/CLAUDE_BUY_SELL_MARGIN_MAP.md`](docs/CLAUDE_BUY_SELL_MARGIN_MAP.md) & [`charts/buy-sell-margin-map.png`](charts/buy-sell-margin-map.png) (rendered via `tools/render_buy_sell_chart.py`).
+- `data/buy-sell-map/`:
+  - `local_moves.csv`: Per-expert single-bit buy/sell `ΔE` moves across all **364 BF16-measured experts (28 layers: 18 stratified + 10 margin)**.
+  - `per_layer_moves.json`: Per-layer medians, 95% CIs, and sample counts for every single-bit move (`3/3->2/3`, `2/3->2/2`, `3/3->3/2`, `4/3->3/3`, `3/4->3/3`, `4/4->3/4`, `4/4->4/3`), keeping stratified and margin layers strictly separated.
+  - `splice_prices.json`: Unified robust & full `KL(BF16 || arm)` splice price table across `E5`, `Stage 1A`, `Stage 1B`, and `Stage 3`, including the re-encode lottery control (`±0.0003`) and local→KL exchange rates (`~0.05–0.06`).
+  - `router_325_vs_308.json`: Exact all-token top-8 router overlap vs exact BF16 across 29 layers for both shipped `3.25` and `HawkBearPig/Ergo-EXL3-3.08bpw-v2` (`3.08 v2` leads 28/29 layers by `+0.7–1.0 pp`).
+  - `sell_summary.json` & `survey_up_down_ratio.json`: Untouched `3.08 v2` sell/buy GiB inventory and 63-layer cross-check against `depth.csv` (`ρ = +0.86`).
+- `data/hbp-308v2-bf16-eval/`:
+  - `comparison_308v2_vs_325_bf16.json` & `router_overlap_vs_bf16.json`: Full streamed BF16-teacher evaluation of `HawkBearPig/Ergo-EXL3-3.08bpw-v2 @ 4e6532c0` vs `3.25` (`tools/gemini_eval_hbp_308v2.py`) across the 38-session dev panel (full + arm-blind robust + domain + context-length bands).
+
 ### `data/hbp-reference/`
 - `recipe-3.25bpw.json`: Copy of `HawkBearPig/Ergo-EXL3-3.25bpw` (`7bdc9cac`) `tools/recipe.json` used as the exact baseline layer weights and native `(u, d)` widths for offline reproduction.
 
