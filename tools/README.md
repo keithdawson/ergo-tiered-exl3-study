@@ -34,7 +34,10 @@ This directory contains the actual Python scripts used to fetch selective BF16 e
 
 | Script | Purpose |
 |---|---|
-| `plan_tiered_exl3.py` | KL-weighted dual-bucket EXL3 dynamic-programming tier planner + 4x96 GiB EP4+CPU 4×96 GiB VRAM breakdown + `tiers.json` exporter. |
+| **`allocate_ergo.py` ★** | **Standalone, RunPod-ready CLI allocator (NumPy-only, zero private paths).** Runs directly on `../data/`, takes any `--target-gib` / `--target-bpw` in `--mode pure-vram` or `--mode hybrid-ep4 --gpu-cap-gib <GiB>`, enforces `--max-pairs 2|3` and empirical sell envelopes, and accepts drop-in RunPod overrides (`--layer-weights`, `--move-prices`, `--extra-traffic`, `--down-proxy`, `--envelope`; `--dump-templates` writes example schemas). Emits exact `(63, 256)` JSON + NPZ build manifests. |
+| `claude_residence_dp.py` | Full residence-aware unified `(u, d, residence)` Lagrangian DP & pure-VRAM optimizer from the lab study (expects original local route/session caches). |
+| `claude_production_prep.py` | Production manifest builder & SHA256 verifier (router-margin audit, nested elastic `67↔76 GiB/GPU` EP4+CPU manifests, pure-VRAM manifests). |
+| `plan_tiered_exl3.py` | Earlier KL-weighted dual-bucket EXL3 dynamic-programming tier planner + 4×96 GiB VRAM breakdown + `tiers.json` exporter. |
 | `check_290.py` | Runs the 48-expert equal-byte BF16 bit-swap sweep (`data/check-290/pilot.csv`) and the 12,096-row CPU-vs-GPU overlap simulation (`layers.csv`, `summary.csv`). |
 | `ep4_replay.py` | Generates candidate `(63, 256)` bit-width schedules (`2.75`, `2.82`, `2.90`), runs co-activation anti-affinity 2-opt EP4 partitioning, and compares density vs layer-balanced minimax CPU eviction (`data/ep4-replay/`). |
 | `gemini_placement_bench.py` | 2M-context floor (`62/68/72/76/78 GiB/GPU`) & realistic overhead stress test (width-scaled CPU decode, `0–50 µs` dispatch floors, single- vs split-socket NUMA bandwidth) (`data/placement-2m/`). |

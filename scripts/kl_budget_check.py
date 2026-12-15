@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce Neon's review of Codex's proposal and the KL-aware Pandora Pareto frontier.
+"""Reproduce the KL-aware 4x96 GiB EP4+CPU Pareto frontier.
 
 Run with Python 3.11 + NumPy from the lab root:
     python scripts/kl_budget_check.py

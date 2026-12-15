@@ -1,4 +1,4 @@
-"""Residence-aware unified (up, down, residence) optimizer for Ergo routed experts on Pandora.
+"""Residence-aware unified (up, down, residence) optimizer for Ergo routed experts on 4x96 GiB EP4+CPU.
 
 CPU only: numpy, no torch, no GPU calls. Reads the fit corpus routes (runs/ergo-v2-5500k), the
 public study measurements, Hawk's depth survey and the existing placement/latency tooling. Never
@@ -1236,7 +1236,7 @@ def stage_report() -> None:
                  ("tool_cvar90_dev", "tool CVaR90 dev"), ("L40e155", "L40e155"), ("L10e021", "L10e021")]
         lines += ["## Pure-VRAM (zero-offload) schedules", "",
                   "Every expert GPU-resident; one total routed trellis budget. Same error table, UCBs, "
-                  "single-expert caps and CVaR-90 guard as the Pandora runs; the envelope is the depth bands "
+                  "single-expert caps and CVaR-90 guard as the EP4+CPU runs; the envelope is the depth bands "
                   "plus the demotions of the existing schedules at that budget, and the guard reference is the "
                   "first listed one (EP4 2.75, cap160, HawkBearPig v2). MiB/token = expected routed trellis "
                   "bytes read per token (8 experts x 63 layers) under the fit 70/30 routing mix, a batch-1 "

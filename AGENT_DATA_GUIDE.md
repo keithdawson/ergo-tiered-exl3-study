@@ -103,9 +103,15 @@ python scripts/inspect_study.py                       # Prints pilot-192, bit-sw
   - `sell_summary.json` & `survey_up_down_ratio.json`: Untouched `3.08 v2` sell/buy GiB inventory and 63-layer cross-check against `depth.csv` (`ρ = +0.86`).
 - `data/hbp-308v2-bf16-eval/`:
   - `comparison_308v2_vs_325_bf16.json` & `router_overlap_vs_bf16.json`: Full streamed BF16-teacher evaluation of `HawkBearPig/Ergo-EXL3-3.08bpw-v2 @ 4e6532c0` vs `3.25` (`tools/gemini_eval_hbp_308v2.py`) across the 38-session dev panel (full + arm-blind robust + domain + context-length bands).
+- **Note on `L40 e155` (Hawk's `l40_tool_choice.json` outlier):** Ranked `246/256` (cold) in fit `agentic_tool_use` vs `9/256` (`1,107` tokens) on our dev panel (`+45.74` local tool SSE in `data/l10-l40-union/local_sse.json`). End-to-end against exact BF16 (`data/wave3-bf16-rescore/l10-l40-combined/paired_bf16.json`), `hawk_C_minus_B` was flat (`Asst +0.000016` CI `[−0.000070, +0.000136]`, `tool/513–8192 +0.000021` CI `[−0.000075, +0.000104]`), and on the fresh 662k-token external sweep (`data/wave3-broad-tool-sweep/subslice_routing.npz`), `L40 e155` ranked `186–250/256` across all 7 slices (`248/256` overall) — confirming a dev-panel corpus quirk rather than a universal tool backbone.
 
 ### `data/hbp-reference/`
 - `recipe-3.25bpw.json`: Copy of `HawkBearPig/Ergo-EXL3-3.25bpw` (`7bdc9cac`) `tools/recipe.json` used as the exact baseline layer weights and native `(u, d)` widths for offline reproduction.
+- `widths-3.08bpw-v2.json`: Exact `(63, 256)` integer `(u, d)` width arrays for `HawkBearPig/Ergo-EXL3-3.08bpw-v2` (`4e6532c0`, `385.000 GiB` routed trellis, `3.0556` mean routed bpw) used directly by `tools/allocate_ergo.py --base 3.08v2`.
+
+### `tools/allocate_ergo.py` — Standalone Size-Picking & RunPod-Override Allocator
+- NumPy-only, zero private local paths — runs directly inside a fresh clone of this repo on `data/`.
+- Supports any `--target-gib` / `--target-bpw`, `--max-pairs 2|3|9`, `--mode pure-vram` or `--mode hybrid-ep4 --gpu-cap-gib <GiB>` (with co-activation anti-affinity EP4 ranks + minimax CPU eviction + optional `--restore-cpu-to-base`), and drop-in RunPod overrides (`--layer-weights`, `--move-prices`, `--extra-traffic`, `--down-proxy`, `--envelope`). Run `python tools/allocate_ergo.py --dump-templates <dir>` to inspect the exact override JSON schemas.
 
 ### `tools/` & Companion Repositories
 - [`tools/README.md`](tools/README.md): All 23 lab scripts (selective BF16 HTTP range-request fetcher `fetch_ergo_bf16_experts.py`, `exllamav3` pilot encoder `pilot_codec.py`, `splice_probe.py`, `cross_forward.py`, `plan_tiered_exl3.py`, `check_290.py`, `ep4_replay.py`, and plotting scripts), with Windows scratch paths parameterized via env vars for Linux/RunPod.

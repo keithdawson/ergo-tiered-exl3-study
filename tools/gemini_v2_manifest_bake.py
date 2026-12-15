@@ -7,7 +7,7 @@ without modifying Claude's v1 outputs in runs/claude-residence-dp/ or runs/claud
   2. Stage 1A/1B proven late-layer 2/2 boundary: tightens L32-63 trust band from (0.10, 96) -> (0.08, 48).
   3. Stage 4 zero-leak 661,852-token fresh HF broad tool-call & coding sweep floor (work + tool slices),
      raising stealth recall to 87/90 work + 16/35 tool with 0 fit/dev/eval overlap.
-  4. Produces & SHA256-verifies v2 manifests for BOTH Pandora (nested elastic 67 <-> 76 GiB/GPU, community & equal mixes)
+  4. Produces & SHA256-verifies v2 manifests for BOTH 4x96 GiB EP4+CPU (nested elastic 67 <-> 76 GiB/GPU, community & equal mixes)
      AND Pure-VRAM for Hawk/community (2.90 SM, 3.08 SM, and exact 385.0 GiB bytes-matched 3.08!).
 """
 from __future__ import annotations
@@ -264,7 +264,7 @@ def export_and_verify(pandora_res: list[dict], vram_res: list[dict], models: dic
         nonrouted_inventory=inv,
     )
 
-    # Export Pandora manifests
+    # Export hybrid EP4+CPU manifests
     for pr in pandora_res:
         u, d, rank, masks, menus = pr["u"], pr["d"], pr["rank"], pr["masks"], pr["menus"]
         mb = 4.0 * (u + d) + rd.META_MIB

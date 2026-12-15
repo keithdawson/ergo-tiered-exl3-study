@@ -1,4 +1,4 @@
-"""CPU-only production prep for the Ergo EXL3 builds: Pandora residence (nested elastic) and pure VRAM.
+"""CPU-only production prep for the Ergo EXL3 builds: 4x96 GiB EP4+CPU residence (nested elastic) and pure VRAM.
 
 Stages (all outputs under runs/claude-prod-prep/):
   router     63-layer BF16-teacher router margins on the dev panel (selection score sigmoid(z) + router_bias,
@@ -7,11 +7,11 @@ Stages (all outputs under runs/claude-prod-prep/):
   guard      the 90 work / 35 tool unmeasured fit-cold / dev-hot experts; candidate fit-only guard rules
              scored on them; the agentic deployment-mix exposure floor (fit rows only, zero leak)
   vram       pure-VRAM 3-pair speed-matched schedules at 2.90 and 3.08, with and without the floor
-  elastic    nested elastic Pandora build: ONE width map for every cap, nested residence 67 > 68 > 72 > 76
+  elastic    nested elastic EP4+CPU build: ONE width map for every cap, nested residence 67 > 68 > 72 > 76
              GiB/GPU, <= 3 GPU pairs per layer at every cap; cap160 ranks vs a fresh EP4 co-activation
              anti-affinity partition; with and without the floor
   audit      thin-margin demotion audit and cold-hot classification across all candidate schedules
-  manifests  build manifests (JSON) for the Pandora elastic build and the two pure-VRAM builds (broad mix under
+  manifests  build manifests (JSON) for the EP4+CPU elastic build and the two pure-VRAM builds (broad mix under
              the plain names, agentic-guard variants alongside), plus SHA256SUMS.json
   verify     re-derive sizes, nesting, per-rank caps and pair menus from the manifest JSON alone
   compare    score this run's manifests and the equal-mix ones under both exposure mixes and dev
@@ -65,7 +65,7 @@ for _p in (TEACHER, PACK, TOOL_MASK, CACHE):
     assert "eval" not in _p.parts, "never read the sealed eval split"
 
 ELASTIC_CAPS = (67, 68, 72, 76)
-AGENTIC = ("agentic_coding", "agentic_tool_use", "codex", "omp")     # Pandora's deployment workload
+AGENTIC = ("agentic_coding", "agentic_tool_use", "codex", "omp")     # Primary agentic deployment workload
 THIN = 0.002            # selection-score margin below which BF16-cached logits cannot resolve the order
 N_THIN_LAYERS = 10
 FIXED_BITS = 6          # attention, dense layer 0, shared experts, output head
@@ -1031,7 +1031,7 @@ def stage_manifests(pandora_variant: str, pandora_rank: str, vram_variant: str) 
     deq = rd.Damage(False, TRUST_RHO, model=rd.model_path("equal"))
     eq_idx = lambda pid: {k: round(v, 4) for k, v in deq.indices(pid).items() if k.startswith("fit_")}
 
-    # Pandora nested elastic
+    # Hybrid EP4+CPU nested elastic
     z = np.load(MAPS / f"elastic_{pandora_variant}_{pandora_rank}.npz")
     u, d, rank = z["u"].astype(int), z["d"].astype(int), z["rank"].astype(int)
     masks = {c: z[f"cpu_{c}"] for c in ELASTIC_CAPS}
@@ -1047,7 +1047,7 @@ def stage_manifests(pandora_variant: str, pandora_rank: str, vram_variant: str) 
                             host_routed_GiB=round(cpu_gib, 4), host_routed_GiB_mirrored_2_sockets=round(2 * cpu_gib, 4),
                             dev_latency_ms_mean_p95=v["dev_latency"][str(c)])
     man = dict(common, name="pandora_residence_3pair_67_to_76",
-               description=("Nested elastic Pandora build: one width map for every cap; GPU-resident sets nested "
+               description=("Nested elastic 4x96 GiB EP4+CPU build: one width map for every cap; GPU-resident sets nested "
                             "67 c 68 c 72 c 76 GiB/GPU (EP4, routed bytes per rank incl. 80 KiB/expert metadata); "
                             "<= 3 distinct (up, down) pairs among GPU-resident experts per layer at every cap; "
                             "CPU-resident experts mirrored on both EPYC sockets."),

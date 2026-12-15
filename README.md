@@ -9,6 +9,16 @@
 >   3. **Untouched cheap sells in `3.08 v2`:** **3.75 GiB** splice-tested cold-96 `down 3→2` in `L1–8, 13, 14` (`≈0` KL on fixed background; router perturbation *shrinks* with depth) + **4.50 GiB** local-only cold-128 `up 3→2` in `L9–12, 15–18, 20` (untested end-to-end).
 >   4. **Highest-ROI local buys:** **`up 3→4` in `L42–62`** (`13.7 GiB` left at `up=3` in `L48–62`; local + Hawk's survey agree, untested end-to-end).
 >   5. **Per-expert targeting:** Traffic-weighted cost variance splits **44% layer × orientation, 37% traffic (use corpus union — our top-32 overlaps Hawk's by only `0.29–0.37`), 19% per-expert difficulty**; **Hawk's own down-proxy (`quantization_report.json`) predicts our BF16 difficulty at `ρ = +0.42 [+0.26, +0.57]`**.
+>   6. **Closure on `L40 e155` (the outlier expert Hawk flagged in `l40_tool_choice.json`):** Locally it jumped `+45.74` dev tool SSE because it ranked `246/256` (cold) in our `fit` corpus yet `9/256` (`1,107` tokens) on our `dev` panel. End-to-end against the exact BF16 teacher (`Stage 1B` Hawk `C` vs `B`), keeping `L40 e155` at `4/4` was **completely flat** (`Asst +0.000016` CI `[−0.000070, +0.000136]`, `tool/513–8192 +0.000021` CI `[−0.000075, +0.000104]`), and on our fresh 662k-token external tool sweep (`Stage 4`, 4 ungated agentic/SWE datasets up to 16K) it ranked **186th–250th / 256** across all 7 tool/coding sub-slices — confirming it was a dev-panel corpus quirk rather than a universal tool-call backbone, and reinforcing why traffic ranking should use a corpus union.
+> - **Standalone RunPod-Ready Size Allocator ([`tools/allocate_ergo.py`](tools/allocate_ergo.py)):** Zero private paths, NumPy-only CLI that picks any target size (`--target-gib` or `--target-bpw`), runs in `--mode pure-vram` or `--mode hybrid-ep4 --gpu-cap-gib 67..76`, and accepts drop-in RunPod empirical overrides (`--layer-weights`, `--move-prices`, `--extra-traffic`, `--down-proxy`, `--envelope`; run `python tools/allocate_ergo.py --dump-templates templates/` for schemas):
+>   ```bash
+>   # Byte-neutral 3.08-BS swap vs 3.08 v2 (spliced early sells -> late up buys, 3-pair/layer):
+>   python tools/allocate_ergo.py --base 3.08v2 --target-gib 385.0 --envelope strict-308 --early-down-cap 96 --early-up-cap 0 --out out/308_bs
+>   # Pure-VRAM 2.90 bpw avoiding all late 3->2 cuts (plug in RunPod overrides as they arrive):
+>   python tools/allocate_ergo.py --base 3.08v2 --target-bpw 2.90 --envelope empirical --early-down-cap 128 --early-up-cap 256 --out out/290_vram
+>   # Hybrid 4x96 GiB EP4+CPU at 67 GiB/GPU (2M KV floor) with zero-VRAM CPU late recovery:
+>   python tools/allocate_ergo.py --base 3.08v2 --target-gib 375.0 --mode hybrid-ep4 --gpu-cap-gib 67.0 --restore-cpu-to-base --out out/ep4_67g
+>   ```
 >
 > ![Empirical Buy/Sell Margin Map & Published 3.08 v2 Router Fidelity](charts/buy-sell-margin-map.png)
 

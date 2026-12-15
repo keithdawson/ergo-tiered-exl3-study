@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""KL-sensitivity + routing-weighted dual-bucket EXL3 planner for Pandora (4x RTX PRO 6000, 96 GiB/GPU).
+"""KL-sensitivity + routing-weighted dual-bucket EXL3 planner for 4x96 GiB EP4+CPU (4x RTX PRO 6000).
 
 Given a completed desktop route pass (route_counts.json + manifest) and per-layer KL sensitivity
 weights (defaulting to HawkBearPig's measured depth weights in recipe.json, or a custom local KL
@@ -276,7 +276,7 @@ def print_pandora_vram(routed_gib: float) -> None:
     dense_6b = DENSE_TOTAL * 6 / 8 / GIB
     dense_bf16 = DENSE_TOTAL * 16 / 8 / GIB
     meta_gib = EXPERT_META_BYTES / GIB
-    print("\nPandora 4x RTX PRO 6000 (96 GiB/GPU = 384 GiB total, TP4 dense + EP4 routed):")
+    print("\n4x96 GiB EP4+CPU (4x RTX PRO 6000 = 384 GiB total, TP4 dense + EP4 routed):")
     for label, dg in [("6-bit EXL3 dense+head (recommended)", dense_6b), ("BF16 dense+head (Mia style)", dense_bf16)]:
         tot = routed_gib + dg + meta_gib
         per_gpu = tot / 4.0
