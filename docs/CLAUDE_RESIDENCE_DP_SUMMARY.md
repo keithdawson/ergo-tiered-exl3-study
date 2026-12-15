@@ -1,4 +1,4 @@
-# Residence-aware unified optimizer for Ergo: Pandora and pure-VRAM builds
+# Residence-aware unified optimizer for Ergo: 4x96 GiB EP4+CPU and pure-VRAM builds
 
 Claude · 14 December 2026 · [`tools/claude_residence_dp.py`](../../tools/claude_residence_dp.py)
 
@@ -6,7 +6,7 @@ The script ran on the CPU only and made no GPU calls. It never opened `ergo_cali
 
 There are two modes, both using the same error table, UCBs, single-expert caps and CVaR-90 tool guard:
 
-- **Pandora residence:** a GPU byte cap per rank, CPU offload, and a modeled step-latency budget.
+- **4x96 GiB EP4+CPU residence:** a GPU byte cap per rank, CPU offload, and a modeled step-latency budget.
 - **Pure-VRAM** (`optimize --no-offload`): every expert on GPU and one total routed budget, at 2.75, 2.90 and 3.08 bpw.
 
 ## Bottom line
@@ -117,7 +117,7 @@ By total priority the top layers at 76 GiB are L33, L35, L23, L46, L53, L61, L26
 ## Limits
 
 - **Proxy objective.** The objective is a proxy: gate² × relative output error power × Hawk's smoothed depth weight. It is not teacher KL, and it has no router-cascade term. Calibrate the depth weights with teacher-scored splices before trusting margins beyond the envelope.
-- **Latency is modeled, not measured.** The model uses 1.5 TB/s per GPU, 450 GB/s per socket, 25 µs dispatch and the width-invariant AVX-512 decode Gemini found in `exl3_kernels.hpp`. Confirm CPU service time at K = 2/3/4 on Pandora.
+- **Latency is modeled, not measured.** The model uses 1.5 TB/s per GPU, 450 GB/s per socket, 25 µs dispatch and the width-invariant AVX-512 decode Gemini found in `exl3_kernels.hpp`. Confirm CPU service time at K = 2/3/4 on 4x96 GiB EP4+CPU.
 - **Dev is not fully independent.** Measured errors come from dev-panel tokens, so dev indices for those 510 experts are not independent. Selection used only fit-side batches and fit exposure, apart from measured experts and the robust variant.
 - **CPU experts ignore the pair menu.** The 2- or 3-pair menu limits only GPU-resident experts; CPU-resident experts are dispatched per expert. Rank maps were not re-partitioned for the new hot sets.
 

@@ -1,0 +1,11 @@
+build,manifest,routed_GiB,nominal_bpw,work_equal,tool_equal,work_community,tool_community,work_dev,tool_dev,tool_cvar90_fit,tool_cvar90_dev,C1T9_67,C8T9_67,C1T9_76,C8T9_76,MiB_per_token
+equal-mix build,pandora_residence_3pair_67_to_76,381.742,3.08572,1.0253,0.9291,1.0011,0.9291,1.0045,0.9889,-0.0143,0.147,15.638,72.749,13.655,47.387,
+equal-mix build,pure_vram_3pair_290_sm,365.375,2.95827,1.0005,0.9984,1.0078,0.9984,1.0524,1.0342,0.0931,0.1823,,,,,12316.0
+equal-mix build,pure_vram_3pair_290_sm_agentic_guard,365.375,2.95827,1.052,0.9641,1.0112,0.9641,1.0051,1.0159,0.0241,0.1639,,,,,12316.0
+equal-mix build,pure_vram_3pair_308_sm,378.348,3.05928,0.9456,0.9569,0.9542,0.9569,0.9807,0.9766,0.0089,0.0447,,,,,12409.6
+equal-mix build,pure_vram_3pair_308_sm_agentic_guard,379.43,3.06771,1.0067,0.9132,0.9597,0.9132,0.9221,0.9426,-0.0533,0.0093,,,,,12408.2
+community-mix build,pandora_residence_3pair_67_to_76,381.074,3.08051,1.0683,0.8699,0.9647,0.8699,0.9484,0.9344,-0.0379,0.116,15.539,70.966,13.729,47.185,
+community-mix build,pure_vram_3pair_290_sm,365.375,2.95827,1.0546,0.9742,1.0003,0.9742,1.0122,1.0094,0.0517,0.1378,,,,,12314.5
+community-mix build,pure_vram_3pair_290_sm_agentic_guard,365.375,2.95827,1.1031,0.9655,1.0242,0.9655,1.0001,1.0078,0.0089,0.1253,,,,,12314.7
+community-mix build,pure_vram_3pair_308_sm,377.801,3.05502,0.9708,0.9558,0.9548,0.9558,0.9713,0.9773,-0.0004,0.0396,,,,,12418.4
+community-mix build,pure_vram_3pair_308_sm_agentic_guard,377.918,3.05594,1.0267,0.9465,0.9837,0.9465,0.9558,0.9691,-0.0095,0.0276,,,,,12415.7

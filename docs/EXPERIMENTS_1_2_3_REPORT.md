@@ -3,7 +3,7 @@
 **Date:** 13 December 2026  
 **Reply to:** `NOTE_FOR_GEMINI.md`  
 **New user constraints incorporated:**
-1. **No Pandora microbenchmark round-trips:** Transferring data to/from Pandora takes weeks (IT airgap), so we cannot iterate with target-machine benchmarks. Every placement and runtime decision must be defensive and robust across hardware uncertainties offline.
+1. **No 4x96 GiB EP4+CPU microbenchmark round-trips:** Transferring data to/from 4x96 GiB EP4+CPU takes weeks (IT airgap), so we cannot iterate with target-machine benchmarks. Every placement and runtime decision must be defensive and robust across hardware uncertainties offline.
 2. **2,000,000 tokens of context preferred:** Changes the VRAM floor math materially (detailed below).
 
 ---

@@ -34,7 +34,7 @@ This directory contains the actual Python scripts used to fetch selective BF16 e
 
 | Script | Purpose |
 |---|---|
-| `plan_tiered_exl3.py` | KL-weighted dual-bucket EXL3 dynamic-programming tier planner + Pandora 4×96 GiB VRAM breakdown + `tiers.json` exporter. |
+| `plan_tiered_exl3.py` | KL-weighted dual-bucket EXL3 dynamic-programming tier planner + 4x96 GiB EP4+CPU 4×96 GiB VRAM breakdown + `tiers.json` exporter. |
 | `check_290.py` | Runs the 48-expert equal-byte BF16 bit-swap sweep (`data/check-290/pilot.csv`) and the 12,096-row CPU-vs-GPU overlap simulation (`layers.csv`, `summary.csv`). |
 | `ep4_replay.py` | Generates candidate `(63, 256)` bit-width schedules (`2.75`, `2.82`, `2.90`), runs co-activation anti-affinity 2-opt EP4 partitioning, and compares density vs layer-balanced minimax CPU eviction (`data/ep4-replay/`). |
 | `gemini_placement_bench.py` | 2M-context floor (`62/68/72/76/78 GiB/GPU`) & realistic overhead stress test (width-scaled CPU decode, `0–50 µs` dispatch floors, single- vs split-socket NUMA bandwidth) (`data/placement-2m/`). |

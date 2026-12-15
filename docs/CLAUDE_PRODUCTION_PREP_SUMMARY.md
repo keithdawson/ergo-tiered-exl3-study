@@ -23,7 +23,7 @@ Everything it writes is in this folder.
    - The 3.25 quant's measured top-8 mismatch rises from 0.4% at L1 to 28.6% at L56. It ranks with depth at Spearman 0.97 and with thin-margin fraction at only 0.24, so it is driven by upstream error reaching the router.
    - A calibrated flip model (margins plus fitted router noise per layer) puts the most vulnerable layers at **L48–L61**: each gains about 1.27 pp of mismatch per +10% router noise.
 2. **The schedules' extra router flips come from early demotion feeding every later router.**
-   - Predicted mean top-8 mismatch rises over native 3.25 (15.4%) by **+1.5 pp for the Pandora manifest**, +1.3 to +2.4 pp for the pure-VRAM schedules and +2.5 pp for cap160.
+   - Predicted mean top-8 mismatch rises over native 3.25 (15.4%) by **+1.5 pp for the 4x96 GiB EP4+CPU manifest**, +1.3 to +2.4 pp for the pure-VRAM schedules and +2.5 pp for cap160.
    - The worst layer is L26 or L31, just after the L16–31 demotion band.
    - HawkBearPig v2 is the most router-friendly at +0.6 pp, because it demotes late layers. That points the other way from our error proxy's verdict on v2, and a teacher-KL splice should settle it.
    - The flip numbers are a model, not a measurement.
@@ -65,9 +65,9 @@ Full table: [`router_margins.csv`](router_margins.csv).
 
 | Schedule | Δ mismatch, mean over layers | Δ, 10 most vulnerable layers | Worst layer | Upstream error power at L63 |
 |---|---:|---:|---|---:|
-| **Pandora elastic manifest (guard)** | **+1.48 pp** | +1.11 pp | L31 +2.76 | 1.11× |
-| Pandora elastic, no guard | +1.64 | +1.39 | L31 +3.00 | 1.15× |
-| Pandora DP 3-pair, 67 / 76 GiB (independent) | +1.44 / +1.73 | +1.12 / +1.45 | L31 | 1.10× / 1.15× |
+| **4x96 GiB EP4+CPU elastic manifest (guard)** | **+1.48 pp** | +1.11 pp | L31 +2.76 | 1.11× |
+| 4x96 GiB EP4+CPU elastic, no guard | +1.64 | +1.39 | L31 +3.00 | 1.15× |
+| 4x96 GiB EP4+CPU DP 3-pair, 67 / 76 GiB (independent) | +1.44 / +1.73 | +1.12 / +1.45 | L31 | 1.10× / 1.15× |
 | Pure-VRAM 2.90 SM / with guard | +2.39 / +2.24 | +1.93 / +1.65 | L26 | 1.22× / 1.17× |
 | Pure-VRAM 3.08 SM / with guard | +1.53 / +1.31 | +1.11 / +0.72 | L31 / L26 | 1.10× / 1.04× |
 | cap160 (reference) | +2.46 | +2.51 | L31 +4.08 | 1.37× |
@@ -81,8 +81,8 @@ These are unmeasured experts ranked below 128th in their layer on fit work expos
 
 | Schedule | Work: GPU / CPU | Work: below native | Tool: below native | Dev work error from the 90 |
 |---|---|---:|---:|---:|
-| Pandora DP 67 / 76 | 72 / 18 · 86 / 4 | 8 / 11 (all on GPU) | 11 / 10 | ≈0.00% |
-| Pandora elastic, guard (manifest), 67 / 76 | 71 / 19 · 85 / 5 | 5 | 11 | −0.51% (upgraded) |
+| 4x96 GiB EP4+CPU DP 67 / 76 | 72 / 18 · 86 / 4 | 8 / 11 (all on GPU) | 11 / 10 | ≈0.00% |
+| 4x96 GiB EP4+CPU elastic, guard (manifest), 67 / 76 | 71 / 19 · 85 / 5 | 5 | 11 | −0.51% (upgraded) |
 | Pure-VRAM 2.90 SM / with guard | all GPU | 18 / 12 | 11 / 13 | +0.05% / −0.47% |
 | Pure-VRAM 3.08 SM / with guard | all GPU | 27 / 12 | 12 / 13 | +0.04% / −0.73% |
 
@@ -102,7 +102,7 @@ Fit-only rules scored on the cold-hot set. Dev was used only to score the rules:
 - **Part of the gap is context length.** In 5 of the 6 layers checked, these experts' fit ranks improve from about 150 to 40–115 past 2,048 tokens. Most of the gap is session content, though: dev sessions come from source groups that are held out of fit.
 - **Tool experts stay uncaught.** No fit statistic predicts the 35 tool experts, so the CVaR-90 session guard is what covers them.
 
-## 3. Nested elastic Pandora build and fresh EP4 partition
+## 3. Nested elastic 4x96 GiB EP4+CPU build and fresh EP4 partition
 
 - **Width step:** exact per-layer enumeration of ≤3 GPU pairs under per-rank byte prices at 67 and 76 GiB. One width map serves every cap.
 - **Residence step:** `gemini_test2_cpu`'s nested pressure placement. Experts whose pair is outside their layer's GPU menu are pinned to CPU, so every cap uses the same menu.
@@ -139,7 +139,7 @@ Random placement would put about 0.247 of co-routed pairs on the same rank. At t
 Each layer entry has:
 - `up_bits[256]` and `down_bits[256]`
 - `gpu_pair_menu` (at most 3 pairs)
-- for Pandora only, `rank[256]` and `cpu_67/68/72/76[256]` (1 = CPU)
+- for 4x96 GiB EP4+CPU only, `rank[256]` and `cpu_67/68/72/76[256]` (1 = CPU)
 
 Non-routed tensors are fixed:
 - **6-bit EXL3:** attention wqkv/wo (64 layers), the layer-0 dense FFN, the shared experts (63 layers) and `output.weight`. That is 20.80 B parameters, 14.53 GiB.
@@ -155,7 +155,7 @@ Routed metadata uses the 80 KiB-per-expert planning convention behind every GPU 
 | `pure_vram_3pair_308_sm` | 378.35 (3.003) | 402.86 | 3.059 | 12,410 | 0.946 / 0.981 | 0.957 / 0.977 |
 | `pure_vram_3pair_308_sm_agentic_guard` | 379.43 (3.011) | 403.94 | 3.068 | 12,408 | 1.007 / 0.922 | 0.913 / 0.943 |
 
-**Pandora per cap** (routed GiB on the fullest rank / host routed GiB, mirrored on both sockets):
+**4x96 GiB EP4+CPU per cap** (routed GiB on the fullest rank / host routed GiB, mirrored on both sockets):
 
 | Cap | Fullest rank | Host, mirrored |
 |---:|---:|---:|
