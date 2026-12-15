@@ -97,3 +97,20 @@ Following Claude's independent adversarial audit ([CLAUDE_WAVE3_ADVERSARIAL_REVI
 Ergo's non-routed trunk (64-layer attention `9.66 B` + dense L0 `0.54 B` + 63-layer shared experts `8.46 B` = **`18.66 B` active params**) reads **`13.03 GiB` per token at 6-bit**—**48.5% of all batch-1 memory traffic** (more than all 504 active routed experts combined at `12.37 GiB`).
 - On **4× GB10 (~1.09 TB/s aggregate LPDDR5X)**, dropping `L7–63` dense/attention from `6 → 5` bit saves `~2.1 GB` every token (~`2.5 ms/token`, ~7–8% faster batch-1 decode), making Hawk's `3.08` trade a practical bandwidth optimization.
 - On **`4× RTX PRO 6000` (~6–7 TB/s + `T=9` DSpark speculative decode)**, `6 → 5` bit saves only `0.54 GiB/GPU` and `~0.04 ms/token` while costing `+0.0025` tool KL (`3.25` vs `3.23`)—so keeping **6-bit attention + shared + head** is strictly better on high-bandwidth GPUs.
+
+---
+
+## Static Ground-Truth Anchor: Shipped `HawkBearPig/Ergo-EXL3-3.08bpw-v2` vs. Shipped `3.25` vs. Exact `BF16`
+
+Streamed all 64 layers of published `HawkBearPig/Ergo-EXL3-3.08bpw-v2 @ 4e6532c0` (`bf16_exact` head) through the exact 38-session dev panel (`data/hbp-308v2-bf16-eval/comparison_308v2_vs_325_bf16.json`):
+
+| Slice (`KL(BF16 || model)` ↓) | Shipped `3.25` | **Shipped `3.08 v2`** | `3.08 v2 / 3.25` | `3.08 v2 − 3.25` (95% CI) | Top-1 Disagree |
+|---|---:|---:|---:|---|---|
+| Assistant (all, 48.7k) | `0.009258` | **`0.008600`** | **`0.929×`** | `−0.000658` `[−0.00129, +0.00004]` | `2.28% → 2.20%` |
+| **Assistant (robust, excl. 4 heavy)** | `0.008917` | **`0.008193`** | **`0.919×`** | **`−0.000725*`** `[−0.00129, −0.00012]` | `2.30% → 2.21%` |
+| **Non-tool (robust, 30.0k)** | `0.011190` | **`0.010121`** | **`0.904×`** | **`−0.001069*`** `[−0.00165, −0.00045]` | `2.90% → 2.75%` |
+| Tool (all, 16.0k) | `0.005823` | `0.006033` | `1.036×` | `+0.000209` `[−0.00136, +0.00180]` | `1.12% → 1.19%` |
+| Tool (robust, 11.8k) | `0.003140` | `0.003292` | `1.048×` | `+0.000151` `[−0.00100, +0.00087]` | `0.75% → 0.85%` |
+| Tool `4K–8K` (robust, 7.8k) | `0.001820` | `0.002158` | `1.186×` | `+0.000338` `[−0.00042, +0.00096]` | `0.55% → 0.63%` |
+
+**Takeaway:** Published `3.08 v2` **beats `3.25` by 8.1% (`p < 0.05`) on robust assistant KL** (`−9.6%*` non-tool, `−18%` on `agentic_tool_use`) and ties `3.25` on tool KL (`1.04–1.05×`, NS), directly confirming Hawk's mixed-context sequential calibration + BF16 head + 512 targeted upgrades overcome our bit-width-only additive proxy's `1.20×` penalty.
