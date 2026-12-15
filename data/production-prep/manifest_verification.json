@@ -1,0 +1,50 @@
+[
+ {
+  "file": "pandora_residence_3pair_67_to_76.json",
+  "routed_trellis_GiB": 381.7421875,
+  "matches_totals": true,
+  "nested": true,
+  "max_rank_GiB": {
+   "67": 66.9916,
+   "68": 67.9986,
+   "72": 71.9969,
+   "76": 75.9944
+  },
+  "caps_met": true,
+  "max_gpu_pairs_per_layer": 3,
+  "gpu_pairs_in_menu": true,
+  "sha256_ok": true
+ },
+ {
+  "file": "pure_vram_3pair_290_sm.json",
+  "routed_trellis_GiB": 365.375,
+  "matches_totals": true,
+  "max_pairs_per_layer": 3,
+  "pairs_in_menu": true,
+  "sha256_ok": true
+ },
+ {
+  "file": "pure_vram_3pair_290_sm_agentic_guard.json",
+  "routed_trellis_GiB": 365.375,
+  "matches_totals": true,
+  "max_pairs_per_layer": 3,
+  "pairs_in_menu": true,
+  "sha256_ok": true
+ },
+ {
+  "file": "pure_vram_3pair_308_sm.json",
+  "routed_trellis_GiB": 378.34765625,
+  "matches_totals": true,
+  "max_pairs_per_layer": 3,
+  "pairs_in_menu": true,
+  "sha256_ok": true
+ },
+ {
+  "file": "pure_vram_3pair_308_sm_agentic_guard.json",
+  "routed_trellis_GiB": 379.4296875,
+  "matches_totals": true,
+  "max_pairs_per_layer": 3,
+  "pairs_in_menu": true,
+  "sha256_ok": true
+ }
+]

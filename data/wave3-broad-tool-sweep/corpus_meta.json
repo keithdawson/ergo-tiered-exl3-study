@@ -1,0 +1,1 @@
+{"total_rows": 455, "total_tokens": 661852, "max_seq_len": 16384, "sources": {"hermes_fc": {"rows": 69, "tokens": 110367}, "hermes_reason": {"rows": 95, "tokens": 180700}, "glaive_v2": {"rows": 272, "tokens": 110108}, "swe_smith": {"rows": 19, "tokens": 260677}}, "disjoint_from_eval": true, "disjoint_from_dev": true}

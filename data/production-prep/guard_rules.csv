@@ -1,0 +1,9 @@
+rule,work_recall,work_targets,work_flags_per_layer,tool_recall,tool_targets,tool_flags_per_layer
+equal-domain fit UCB rank<=16 (current),0,90,16.0,0,35,16.0
+domain-max rank<=16 (any of 38 fit domains),0,90,16.0,0,35,16.0
+domain-max rank<=32,1,90,32.0,0,35,32.0
+cross-domain CV>=2 and domain-max rank<=32,1,90,16.9,0,35,0.0
+session-max rank<=8 (fit rows >= 2048 tokens),90,90,204.2,0,35,0.0
+agentic pooled rank<=16,48,90,16.0,0,35,16.0
+agentic pooled rank<=32,74,90,32.0,0,35,32.0
+agentic long-session q90 rank<=16,53,90,16.0,0,35,0.0

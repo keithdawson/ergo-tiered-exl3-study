@@ -1,0 +1,708 @@
+{
+ "independent_dp_67_vs_76": {
+  "width_differs": 2177,
+  "gpu_at_67_but_cpu_at_76": 3,
+  "gpu_at_67_cpu_at_76_or_width_differs": 511
+ },
+ "variants": {
+  "cap160_rank": {
+   "indices": {
+    "fit_work": 1.0123,
+    "fit_tool": 0.9598,
+    "ucb_work": 2.421,
+    "ucb_tool": 2.7335,
+    "dev_work": 1.0538,
+    "dev_tool": 1.0131
+   },
+   "cvar_fit": 0.0509,
+   "cvar_dev": 0.1932,
+   "latency_ok_fit": true,
+   "dev_latency": {
+    "67": {
+     "C1T9": [
+      15.564,
+      20.873
+     ],
+     "C2T9": [
+      25.235,
+      32.496
+     ],
+     "C8T5": [
+      47.288,
+      55.399
+     ],
+     "C8T9": [
+      71.74,
+      85.077
+     ]
+    },
+    "68": {
+     "C1T9": [
+      15.206,
+      20.116
+     ],
+     "C2T9": [
+      24.487,
+      31.017
+     ],
+     "C8T5": [
+      45.163,
+      52.722
+     ],
+     "C8T9": [
+      67.931,
+      80.591
+     ]
+    },
+    "72": {
+     "C1T9": [
+      14.169,
+      17.598
+     ],
+     "C2T9": [
+      22.521,
+      26.516
+     ],
+     "C8T5": [
+      39.004,
+      43.69
+     ],
+     "C8T9": [
+      54.743,
+      64.426
+     ]
+    },
+    "76": {
+     "C1T9": [
+      13.623,
+      15.926
+     ],
+     "C2T9": [
+      21.73,
+      24.004
+     ],
+     "C8T5": [
+      36.865,
+      39.0
+     ],
+     "C8T9": [
+      47.028,
+      52.308
+     ]
+    }
+   },
+   "rank_metrics": {
+    "67": {
+     "gpu_GiB_per_rank": [
+      66.997,
+      66.982,
+      66.992,
+      66.976
+     ],
+     "gpu_GiB_spread": 0.021,
+     "layer_load_max_over_mean": 1.045,
+     "dev_coroute_same_rank": 0.2224
+    },
+    "68": {
+     "gpu_GiB_per_rank": [
+      67.997,
+      67.997,
+      67.992,
+      67.98
+     ],
+     "gpu_GiB_spread": 0.018,
+     "layer_load_max_over_mean": 1.0449
+    },
+    "72": {
+     "gpu_GiB_per_rank": [
+      71.987,
+      71.999,
+      71.986,
+      71.977
+     ],
+     "gpu_GiB_spread": 0.021,
+     "layer_load_max_over_mean": 1.0445
+    },
+    "76": {
+     "gpu_GiB_per_rank": [
+      75.981,
+      75.981,
+      75.987,
+      75.994
+     ],
+     "gpu_GiB_spread": 0.013,
+     "layer_load_max_over_mean": 1.0439,
+     "dev_coroute_same_rank": 0.2235
+    }
+   },
+   "checks": {
+    "nested": true,
+    "width_maps": 1,
+    "cpu_gpu_width_mismatches": 0,
+    "max_gpu_pairs_per_layer": 3,
+    "gpu_pairs_within_manifest_menu": true,
+    "per_rank_caps_met": true,
+    "promotions": [
+     {
+      "from_cap": 67,
+      "to_cap": 68,
+      "promoted": 180,
+      "promoted_GiB": 4.018
+     },
+     {
+      "from_cap": 68,
+      "to_cap": 72,
+      "promoted": 695,
+      "promoted_GiB": 15.983
+     },
+     {
+      "from_cap": 72,
+      "to_cap": 76,
+      "promoted": 693,
+      "promoted_GiB": 15.994
+     }
+    ]
+   }
+  },
+  "repartitioned_same_widths": {
+   "indices": {
+    "fit_work": 1.0123,
+    "fit_tool": 0.9598,
+    "ucb_work": 2.421,
+    "ucb_tool": 2.7335,
+    "dev_work": 1.0538,
+    "dev_tool": 1.0131
+   },
+   "cvar_fit": 0.0509,
+   "cvar_dev": 0.1932,
+   "latency_ok_fit": false,
+   "dev_latency": {
+    "67": {
+     "C1T9": [
+      15.512,
+      20.859
+     ],
+     "C2T9": [
+      25.154,
+      32.226
+     ],
+     "C8T5": [
+      47.122,
+      55.227
+     ],
+     "C8T9": [
+      71.619,
+      84.857
+     ]
+    },
+    "68": {
+     "C1T9": [
+      15.176,
+      20.06
+     ],
+     "C2T9": [
+      24.462,
+      30.929
+     ],
+     "C8T5": [
+      45.06,
+      52.557
+     ],
+     "C8T9": [
+      67.943,
+      80.774
+     ]
+    },
+    "72": {
+     "C1T9": [
+      14.163,
+      17.569
+     ],
+     "C2T9": [
+      22.521,
+      26.597
+     ],
+     "C8T5": [
+      38.967,
+      43.604
+     ],
+     "C8T9": [
+      54.831,
+      64.624
+     ]
+    },
+    "76": {
+     "C1T9": [
+      13.646,
+      15.948
+     ],
+     "C2T9": [
+      21.768,
+      24.044
+     ],
+     "C8T5": [
+      36.843,
+      39.005
+     ],
+     "C8T9": [
+      47.201,
+      52.968
+     ]
+    }
+   },
+   "rank_metrics": {
+    "67": {
+     "gpu_GiB_per_rank": [
+      66.978,
+      66.981,
+      66.996,
+      66.976
+     ],
+     "gpu_GiB_spread": 0.02,
+     "layer_load_max_over_mean": 1.0353,
+     "dev_coroute_same_rank": 0.2212
+    },
+    "68": {
+     "gpu_GiB_per_rank": [
+      67.989,
+      67.996,
+      67.988,
+      67.995
+     ],
+     "gpu_GiB_spread": 0.008,
+     "layer_load_max_over_mean": 1.0346
+    },
+    "72": {
+     "gpu_GiB_per_rank": [
+      71.986,
+      71.986,
+      71.989,
+      71.996
+     ],
+     "gpu_GiB_spread": 0.01,
+     "layer_load_max_over_mean": 1.0339
+    },
+    "76": {
+     "gpu_GiB_per_rank": [
+      75.996,
+      75.991,
+      75.982,
+      75.993
+     ],
+     "gpu_GiB_spread": 0.013,
+     "layer_load_max_over_mean": 1.0333,
+     "dev_coroute_same_rank": 0.2232
+    }
+   },
+   "checks": {
+    "nested": true,
+    "width_maps": 1,
+    "cpu_gpu_width_mismatches": 0,
+    "max_gpu_pairs_per_layer": 3,
+    "gpu_pairs_within_manifest_menu": true,
+    "per_rank_caps_met": true,
+    "promotions": [
+     {
+      "from_cap": 67,
+      "to_cap": 68,
+      "promoted": 181,
+      "promoted_GiB": 4.037
+     },
+     {
+      "from_cap": 68,
+      "to_cap": 72,
+      "promoted": 691,
+      "promoted_GiB": 15.99
+     },
+     {
+      "from_cap": 72,
+      "to_cap": 76,
+      "promoted": 681,
+      "promoted_GiB": 16.005
+     }
+    ]
+   }
+  },
+  "repartitioned_reoptimized": {
+   "indices": {
+    "fit_work": 1.0002,
+    "fit_tool": 0.9538,
+    "ucb_work": 2.3919,
+    "ucb_tool": 2.7142,
+    "dev_work": 1.045,
+    "dev_tool": 1.0052
+   },
+   "cvar_fit": 0.0405,
+   "cvar_dev": 0.1814,
+   "latency_ok_fit": true,
+   "dev_latency": {
+    "67": {
+     "C1T9": [
+      15.536,
+      20.932
+     ],
+     "C2T9": [
+      25.227,
+      32.528
+     ],
+     "C8T5": [
+      47.297,
+      55.462
+     ],
+     "C8T9": [
+      72.098,
+      85.45
+     ]
+    },
+    "68": {
+     "C1T9": [
+      15.175,
+      20.097
+     ],
+     "C2T9": [
+      24.488,
+      31.019
+     ],
+     "C8T5": [
+      45.17,
+      52.773
+     ],
+     "C8T9": [
+      68.26,
+      81.182
+     ]
+    },
+    "72": {
+     "C1T9": [
+      14.159,
+      17.557
+     ],
+     "C2T9": [
+      22.53,
+      26.521
+     ],
+     "C8T5": [
+      39.012,
+      43.768
+     ],
+     "C8T9": [
+      55.111,
+      65.164
+     ]
+    },
+    "76": {
+     "C1T9": [
+      13.628,
+      15.915
+     ],
+     "C2T9": [
+      21.765,
+      24.053
+     ],
+     "C8T5": [
+      36.866,
+      38.951
+     ],
+     "C8T9": [
+      47.294,
+      53.042
+     ]
+    }
+   },
+   "rank_metrics": {
+    "67": {
+     "gpu_GiB_per_rank": [
+      66.997,
+      66.988,
+      66.995,
+      66.987
+     ],
+     "gpu_GiB_spread": 0.01,
+     "layer_load_max_over_mean": 1.0393,
+     "dev_coroute_same_rank": 0.2211
+    },
+    "68": {
+     "gpu_GiB_per_rank": [
+      67.985,
+      67.976,
+      67.999,
+      67.994
+     ],
+     "gpu_GiB_spread": 0.023,
+     "layer_load_max_over_mean": 1.0387
+    },
+    "72": {
+     "gpu_GiB_per_rank": [
+      71.97,
+      71.993,
+      71.992,
+      71.976
+     ],
+     "gpu_GiB_spread": 0.023,
+     "layer_load_max_over_mean": 1.0378
+    },
+    "76": {
+     "gpu_GiB_per_rank": [
+      75.999,
+      75.979,
+      75.997,
+      75.985
+     ],
+     "gpu_GiB_spread": 0.02,
+     "layer_load_max_over_mean": 1.0374,
+     "dev_coroute_same_rank": 0.2233
+    }
+   },
+   "checks": {
+    "nested": true,
+    "width_maps": 1,
+    "cpu_gpu_width_mismatches": 0,
+    "max_gpu_pairs_per_layer": 3,
+    "gpu_pairs_within_manifest_menu": true,
+    "per_rank_caps_met": true,
+    "promotions": [
+     {
+      "from_cap": 67,
+      "to_cap": 68,
+      "promoted": 177,
+      "promoted_GiB": 3.986
+     },
+     {
+      "from_cap": 68,
+      "to_cap": 72,
+      "promoted": 688,
+      "promoted_GiB": 15.978
+     },
+     {
+      "from_cap": 72,
+      "to_cap": 76,
+      "promoted": 667,
+      "promoted_GiB": 16.027
+     }
+    ]
+   }
+  }
+ },
+ "controls": {
+  "67": {
+   "indices": {
+    "fit_work": 1.0654,
+    "fit_tool": 1.0495,
+    "ucb_work": 2.5346,
+    "ucb_tool": 2.9467,
+    "dev_work": 1.0685,
+    "dev_tool": 1.067
+   },
+   "dev_latency": {
+    "C1T9": [
+     16.079,
+     21.897
+    ],
+    "C2T9": [
+     26.283,
+     34.042
+    ],
+    "C8T5": [
+     50.086,
+     58.526
+    ],
+    "C8T9": [
+     75.332,
+     88.788
+    ]
+   }
+  },
+  "68": {
+   "indices": {
+    "fit_work": 1.0681,
+    "fit_tool": 1.0522,
+    "ucb_work": 2.5418,
+    "ucb_tool": 2.9569,
+    "dev_work": 1.0721,
+    "dev_tool": 1.0697
+   },
+   "dev_latency": {
+    "C1T9": [
+     15.692,
+     21.051
+    ],
+    "C2T9": [
+     25.471,
+     32.59
+    ],
+    "C8T5": [
+     47.871,
+     55.969
+    ],
+    "C8T9": [
+     71.687,
+     84.609
+    ]
+   }
+  },
+  "72": {
+   "indices": {
+    "fit_work": 1.0788,
+    "fit_tool": 1.0612,
+    "ucb_work": 2.5707,
+    "ucb_tool": 2.9903,
+    "dev_work": 1.0849,
+    "dev_tool": 1.0808
+   },
+   "dev_latency": {
+    "C1T9": [
+     14.411,
+     18.181
+    ],
+    "C2T9": [
+     22.96,
+     27.462
+    ],
+    "C8T5": [
+     40.452,
+     45.921
+    ],
+    "C8T9": [
+     57.536,
+     67.897
+    ]
+   }
+  },
+  "76": {
+   "indices": {
+    "fit_work": 1.0902,
+    "fit_tool": 1.0735,
+    "ucb_work": 2.6012,
+    "ucb_tool": 3.0327,
+    "dev_work": 1.0989,
+    "dev_tool": 1.0943
+   },
+   "dev_latency": {
+    "C1T9": [
+     13.644,
+     16.066
+    ],
+    "C2T9": [
+     21.773,
+     24.165
+    ],
+    "C8T5": [
+     36.991,
+     39.37
+    ],
+    "C8T9": [
+     47.554,
+     53.268
+    ]
+   }
+  }
+ },
+ "repartition": {
+  "swaps": 4581
+ },
+ "trace_a": [
+  {
+   "step": "round0",
+   "ok": true,
+   "obj": 2.639382768257802,
+   "mu": 6.4e-05,
+   "n_gpu67": 11539,
+   "n_gpu76": 13090,
+   "lat": {
+    "67": {
+     "C1T9": 13.758,
+     "C2T9": 22.393,
+     "C8T9": 58.607
+    },
+    "76": {
+     "C1T9": 12.663,
+     "C2T9": 20.626,
+     "C8T9": 44.052
+    }
+   }
+  },
+  {
+   "step": "round1",
+   "ok": true,
+   "obj": 2.5428747024026617,
+   "mu": 3.2e-05,
+   "n_gpu67": 11513,
+   "n_gpu76": 13074,
+   "lat": {
+    "67": {
+     "C1T9": 13.884,
+     "C2T9": 22.646,
+     "C8T9": 59.46
+    },
+    "76": {
+     "C1T9": 12.739,
+     "C2T9": 20.728,
+     "C8T9": 44.212
+    }
+   }
+  },
+  {
+   "step": "round2",
+   "ok": true,
+   "obj": 2.514771604463168,
+   "mu": 3.2e-05,
+   "n_gpu67": 11498,
+   "n_gpu76": 13066,
+   "lat": {
+    "67": {
+     "C1T9": 13.935,
+     "C2T9": 22.71,
+     "C8T9": 59.77
+    },
+    "76": {
+     "C1T9": 12.771,
+     "C2T9": 20.767,
+     "C8T9": 44.321
+    }
+   }
+  }
+ ],
+ "trace_b": [
+  {
+   "step": "round0",
+   "ok": true,
+   "obj": 2.488585493535118,
+   "mu": 4.525483399593904e-05,
+   "n_gpu67": 11456,
+   "n_gpu76": 12988,
+   "lat": {
+    "67": {
+     "C1T9": 13.922,
+     "C2T9": 22.732,
+     "C8T9": 60.1
+    },
+    "76": {
+     "C1T9": 12.753,
+     "C2T9": 20.736,
+     "C8T9": 44.343
+    }
+   }
+  },
+  {
+   "step": "round1",
+   "ok": true,
+   "obj": 2.5061320522842347,
+   "mu": 5.381737057623773e-05,
+   "n_gpu67": 11466,
+   "n_gpu76": 13034,
+   "lat": {
+    "67": {
+     "C1T9": 13.91,
+     "C2T9": 22.679,
+     "C8T9": 59.89
+    },
+    "76": {
+     "C1T9": 12.738,
+     "C2T9": 20.707,
+     "C8T9": 44.232
+    }
+   }
+  }
+ ],
+ "seconds": 304
+}

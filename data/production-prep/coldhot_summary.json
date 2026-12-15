@@ -1,0 +1,190 @@
+{
+ "pandora_dp_3pair_67": {
+  "work": {
+   "n": 90,
+   "below_native": 8,
+   "cpu": 18,
+   "gpu": 72,
+   "gpu_below_native": 8,
+   "cpu_below_native": 0,
+   "dev_increment_from_these": -0.0003,
+   "dev_increment_total": -0.0029
+  },
+  "tool": {
+   "n": 35,
+   "below_native": 11,
+   "cpu": 2,
+   "gpu": 33,
+   "gpu_below_native": 11,
+   "cpu_below_native": 0,
+   "dev_increment_from_these": 0.0074,
+   "dev_increment_total": -0.0432
+  }
+ },
+ "pandora_dp_3pair_76": {
+  "work": {
+   "n": 90,
+   "below_native": 11,
+   "cpu": 4,
+   "gpu": 86,
+   "gpu_below_native": 11,
+   "cpu_below_native": 0,
+   "dev_increment_from_these": -0.0001,
+   "dev_increment_total": 0.0349
+  },
+  "tool": {
+   "n": 35,
+   "below_native": 10,
+   "cpu": 2,
+   "gpu": 33,
+   "gpu_below_native": 10,
+   "cpu_below_native": 0,
+   "dev_increment_from_these": 0.0061,
+   "dev_increment_total": -0.0099
+  }
+ },
+ "elastic_base_67": {
+  "work": {
+   "n": 90,
+   "below_native": 10,
+   "cpu": 20,
+   "gpu": 70,
+   "gpu_below_native": 7,
+   "cpu_below_native": 3,
+   "dev_increment_from_these": 0.0002,
+   "dev_increment_total": 0.045
+  },
+  "tool": {
+   "n": 35,
+   "below_native": 11,
+   "cpu": 3,
+   "gpu": 32,
+   "gpu_below_native": 10,
+   "cpu_below_native": 1,
+   "dev_increment_from_these": 0.0075,
+   "dev_increment_total": 0.0052
+  }
+ },
+ "elastic_base_76": {
+  "work": {
+   "n": 90,
+   "below_native": 10,
+   "cpu": 6,
+   "gpu": 84,
+   "gpu_below_native": 9,
+   "cpu_below_native": 1,
+   "dev_increment_from_these": 0.0002,
+   "dev_increment_total": 0.045
+  },
+  "tool": {
+   "n": 35,
+   "below_native": 11,
+   "cpu": 2,
+   "gpu": 33,
+   "gpu_below_native": 11,
+   "cpu_below_native": 0,
+   "dev_increment_from_these": 0.0075,
+   "dev_increment_total": 0.0052
+  }
+ },
+ "elastic_guard_67": {
+  "work": {
+   "n": 90,
+   "below_native": 5,
+   "cpu": 19,
+   "gpu": 71,
+   "gpu_below_native": 5,
+   "cpu_below_native": 0,
+   "dev_increment_from_these": -0.0051,
+   "dev_increment_total": 0.0045
+  },
+  "tool": {
+   "n": 35,
+   "below_native": 11,
+   "cpu": 2,
+   "gpu": 33,
+   "gpu_below_native": 11,
+   "cpu_below_native": 0,
+   "dev_increment_from_these": 0.0077,
+   "dev_increment_total": -0.0111
+  }
+ },
+ "elastic_guard_76": {
+  "work": {
+   "n": 90,
+   "below_native": 5,
+   "cpu": 5,
+   "gpu": 85,
+   "gpu_below_native": 5,
+   "cpu_below_native": 0,
+   "dev_increment_from_these": -0.0051,
+   "dev_increment_total": 0.0045
+  },
+  "tool": {
+   "n": 35,
+   "below_native": 11,
+   "cpu": 2,
+   "gpu": 33,
+   "gpu_below_native": 11,
+   "cpu_below_native": 0,
+   "dev_increment_from_these": 0.0077,
+   "dev_increment_total": -0.0111
+  }
+ },
+ "vram_3pair_sm_2.90": {
+  "work": {
+   "n": 90,
+   "below_native": 18,
+   "dev_increment_from_these": 0.0005,
+   "dev_increment_total": 0.0524
+  },
+  "tool": {
+   "n": 35,
+   "below_native": 11,
+   "dev_increment_from_these": 0.0044,
+   "dev_increment_total": 0.0342
+  }
+ },
+ "vram_3pair_sm_guard_2.90": {
+  "work": {
+   "n": 90,
+   "below_native": 12,
+   "dev_increment_from_these": -0.0047,
+   "dev_increment_total": 0.0051
+  },
+  "tool": {
+   "n": 35,
+   "below_native": 13,
+   "dev_increment_from_these": 0.0093,
+   "dev_increment_total": 0.0159
+  }
+ },
+ "vram_3pair_sm_3.08": {
+  "work": {
+   "n": 90,
+   "below_native": 27,
+   "dev_increment_from_these": 0.0004,
+   "dev_increment_total": -0.0193
+  },
+  "tool": {
+   "n": 35,
+   "below_native": 12,
+   "dev_increment_from_these": 0.0018,
+   "dev_increment_total": -0.0234
+  }
+ },
+ "vram_3pair_sm_guard_3.08": {
+  "work": {
+   "n": 90,
+   "below_native": 12,
+   "dev_increment_from_these": -0.0073,
+   "dev_increment_total": -0.0779
+  },
+  "tool": {
+   "n": 35,
+   "below_native": 13,
+   "dev_increment_from_these": 0.0033,
+   "dev_increment_total": -0.0574
+  }
+ }
+}
