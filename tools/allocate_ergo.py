@@ -67,6 +67,43 @@ PAIR_MIB = MIB_PER_BIT * (PU + PD)  # trellis MiB per expert (16..32 MiB)
 EARLY_23_LAYERS = {1, 2, 3, 4, 5, 6, 7, 8, 13, 14}
 EARLY_33_LAYERS = {9, 10, 11, 12, 15, 16, 17, 18, 20}
 
+# Built-in domain priority tiers over the 90 domains in data/routing/v2/routes.npz
+# Shedding order: Contrast (0%) -> Protected Languages (3%) -> General STEM (15%) -> Systems/HW/RE (32%) -> Agentic/SWE (50%)
+DOMAIN_TIERS: dict[str, tuple[str, ...]] = {
+    "tier1_agentic_swe": (
+        "agentic_tool_use", "agentic_coding", "codex", "omp",
+        "protected_formats", "python", "cpp", "rust_embedded",
+    ),
+    "tier2_systems_hw_re": (
+        "ghidra", "cuda_kernels", "cuda_gpu", "fpga", "hdl", "pcb_design",
+        "rtos", "riscv", "lowlevel", "embedded", "linux_drivers", "linux_hpc",
+        "dsp_rf", "hardware_ctf", "rea", "engineering",
+    ),
+    "tier3_general_stem": (
+        "nemotron_math", "nemotron_stem", "numerics", "physics_sim",
+        "chemistry", "tech_writing",
+    ),
+    "tier4_protected_langs": (
+        "lang_de", "lang_ru", "lang_zh", "lang_fa",
+        "lang_ja", "lang_fr", "lang_ar", "lang_ko",
+    ),
+}
+
+TIER_PRESETS: dict[str, dict[str, float]] = {
+    "tiered-work": {
+        "tier1_agentic_swe": 0.50,
+        "tier2_systems_hw_re": 0.32,
+        "tier3_general_stem": 0.15,
+        "tier4_protected_langs": 0.03,
+    },
+    "agentic-heavy": {
+        "tier1_agentic_swe": 0.65,
+        "tier2_systems_hw_re": 0.25,
+        "tier3_general_stem": 0.09,
+        "tier4_protected_langs": 0.01,
+    },
+}
+
 
 def resolve_data_dir(explicit: str | None) -> Path:
     if explicit:
@@ -228,18 +265,68 @@ def load_traffic(
     data_dir: Path,
     routes_path: str | None,
     tool_weight: float,
+    tier_preset: str,
+    domain_weights_path: str | None,
     extra_traffic_path: str | None,
     extra_weight: float,
-) -> np.ndarray:
-    """Return normalized per-layer traffic share (63, 256) summing to 1.0 per layer."""
+) -> tuple[np.ndarray, dict[str, np.ndarray]]:
+    """Return normalized per-layer traffic share (63, 256) and per-tier exposure maps for reporting."""
     rt_fp = Path(routes_path) if routes_path else data_dir / "routing/v2/routes.npz"
     z = np.load(rt_fp, allow_pickle=False)
+    doms = [str(x) for x in z["domains"]]
+    dom_to_idx = {d: i for i, d in enumerate(doms)}
     keep_mask = z["keep"].astype(bool)
-    # Sum across fit + within-fit holdout splits for keep domains (never touches eval)
-    work_mass = z["mass"][:, keep_mask, :, :].sum(axis=(1, 2))  # (63, 256)
+    # Sum across fit + within-fit holdout splits per domain: (63, 90, 256) (never touches eval)
+    dom_mass = z["mass"].sum(axis=2)
+    # Per-domain normalized share (63, 90, 256) so small domains like ghidra/codex aren't drowned out
+    dom_share = dom_mass / np.maximum(dom_mass.sum(axis=2, keepdims=True), 1e-12)
+
+    # Build per-tier reference shares for reporting (even if custom weights are passed)
+    tier_shares: dict[str, np.ndarray] = {}
+    for tname, dlist in DOMAIN_TIERS.items():
+        idxs = [dom_to_idx[d] for d in dlist if d in dom_to_idx]
+        if idxs:
+            tier_shares[tname] = dom_share[:, idxs, :].mean(axis=1)
+    contrast_idxs = [i for i, k in enumerate(keep_mask) if not k]
+    if contrast_idxs:
+        tier_shares["tier5_contrast"] = dom_share[:, contrast_idxs, :].mean(axis=1)
+
+    if domain_weights_path:
+        raw_dw = json.loads(Path(domain_weights_path).read_text(encoding="utf-8"))
+        work_share = np.zeros((N_LAYERS, N_EXPERTS), dtype=np.float64)
+        if "tiers" in raw_dw and isinstance(raw_dw["tiers"], list):
+            for tier in raw_dw["tiers"]:
+                w = float(tier["weight"])
+                idxs = [dom_to_idx[d] for d in tier["domains"] if d in dom_to_idx]
+                if w > 0 and idxs:
+                    work_share += w * dom_share[:, idxs, :].mean(axis=1)
+        else:
+            dmap = raw_dw.get("domain_weights", raw_dw)
+            for dname, w in dmap.items():
+                if dname.startswith("_"):
+                    continue
+                if dname in DOMAIN_TIERS and float(w) > 0:
+                    idxs = [dom_to_idx[d] for d in DOMAIN_TIERS[dname] if d in dom_to_idx]
+                    if idxs:
+                        work_share += float(w) * dom_share[:, idxs, :].mean(axis=1)
+                elif dname in dom_to_idx and float(w) > 0:
+                    work_share += float(w) * dom_share[:, dom_to_idx[dname], :]
+        work_share /= np.maximum(work_share.sum(axis=1, keepdims=True), 1e-12)
+    elif tier_preset in TIER_PRESETS:
+        weights_map = TIER_PRESETS[tier_preset]
+        work_share = np.zeros((N_LAYERS, N_EXPERTS), dtype=np.float64)
+        for tname, w in weights_map.items():
+            if tname in tier_shares and w > 0:
+                work_share += w * tier_shares[tname]
+        work_share /= np.maximum(work_share.sum(axis=1, keepdims=True), 1e-12)
+    else:
+        # `keep-raw`: legacy raw token-summed keep domains
+        work_mass = dom_mass[:, keep_mask, :].sum(axis=1)
+        work_share = work_mass / np.maximum(work_mass.sum(axis=1, keepdims=True), 1e-12)
+
     tool_mass = z["tool_mass"].sum(axis=1)                      # (63, 256)
-    work_share = work_mass / np.maximum(work_mass.sum(axis=1, keepdims=True), 1e-12)
     tool_share = tool_mass / np.maximum(tool_mass.sum(axis=1, keepdims=True), 1e-12)
+    tier_shares["tool_spans"] = tool_share
     traffic = (1.0 - tool_weight) * work_share + tool_weight * tool_share
 
     if extra_traffic_path:
@@ -273,7 +360,7 @@ def load_traffic(
         traffic = (1.0 - extra_weight) * traffic + extra_weight * extra_share
 
     traffic /= np.maximum(traffic.sum(axis=1, keepdims=True), 1e-12)
-    return traffic
+    return traffic, tier_shares
 
 
 def load_difficulty_multipliers(
@@ -755,6 +842,21 @@ def dump_templates(out_dir: Path) -> None:
         ),
         encoding="utf-8",
     )
+    (out_dir / "example_domain_weights.json").write_text(
+        json.dumps(
+            {
+                "_comment": "Custom domain priority weights (shedding order: 0.0 shed first, higher weights protected last). Supports built-in tier names OR any of the 90 domain names in routes.npz.",
+                "domain_weights": {
+                    "tier1_agentic_swe": 0.50,
+                    "tier2_systems_hw_re": 0.32,
+                    "tier3_general_stem": 0.15,
+                    "tier4_protected_langs": 0.03,
+                },
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
     print(f"Wrote RunPod override templates to {out_dir}")
 
 
@@ -767,6 +869,7 @@ def summarize_and_save(
     d: np.ndarray,
     cost: np.ndarray,
     traffic: np.ndarray,
+    tier_shares: dict[str, np.ndarray],
     chosen_menus: list[tuple[int, ...]],
     lam: float,
     ranks: np.ndarray | None,
@@ -791,6 +894,7 @@ def summarize_and_save(
     print(f"ERGO EXL3 ALLOCATION SUMMARY  |  mode={args.mode}  envelope={args.envelope}  max_pairs={args.max_pairs}")
     print("=" * 78)
     print(f"Base schedule       : {base_label}")
+    print(f"Domain priority     : {args.domain_weights or args.tier_preset}  (tool_weight={args.tool_weight:.2f})")
     print(f"Routed trellis size : {routed_gib:.3f} GiB  (mean routed bpw = {mean_bpw:.4f})")
     print(f"Total ckpt estimate : {total_ckpt_gib:.2f} GiB  (+{EXPERT_META_GIB:.2f} GiB meta + {DENSE_6BIT_GIB:.2f} GiB 6-bit dense+head)")
     print(f"Delta vs base size  : {routed_gib - float((base_u + base_d).sum() * MIB_PER_BIT / 1024.0):+.3f} GiB")
@@ -799,6 +903,19 @@ def summarize_and_save(
     # Pair histogram
     hist = {PAIR_NAMES[p]: int((cur_pid == p).sum()) for p in range(len(PAIRS)) if (cur_pid == p).any()}
     print("Pair histogram      :", "  ".join(f"{k}={v}" for k, v in hist.items()))
+
+    # Domain-tier exposure on 2/2 and 4-bit experts (shows exact shedding order!)
+    m22 = (u == 2) & (d == 2)
+    m4 = (u == 4) | (d == 4)
+    if m22.any() or m4.any():
+        print("\nMean per-layer traffic share landing on 2/2 (demoted) vs 4-bit (promoted) by domain tier:")
+        print(f"  {'Domain Tier':<24} {'On 2/2 ↓':>10} {'On any-4 ↑':>12}")
+        for tname in ("tool_spans", "tier1_agentic_swe", "tier2_systems_hw_re", "tier3_general_stem", "tier4_protected_langs", "tier5_contrast"):
+            if tname in tier_shares:
+                sh = tier_shares[tname]
+                on22 = float((sh * m22).sum(axis=1).mean() * 100.0)
+                on4 = float((sh * m4).sum(axis=1).mean() * 100.0)
+                print(f"  {tname:<24} {on22:>9.2f}% {on4:>11.2f}%")
 
     # Band-level sell / buy breakdown vs base
     print("\nBand-level GiB changes vs base:")
@@ -911,6 +1028,18 @@ def main() -> None:
     ap.add_argument("--use-hbp-lw", action="store_true", help="Multiply local E by Hawk's 3.25 recipe layer_weights.")
     ap.add_argument("--move-prices", type=str, default=None, help="RunPod single-bit move price multipliers/overrides JSON.")
     ap.add_argument("--routes", type=str, default=None, help="Override primary routes.npz.")
+    ap.add_argument(
+        "--tier-preset",
+        choices=("tiered-work", "agentic-heavy", "keep-raw"),
+        default="tiered-work",
+        help="Domain priority shedding order (default: 'tiered-work': 50%% agentic/SWE, 32%% systems/HW/RE, 15%% STEM, 3%% protected langs, 0%% contrast).",
+    )
+    ap.add_argument(
+        "--domain-weights",
+        type=str,
+        default=None,
+        help="Optional custom JSON mapping tier names or individual domain names (from routes.npz) to priority weights.",
+    )
     ap.add_argument("--tool-weight", type=float, default=0.30, help="Tool-mass share in primary traffic blend (default 0.30).")
     ap.add_argument("--extra-traffic", type=str, default=None, help="Second corpus traffic/energy (63,256) JSON or NPZ (corpus union).")
     ap.add_argument("--extra-weight", type=float, default=0.50, help="Weight on --extra-traffic in corpus union (default 0.50).")
@@ -939,7 +1068,9 @@ def main() -> None:
         target_mib = float((base_u + base_d).sum() * MIB_PER_BIT)
 
     e_layer, lw = load_error_table(data_dir, args.error_model, args.layer_weights, args.use_hbp_lw, args.move_prices)
-    traffic = load_traffic(data_dir, args.routes, args.tool_weight, args.extra_traffic, args.extra_weight)
+    traffic, tier_shares = load_traffic(
+        data_dir, args.routes, args.tool_weight, args.tier_preset, args.domain_weights, args.extra_traffic, args.extra_weight
+    )
     e_exp, _ = load_difficulty_multipliers(data_dir, e_layer, args.down_proxy, args.proxy_strength, not args.no_measured)
 
     # Per-expert weighted error cost (63, 256, 9)
@@ -982,7 +1113,7 @@ def main() -> None:
             ep4_info["dual_socket_mirrored_ram_gib"] = round(2.0 * cpu_gib, 3)
             ep4_info["restored_cpu_from_layer"] = args.restore_min_layer
 
-    summarize_and_save(args, base_u, base_d, base_label, u, d, cost, traffic, chosen_menus, lam, ranks, cpu_mask, ep4_info)
+    summarize_and_save(args, base_u, base_d, base_label, u, d, cost, traffic, tier_shares, chosen_menus, lam, ranks, cpu_mask, ep4_info)
 
 
 if __name__ == "__main__":
