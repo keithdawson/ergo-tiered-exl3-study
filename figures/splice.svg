@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="610" viewBox="0 0 1080 610" role="img"><title>Better local fits did not guarantee lower output KL</title><desc>Assistant ΔKL × 10,000 versus protected widths · Paired family 95% intervals</desc><rect width="100%" height="100%" fill="#fafaf6"/><g font-family="Segoe UI,Arial,sans-serif" fill="#172b31">
+<text x="58" y="44" font-size="15" fill="#00736e" font-weight="700" text-anchor="start">ERGO   /   EXPERT ATLAS</text>
+<text x="56" y="92" font-size="32" fill="#172b31" font-weight="650" text-anchor="start">Better local fits did not guarantee lower output KL</text>
+<text x="58" y="126" font-size="18" fill="#526666" font-weight="400" text-anchor="start">Assistant ΔKL × 10,000 versus protected widths · Paired family 95% intervals</text>
+<path d="M349.14285714285717 156 L349.14285714285717 470" stroke="#d9dfd8" stroke-width="1"/>
+<text x="349.14285714285717" y="500" font-size="16" fill="#526666" font-weight="400" text-anchor="middle">-2</text>
+<path d="M443.42857142857144 156 L443.42857142857144 470" stroke="#d9dfd8" stroke-width="1"/>
+<text x="443.42857142857144" y="500" font-size="16" fill="#526666" font-weight="400" text-anchor="middle">-1</text>
+<path d="M537.7142857142858 156 L537.7142857142858 470" stroke="#172b31" stroke-width="1"/>
+<text x="537.7142857142858" y="500" font-size="16" fill="#526666" font-weight="400" text-anchor="middle">0</text>
+<path d="M632.0 156 L632.0 470" stroke="#d9dfd8" stroke-width="1"/>
+<text x="632.0" y="500" font-size="16" fill="#526666" font-weight="400" text-anchor="middle">1</text>
+<path d="M726.2857142857142 156 L726.2857142857142 470" stroke="#d9dfd8" stroke-width="1"/>
+<text x="726.2857142857142" y="500" font-size="16" fill="#526666" font-weight="400" text-anchor="middle">2</text>
+<path d="M820.5714285714286 156 L820.5714285714286 470" stroke="#d9dfd8" stroke-width="1"/>
+<text x="820.5714285714286" y="500" font-size="16" fill="#526666" font-weight="400" text-anchor="middle">3</text>
+<path d="M914.8571428571429 156 L914.8571428571429 470" stroke="#d9dfd8" stroke-width="1"/>
+<text x="914.8571428571429" y="500" font-size="16" fill="#526666" font-weight="400" text-anchor="middle">4</text>
+<text x="58" y="208" font-size="18" fill="#172b31" font-weight="400" text-anchor="start">Cuts only</text>
+<path d="M615.9714285714285 202 L923.342857142857 202" stroke="#00736e" stroke-width="4"/>
+<circle cx="731.9428571428572" cy="202" fill="#00736e" r="8" opacity=".82"/>
+<text x="731.9428571428572" y="186" font-size="17" fill="#172b31" font-weight="600" text-anchor="middle">+2.06</text>
+<text x="58" y="284" font-size="18" fill="#172b31" font-weight="400" text-anchor="start">Upgrades only</text>
+<path d="M341.59999999999997 278 L712.1428571428571 278" stroke="#00736e" stroke-width="4"/>
+<circle cx="536.7714285714286" cy="278" fill="#00736e" r="8" opacity=".82"/>
+<text x="536.7714285714286" y="262" font-size="17" fill="#172b31" font-weight="600" text-anchor="middle">-0.01</text>
+<text x="58" y="360" font-size="18" fill="#172b31" font-weight="400" text-anchor="start">Combined</text>
+<path d="M501.8857142857143 354 L876.2 354" stroke="#00736e" stroke-width="4"/>
+<circle cx="663.1142857142858" cy="354" fill="#00736e" r="8" opacity=".82"/>
+<text x="663.1142857142858" y="338" font-size="17" fill="#172b31" font-weight="600" text-anchor="middle">+1.33</text>
+<text x="58" y="436" font-size="18" fill="#172b31" font-weight="400" text-anchor="start">Same widths, new seed</text>
+<path d="M486.79999999999995 430 L806.4285714285713 430" stroke="#00736e" stroke-width="4"/>
+<circle cx="628.2285714285714" cy="430" fill="#00736e" r="8" opacity=".82"/>
+<text x="628.2285714285714" y="414" font-size="17" fill="#172b31" font-weight="600" text-anchor="middle">+0.96</text>
+<text x="302" y="543" font-size="17" fill="#00736e" font-weight="400" text-anchor="start">Lower error ←</text>
+<text x="962" y="543" font-size="17" fill="#b84920" font-weight="400" text-anchor="end">→ Higher error</text>
+<text x="58" y="583" font-size="15" fill="#526666" font-weight="400" text-anchor="start">Wave 4 · 758 late experts · 40.4% of the proposed byte transfer · 89 dev families · Published interval endpoints rounded.</text>
+</g></svg>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Ergo · Expert Atlas</title><style>@CSS@</style></head>
+<body>
+<header><div class="rail">
+<div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="var(--a)"/><path d="M8 10h20M8 15h11M8 20h20M8 25h15" stroke="var(--panel)" stroke-width="3"/><circle cx="27" cy="15" r="2" fill="var(--panel)"/></svg>Ergo <span>Expert Atlas</span></div>
+<nav id="nav" aria-label="Research sections"></nav>
+<div class="actions"><button id="theme" title="Switch theme" aria-label="Switch light and dark theme">◐</button><button id="copy">Copy view</button></div>
+</div></header>
+<main>
+<div id="loading" role="status">Opening the offline routing data…</div>
+<div id="app" hidden>
+<div class="hero"><div><div class="kicker" id="kicker"></div><h1 id="headline"></h1><p id="intro"></p></div>
+<button id="csv" title="Download current data">↓ Export CSV</button></div>
+<div id="pairBox">
+<div class="pair">
+<label><span class="a">● &nbsp; Domain A</span><select id="da"></select></label>
+<button id="swap" aria-label="Swap domains">⇄</button>
+<label><span class="b">● &nbsp; Domain B</span><select id="db"></select></label>
+<label id="metbox">Map view<select id="metric"></select></label>
+<label id="basebox">Lift baseline<select id="base"><option value="tokw">Token-weighted</option><option value="eq">Equal domains</option><option value="uniform">Uniform · 1/256</option></select></label>
+<label id="schemebox">Width scheme<select id="scheme"></select></label>
+<label id="armbox">Wave 7 build<select id="w7arm"></select></label>
+<label id="vsbox">Comparison<select id="w7pair"></select></label>
+<label id="sectionBox">Matrix section<select id="section"><option value="all">All 90 domains</option><option>Priority</option><option>Contrast</option><option>Languages</option></select></label><label id="bandbox">Depth<select id="band"></select></label>
+</div>
+<div class="presets" id="presets"></div>
+</div>
+<section id="outliersPage" hidden>
+<div id="features"></div>
+<div class="pair" id="filters">
+<label>Find<select id="kind"><option value="gap">Strongest domain link</option><option value="rate">Highest activation rate</option><option value="broad">Most even across domains</option><option value="typical">Closest to uniform routing</option></select></label>
+<label>Domain<select id="scope"></select></label>
+<label>Layer range<select id="range"></select></label>
+<label>Minimum rate<select id="minimum"><option value="0">Any</option><option value="10">10% or higher</option><option value="30">30% or higher</option><option value="40">40% or higher</option><option value="75">75% or higher</option><option value="90">90% or higher</option></select></label>
+</div>
+<div id="compareFilters" class="toolbar">
+<label class="toggle"><input type="checkbox" id="noPri"> Hide priority (30)</label>
+<label class="toggle"><input type="checkbox" id="noCon"> Hide contrast (34)</label>
+<label class="toggle"><input type="checkbox" id="noLang"> Hide languages (26)</label>
+<label>Rank cutoff<select id="cut"><option value="100">Top 100</option><option value="25">Top 25</option><option value="250">Top 250</option><option value="1000">Top 1,000</option><option value="all">All matches</option></select></label>
+<label>Net change vs Hawk<select id="changeFilter"><option value="all">All changes</option><option value="either">Demoted in either</option><option value="v3_385">Demoted in v3-385</option><option value="arm2">Demoted in Arms A, B</option><option value="both">Demoted in both</option><option value="up">Promoted in either</option><option value="swap">Equal-size swaps</option></select></label>
+</div><div id="bitSummary" aria-live="polite"></div>
+<div id="outbody"></div>
+</section>
+<section id="mapPage">
+<div class="workspace"><div class="left">
+<article class="card mapcard">
+<div class="head"><div><h2 id="mapTitle"></h2><div class="sub" id="mapSub"></div></div>
+<form id="search"><input id="find" placeholder="L23 e193" aria-label="Find a layer and expert" required size="10" maxlength="22"><button id="go">Go</button></form></div>
+<div id="legend"></div><div id="uniformMap" class="note"></div>
+<div id="maps">
+<div class="plot"><div class="chartName a" id="aname"></div><div class="scroll"><canvas id="heat" tabindex="0" role="img" aria-label="Expert map"></canvas></div></div>
+<div class="plot" id="plot2" hidden><div class="chartName b" id="bname"></div><div class="scroll"><canvas id="heatB" tabindex="0" role="img" aria-label="Domain B expert map"></canvas></div></div>
+</div>
+<div class="toolbar"><label><input id="lock" type="checkbox"> Fixed scale</label><label id="weakbox"><input id="weak" type="checkbox"> Hide sparse ratios</label><span id="tipkeys">Click to select · Arrows to move · Shift + ← → for 8</span></div>
+<div id="stripTitle"></div><div class="scroll" id="stripwrap"><canvas id="strip" height="38" width="2048" aria-label="Magnified layer. Select on the map with arrow keys."></canvas></div>
+</article>
+<article class="card"><div class="head"><h2>Experts in this layer</h2><label>Rank by<select id="rank"><option value="desc">Highest value</option><option value="asc">Lowest value</option><option value="abs">Largest magnitude</option><option value="a">A share</option><option value="b">B share</option></select></label></div>
+<table id="top"><thead><tr><th>Expert</th><th>View</th><th>A share</th><th>B share</th><th>A hits</th></tr></thead><tbody></tbody></table></article>
+</div>
+<aside class="card" id="inspect">
+<div id="summary" aria-live="polite"></div>
+<div class="tabs"><button data-tab="domains">Domains</button><button data-tab="bits">Precision</button><button data-tab="stats">Metrics</button></div>
+<div id="domains"><div class="head"><h3>Strongest domains</h3><select id="drank" aria-label="Domain ranking"><option value="share">Gate share</option><option value="count">Route rate</option><option value="lift">Lift</option></select></div><div id="reverse"></div></div>
+<div id="bits"></div><div id="stats"></div>
+</aside></div></section>
+<section id="depthPage" hidden></section>
+<section id="matrixPage" hidden></section>
+<section id="evidencePage" hidden></section>
+<section id="methodsPage" hidden></section>
+<footer>Ergo 1.1T &nbsp; / &nbsp; Hawk 3.25 router &nbsp; · &nbsp; 5,500,000 fit-corpus tokens &nbsp; · &nbsp; 90 domains &nbsp; · &nbsp; 16,128 routed experts <button data-page="methods">Data &amp; definitions ↗</button></footer>
+</div></main>
+<div id="tooltip" hidden></div><div id="toast" role="status" hidden></div>
+<dialog id="linkbox"><h2>View fragment</h2><p>Append this fragment to another copy of the same atlas. Local file paths are excluded.</p><textarea readonly id="frag"></textarea><button id="close">Close</button></dialog>
+<script id="meta" type="application/json">@DATA@</script><script id="blob" type="application/octet-stream">@BLOB@</script>
+<script>@APP@</script></body></html>

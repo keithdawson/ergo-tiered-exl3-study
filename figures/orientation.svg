@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="610" viewBox="0 0 1080 610" role="img"><title>The more sensitive projection changes with depth</title><desc>Median local error increase × 1,000 after reducing one projection from 3 to 2 bits</desc><rect width="100%" height="100%" fill="#fafaf6"/><g font-family="Segoe UI,Arial,sans-serif" fill="#172b31">
+<text x="58" y="44" font-size="15" fill="#00736e" font-weight="700" text-anchor="start">ERGO   /   EXPERT ATLAS</text>
+<text x="56" y="92" font-size="32" fill="#172b31" font-weight="650" text-anchor="start">The more sensitive projection changes with depth</text>
+<text x="58" y="126" font-size="18" fill="#526666" font-weight="400" text-anchor="start">Median local error increase × 1,000 after reducing one projection from 3 to 2 bits</text>
+<text x="60" y="199" font-size="21" fill="#172b31" font-weight="600" text-anchor="start">L1–15</text>
+<text x="60" y="226" font-size="15" fill="#526666" font-weight="400" text-anchor="start">80 experts</text>
+<path d="M200 189 L213.46191696372003 189" stroke="#00736e" stroke-width="23"/>
+<text x="225.46191696372003" y="194" font-size="16" fill="#172b31" font-weight="400" text-anchor="start">0.3</text>
+<path d="M200 224 L319.5163770389712 224" stroke="#b84920" stroke-width="23"/>
+<text x="331.5163770389712" y="229" font-size="16" fill="#172b31" font-weight="400" text-anchor="start">2.8</text>
+<text x="981" y="210" font-size="24" fill="#172b31" font-weight="400" text-anchor="end">0.12×</text>
+<text x="60" y="318" font-size="21" fill="#172b31" font-weight="600" text-anchor="start">L16–31</text>
+<text x="60" y="345" font-size="15" fill="#526666" font-weight="400" text-anchor="start">64 experts</text>
+<path d="M200 308 L424.95027034777775 308" stroke="#00736e" stroke-width="23"/>
+<text x="436.95027034777775" y="313" font-size="16" fill="#172b31" font-weight="400" text-anchor="start">5.2</text>
+<path d="M200 343 L576.5662676779882 343" stroke="#b84920" stroke-width="23"/>
+<text x="588.5662676779882" y="348" font-size="16" fill="#172b31" font-weight="400" text-anchor="start">8.8</text>
+<text x="981" y="329" font-size="24" fill="#172b31" font-weight="400" text-anchor="end">0.60×</text>
+<text x="60" y="437" font-size="21" fill="#172b31" font-weight="600" text-anchor="start">L32–63</text>
+<text x="60" y="464" font-size="15" fill="#526666" font-weight="400" text-anchor="start">144 experts</text>
+<path d="M200 427 L810.5878197858698 427" stroke="#00736e" stroke-width="23"/>
+<text x="822.5878197858698" y="432" font-size="16" fill="#172b31" font-weight="400" text-anchor="start">14.2</text>
+<path d="M200 462 L651.3517087114094 462" stroke="#b84920" stroke-width="23"/>
+<text x="663.3517087114094" y="467" font-size="16" fill="#172b31" font-weight="400" text-anchor="start">10.5</text>
+<text x="981" y="448" font-size="24" fill="#172b31" font-weight="400" text-anchor="end">1.52×</text>
+<path d="M58 541 L86 541" stroke="#00736e" stroke-width="4"/>
+<text x="96" y="546" font-size="16" fill="#172b31" font-weight="400" text-anchor="start">Up</text>
+<path d="M200 541 L228 541" stroke="#b84920" stroke-width="4"/>
+<text x="238" y="546" font-size="16" fill="#172b31" font-weight="400" text-anchor="start">Down</text>
+<text x="545" y="546" font-size="16" fill="#172b31" font-weight="400" text-anchor="start">Right column = median of matched up/down ratios</text>
+<text x="58" y="583" font-size="15" fill="#526666" font-weight="400" text-anchor="start">Stratified subset of the earlier BF16 probes · Each ratio compares two cuts on the same expert.</text>
+</g></svg>
