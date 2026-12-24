@@ -68,10 +68,23 @@ On **`all_english`**, Arm B also achieved the lowest NLL across the evaluated mo
 1. **Recipe & allocation win (Arm A vs Hawk-Match, both `mul1`):** Keeping 6-bit dense/attn/shared across all 64 layers and reallocating bits away from contrast domains/languages cut KL by **`−7.64%` overall**, **`−9.62%` on agentic target**, **`−12.46%` on tool calls**, and **`−13.33%` at `8–16K` positions** — overcoming the pipeline gap to edge `Hawk 3.08v2` on overall, English, agentic, tool-call, and `8–16K` KL. *(Note: A vs Hawk-Match changes dense widths on L7–63 as well as routed expert widths, so it measures the full recipe rather than per-expert targeting alone.)*
 2. **Calibration / pipeline gap (Hawk-Match vs Hawk `3.08v2`, identical widths):** On identical per-expert and dense widths, our single-4090 calibration/pipeline scored **`+6.71%` worse overall KL** (`[+1.9%, +13.1%]`) and `+7.97%` worse on English (`[+1.3%, +16.1%]`) than `@hawkbearpig`'s `3.08v2`. Subtracting out that gap makes the magnitude of Arm A and Arm B's allocation/codebook gains clear.
 3. **CPTC codec trade-off (Arm B vs Arm A, identical widths):**
-   - `cptc-e2m5-q6-l16` lowered per-expert down-projection encoder error on **97.5%** of experts (median **`−2.7%`**).
+   - **Per-rate encoder error (strongest at `K=4`, worse at `K=6`):** Across all 64 layers (`work_records` + `wave7.npz`), CPTC lowered per-expert routed down-projection proxy error on **97.5%** of experts (median **`−2.7%`**), peaking at **4-bit (`K=4`)**, but **flipped worse on `253/256` (`98.8%`) 6-bit (`K=6`) dense/attention/shared tensors**:
+
+     | Width / Tensor Group | Count | Median `proxy` Δ (B vs A) | Median `werr` Δ | % B < A |
+     |---|---:|---:|---:|---:|
+     | **`K=2` routed `down_proj`** | 909 | **`−1.92%`** | — | 98.9% |
+     | **`K=3` routed `down_proj`** | 11,907 | **`−2.67%`** | — | 97.7% |
+     | **`K=4` routed `down_proj`** | 3,312 | **`−3.63%`** | — | 96.5% |
+     | **`K=6` `attention.wo`** | 64 | `+4.06%` | `+1.99%` | 4.7% |
+     | **`K=6` `attention.wqkv`** | 64 | `+5.66%` | `+2.78%` | 0.0% |
+     | **`K=6` L0 `feed_forward.up/down`** | 2 | `+7.00%` / `+7.09%` | `+3.44%` / `+3.53%` | 0.0% |
+     | **`K=6` `shared_up`** | 63 | `+7.15%` | `+3.50%` | 0.0% |
+     | **`K=6` `shared_down`** | 63 | `+7.30%` | `+3.54%` | 0.0% |
+     | **All `K=6` tensors** | **256** | **`+6.47%`** | **`+3.16%`** | **1.2%** |
+
    - End-to-end on `v3/dev`, Arm B ranked **#1 on English (`0.007514` / `0.021340` / `0.584974` NLL)**, **#1 on overall disagreement (`0.025458`)**, **#1 on reasoning (`0.006882` / `0.025151`)**, and **#1 on agentic disagreement (`0.015439`)**.
    - **Trade-off:** On the 19 OOD multilingual rows (`8.3%` of tokens), Arm B was **`+10.58%` worse KL than Arm A** (`0.050041` vs `0.045255`, CI `[+2.1%, +23.5%]`), explaining **more than 100%** of B's total `+3.0%` pooled KL gap.
-   - **Hybrid B.a splice diagnostic (`mul1` K6 + `cptc` K2–4):** Replacing B's 6-bit dense/shared tensors with A's `mul1` K6 tensors recovered only ~1/3 of B's multilingual KL excess (`+10.58% → +7.11%`) and offered no English or agentic upside — ruling out a mixed-codec rebuild.
+   - **Hybrid B.a splice diagnostic (`mul1` K6 + `cptc` K2–4):** Motivated directly by the `K=6` regression above, replacing B's 256 `K=6` dense/attention/shared tensors with A's `mul1` `K=6` tensors recovered ~1/3 of B's multilingual KL excess (`+10.58% → +7.11%`) with no English or agentic upside — ruling out a ~19h rebuild of Arm B. For a **fresh** CPTC build, keeping `K=6` on `mul1` and applying CPTC to `K=2–4` (especially `K=4`) is the natural split.
 
 ---
 
