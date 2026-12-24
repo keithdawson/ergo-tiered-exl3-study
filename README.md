@@ -1,6 +1,14 @@
 # Ergo Tiered EXL3 Study — Findings, Design Rationale & Data Handoff
 
-> **START HERE (Dec 15 Latest Synthesis — Zero Proxy Leaderboards):**
+> **WAVE 7 FINAL RELEASE & LIVE INTERACTIVE ATLAS (Dec 24, 2026):**
+> - **Live Atlas (GitHub Pages):** <https://keithdawson.github.io/ergo-tiered-exl3-study/> *(90 domains, 16,128 experts, Wave 7 error maps & leaderboards — zero backend, runs offline)*
+> - **Full Wave 7 Report:** [`docs/WAVE7_RESULTS.md`](docs/WAVE7_RESULTS.md) · **Code & CPTC CUDA Kernels:** [`wave7/`](wave7/README.md) · **Aggregates:** [`data/wave7/`](data/wave7/)
+> - **Hugging Face Weights (weights only, no serving cores):**
+>   - **Arm A (`mul1`, `3.08bpw` class):** <https://huggingface.co/keithdawson/Ergo-EXL3-3.08bpw-Agentic>
+>   - **Arm B (`cptc-e2m5-q6-l16`, `3.08bpw` class):** <https://huggingface.co/keithdawson/Ergo-EXL3-CPTC-E2M5-3.08bpw-Agentic>
+> - **Headline `v3/dev` (non-sealed dev, 89 families / 66.3k asst tok vs BF16 teacher):** **Arm A** `0.010709` KL (`−7.64%` vs **Hawk-Match / Arm C** `0.011595`, edging `Hawk 3.08v2` `0.010867` despite a `+6.71%` pipeline gap on identical widths); **Arm B (`CPTC-E2M5`)** **#1 English** (`0.007514` / `0.021340` / `0.584974` NLL), **#1 overall disagreement** (`0.025458`), **#1 reasoning** (`0.006882` / `0.025151`), at a `+10.58%` multilingual KL cost. Sealed eval sets remain untouched.
+
+> **Historical Synthesis (Dec 15 — Zero Proxy Leaderboards):**
 > - **[`docs/CLAUDE_BUY_SELL_MARGIN_MAP.md`](docs/CLAUDE_BUY_SELL_MARGIN_MAP.md)** · **[`charts/buy-sell-margin-map.png`](charts/buy-sell-margin-map.png)** · **[`data/buy-sell-map/`](data/buy-sell-map/)** · **[`data/hbp-308v2-bf16-eval/`](data/hbp-308v2-bf16-eval/)**
 > - Direct empirical per-4 MiB-bit buy/sell prices across all **364 BF16-measured experts (28 layers)** + **full streamed BF16 ground-truth eval of `HawkBearPig/Ergo-EXL3-3.08bpw-v2`** vs `3.25` + a tight **3-test propagation-aware RunPod validation ladder** (`Test 1` splices on `3.08 v2` with seed control → `Test 2` sequential early-sell budget from `L1` gated at `L32` → `Test 3` byte-neutral `3.08-BS` full calibrated build).
 > - **Key headline findings:**

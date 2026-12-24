@@ -43,6 +43,7 @@ import csv
 import hashlib
 import itertools
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -755,39 +756,33 @@ def compute_ep4_minimax_placement(
     ranks: np.ndarray,
     traffic: np.ndarray,
     gpu_cap_gib: float,
+    pin_mask: np.ndarray | None = None,
+    balance_alpha: float = 0.05,
 ) -> tuple[np.ndarray, dict[str, Any]]:
-    """Layer-balanced minimax CPU offload mask (63, 256) so every EP4 rank <= gpu_cap_gib."""
+    """Traffic-aware layer-balanced CPU offload mask (63, 256) so every EP4 rank <= gpu_cap_gib.
+    Never evicts pinned specialists before non-pinned experts."""
     cap_mib = gpu_cap_gib * 1024.0
     exp_mib = MIB_PER_BIT * (u + d) + META_MIB_PER_EXPERT  # includes 80 KiB metadata
     cpu_mask = np.zeros((N_LAYERS, N_EXPERTS), dtype=bool)
-    layer_cpu_mib = np.zeros(N_LAYERS, dtype=np.float64)
+    layer_cpu_tr = np.zeros(N_LAYERS, dtype=np.float64)
+    pin = pin_mask.astype(bool) if pin_mask is not None else np.zeros((N_LAYERS, N_EXPERTS), dtype=bool)
 
     for r in range(4):
         in_r = (ranks == r)
         used = float(exp_mib[in_r].sum())
         while used > cap_mib + 1e-6:
-            # Prefer evicting from layers with the smallest current CPU MiB (minimax balance)
-            # among coldest traffic experts on this rank.
             avail = in_r & (~cpu_mask)
             if not avail.any():
                 break
-            # Score = normalized layer CPU load + traffic percentile tie-breaker
-            best_score = np.inf
-            best_le = None
-            for l_idx in range(N_LAYERS):
-                es = np.flatnonzero(avail[l_idx])
-                if es.size == 0:
-                    continue
-                e_cold = int(es[np.argmin(traffic[l_idx, es])])
-                # Balance CPU MiB across layers while keeping hot experts resident
-                score = (layer_cpu_mib[l_idx] / 256.0) + 12.0 * float(traffic[l_idx, e_cold])
-                if score < best_score:
-                    best_score = score
-                    best_le = (l_idx, e_cold)
-            assert best_le is not None
-            l_idx, e_cold = best_le
+            # Prefer non-pinned experts strictly before any pinned specialist
+            avail_unpinned = avail & (~pin)
+            pool = avail_unpinned if avail_unpinned.any() else avail
+            # Evict lowest traffic-per-MiB with a soft per-layer cumulative-CPU-traffic balance term
+            score = np.where(pool, (traffic / exp_mib) + balance_alpha * (layer_cpu_tr[:, None] / 100.0), np.inf)
+            flat_best = int(np.argmin(score))
+            l_idx, e_cold = divmod(flat_best, N_EXPERTS)
             cpu_mask[l_idx, e_cold] = True
-            layer_cpu_mib[l_idx] += float(exp_mib[l_idx, e_cold])
+            layer_cpu_tr[l_idx] += float(traffic[l_idx, e_cold])
             used -= float(exp_mib[l_idx, e_cold])
 
     rank_gpu_gib = [float(exp_mib[(ranks == r) & (~cpu_mask)].sum() / 1024.0) for r in range(4)]
@@ -799,6 +794,7 @@ def compute_ep4_minimax_placement(
         "cpu_gib": round(cpu_gib, 3),
         "dual_socket_mirrored_ram_gib": round(2.0 * cpu_gib, 3),
         "max_cpu_experts_in_layer": int(cpu_mask.sum(axis=1).max()),
+        "pinned_on_cpu": int((cpu_mask & pin).sum()),
     }
     return cpu_mask, info
 
@@ -971,6 +967,7 @@ def summarize_and_save(
             "local_weighted_error": round(err_cur, 8),
             "base_local_weighted_error": round(err_base, 8),
             "pair_histogram": hist,
+            "provenance": {"argv": sys.argv[1:]},
             "u": u.tolist(),
             "d": d.tolist(),
         }
@@ -1046,7 +1043,24 @@ def main() -> None:
     ap.add_argument("--down-proxy", type=str, default=None, help="Hawk quantization_report.json or (63,256) down-proxy JSON.")
     ap.add_argument("--proxy-strength", type=float, default=0.35, help="Shrinkage strength for --down-proxy (default 0.35).")
     ap.add_argument("--no-measured", action="store_true", help="Disable per-expert measured BF16 multipliers from local_moves.csv.")
+    ap.add_argument("--pin-mask", type=str, default=None, help="Optional (63,256) bool NPZ/JSON pinning specialists >= base width and onto GPU.")
+    ap.add_argument("--narrow-cpu-max-bits", type=int, default=None, help="In hybrid-ep4 mode, cap non-pinned CPU-resident experts' u/d to <= this width (e.g. 3 or 2) to cut CPU decode stall.")
     ap.add_argument("--ep4-ranks", type=str, default=None, help="Optional custom (63,256) EP4 ranks NPZ/JSON.")
+    ap.add_argument(
+        "--freeze-from",
+        type=str,
+        default=None,
+        help="Recipe JSON/NPZ whose u/d widths are kept exactly for --freeze-layers (e.g. layers reused bit-for-bit from an "
+        "existing build). Their bytes still count toward --target-gib.",
+    )
+    ap.add_argument("--freeze-layers", type=str, default=None, help="1-based layer spec for --freeze-from, e.g. '1-31'.")
+    ap.add_argument(
+        "--floor",
+        type=str,
+        default=None,
+        help="JSON {'floors': [[layer(1-based), expert, min_u, min_d], ...]}: per-expert minimum widths (e.g. measured "
+        "down-proxy outliers forced to d>=4). Applied after the envelope and pins, before frozen layers.",
+    )
     ap.add_argument("--out", type=str, default=None, help="Output prefix (writes <prefix>.json and <prefix>.npz).")
     ap.add_argument("--dump-templates", type=str, default=None, help="Write example RunPod JSON override templates to DIR and exit.")
     args = ap.parse_args()
@@ -1085,6 +1099,60 @@ def main() -> None:
         args.allow_mid_2bit,
         args.mid_2bit_cap,
     )
+    pin_mask = None
+    if args.pin_mask:
+        pp = Path(args.pin_mask)
+        if pp.suffix == ".npz":
+            pz = np.load(pp, allow_pickle=False)
+            key = "pin_mask" if "pin_mask" in pz else list(pz.keys())[0]
+            pin_mask = np.asarray(pz[key], dtype=bool)
+        else:
+            pin_mask = np.asarray(json.loads(pp.read_text(encoding="utf-8")), dtype=bool)
+        assert pin_mask.shape == (N_LAYERS, N_EXPERTS), pin_mask.shape
+        # Pinned specialists can never drop below their base (u, d) widths!
+        for l_idx in range(N_LAYERS):
+            for e in np.flatnonzero(pin_mask[l_idx]):
+                bu, bd = int(base_u[l_idx, e]), int(base_d[l_idx, e])
+                for pid, (pu, pd) in enumerate(PAIRS):
+                    if pu < bu or pd < bd:
+                        allowed[l_idx, e, pid] = False
+                allowed[l_idx, e, PAIR_TO_ID[(bu, bd)]] = True
+
+    if args.floor:
+        floors = json.loads(Path(args.floor).read_text(encoding="utf-8"))["floors"]
+        for l_num, e, min_u, min_d in floors:
+            l_idx = int(l_num) - 1
+            keep = allowed[l_idx, int(e)] & (PU >= int(min_u)) & (PD >= int(min_d))
+            if not keep.any():
+                # floor pairs outside the envelope: allow the narrowest pair meeting the floor
+                cand = [p for p in range(len(PAIRS)) if PU[p] >= int(min_u) and PD[p] >= int(min_d)]
+                keep = np.zeros(len(PAIRS), dtype=bool)
+                keep[min(cand, key=lambda p: PAIR_MIB[p])] = True
+            allowed[l_idx, int(e)] = keep
+        print(f"Applied {len(floors)} per-expert width floors from {args.floor}")
+
+    frozen_layers: list[int] = []
+    if args.freeze_from or args.freeze_layers:
+        assert args.freeze_from and args.freeze_layers, "--freeze-from and --freeze-layers go together"
+        fp = Path(args.freeze_from)
+        if fp.suffix == ".npz":
+            fz = np.load(fp, allow_pickle=False)
+            fu, fd = np.asarray(fz["u"], dtype=np.int64), np.asarray(fz["d"], dtype=np.int64)
+        else:
+            fr = json.loads(fp.read_text(encoding="utf-8"))
+            fu, fd = np.asarray(fr["u"], dtype=np.int64), np.asarray(fr["d"], dtype=np.int64)
+        assert fu.shape == (N_LAYERS, N_EXPERTS) and fd.shape == (N_LAYERS, N_EXPERTS)
+        frozen_layers = parse_layer_spec(args.freeze_layers)
+        for l_num in frozen_layers:
+            l_idx = l_num - 1
+            n_pairs = len({(int(fu[l_idx, e]), int(fd[l_idx, e])) for e in range(N_EXPERTS)})
+            assert n_pairs <= args.max_pairs, f"frozen L{l_num} has {n_pairs} pairs > --max-pairs {args.max_pairs}"
+            allowed[l_idx, :, :] = False
+            for e in range(N_EXPERTS):
+                allowed[l_idx, e, PAIR_TO_ID[(int(fu[l_idx, e]), int(fd[l_idx, e]))]] = True
+            max_d2[l_idx] = N_EXPERTS
+            max_u2[l_idx] = N_EXPERTS
+
     menus_by_layer = precompute_layer_menus(allowed, args.max_pairs)
     chosen, chosen_menus, lam, _ = solve_global_allocation(cost, allowed, max_d2, max_u2, menus_by_layer, target_mib)
 
@@ -1100,18 +1168,30 @@ def main() -> None:
             ranks = np.asarray(np.load(rp, allow_pickle=False)["anti"] if rp.suffix == ".npz" else json.loads(rp.read_text()), dtype=np.int32)
         else:
             ranks = np.asarray(np.load(data_dir / "ep4-replay/2.9.npz", allow_pickle=False)["anti"], dtype=np.int32)
-        cpu_mask, ep4_info = compute_ep4_minimax_placement(u, d, ranks, traffic, args.gpu_cap_gib)
+        cpu_mask, ep4_info = compute_ep4_minimax_placement(u, d, ranks, traffic, args.gpu_cap_gib, pin_mask=pin_mask)
         if args.restore_cpu_to_base:
             sl = slice(args.restore_min_layer - 1, N_LAYERS)
             cm_late = cpu_mask[sl]
             u[sl] = np.where(cm_late, np.maximum(u[sl], base_u[sl]), u[sl])
             d[sl] = np.where(cm_late, np.maximum(d[sl], base_d[sl]), d[sl])
-            # Recompute CPU GiB cleanly (GPU bytes are bit-identical since only cpu_mask experts changed!)
+            ep4_info["restored_cpu_from_layer"] = args.restore_min_layer
+        if args.narrow_cpu_max_bits is not None:
+            cap_k = int(args.narrow_cpu_max_bits)
+            unpinned_cpu = cpu_mask & (~pin_mask if pin_mask is not None else True)
+            u = np.where(unpinned_cpu, np.minimum(u, cap_k), u)
+            d = np.where(unpinned_cpu, np.minimum(d, cap_k), d)
+            ep4_info["narrowed_unpinned_cpu_max_bits"] = cap_k
+        if args.restore_cpu_to_base or args.narrow_cpu_max_bits is not None:
             exp_mib = MIB_PER_BIT * (u + d) + META_MIB_PER_EXPERT
             cpu_gib = float(exp_mib[cpu_mask].sum() / 1024.0)
             ep4_info["cpu_gib"] = round(cpu_gib, 3)
             ep4_info["dual_socket_mirrored_ram_gib"] = round(2.0 * cpu_gib, 3)
-            ep4_info["restored_cpu_from_layer"] = args.restore_min_layer
+        # Verify hard <= max_pairs GPU-resident constraint explicitly
+        gpu_pairs_max = max(
+            len({(int(u[l, e]), int(d[l, e])) for e in range(N_EXPERTS) if not cpu_mask[l, e]})
+            for l in range(N_LAYERS)
+        )
+        ep4_info["max_gpu_pairs_in_layer"] = int(gpu_pairs_max)
 
     summarize_and_save(args, base_u, base_d, base_label, u, d, cost, traffic, tier_shares, chosen_menus, lam, ranks, cpu_mask, ep4_info)
 
