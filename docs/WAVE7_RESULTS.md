@@ -22,6 +22,8 @@ All three checkpoints are **`~409.70 GiB` total on disk** (within 2 MB of each o
 
 **Arm A / B 90-domain priority weighting:** Agentic/SWE (`50%`), Systems/HW/RE (`32%`), STEM (`15%`), 8 protected languages (`3%`: `de, ru, zh, fa, ja, fr, ar, ko`), and `0%` weight on **18 contrast languages** (`cs, da, el, es, fi, hi, hu, id, it, nl, no, pl, pt, sv, th, tr, uk, vi`) and **34 contrast subjects** (cooking, fashion, sports, travel, fiction, etc.). Freed bits funded 4-bit experts in sensitive late layers at the same total checkpoint size.
 
+![Where the Bits Moved: Arm A/B Targeted Allocation vs. Hawk 3.08v2](../charts/wave7-allocation-map.png)
+
 ---
 
 ## 2. Single RTX 4090 Build Constraints
@@ -35,6 +37,8 @@ All three 64-layer checkpoints were quantized on a **single RTX 4090 (`24 GiB` V
 ---
 
 ## 3. Complete `v3/dev` Leaderboard (Non-Sealed Dev, vs. Exact BF16 Teacher)
+
+![Ergo 1.1T Wave 7 v3/dev Quality vs. Exact BF16 Teacher](../charts/wave7-leaderboard.png)
 
 Format: **`KL` / `Top-1 Disagreement`** (lower is better). `data/wave7/wave7.json` holds exact full-precision values for A, B, Hawk-Match (Arm C), and `Hawk 3.08v2`, plus layer-by-layer router drift and paired bootstrap intervals.
 
@@ -81,6 +85,8 @@ On **`all_english`**, Arm B also achieved the lowest NLL across the evaluated mo
      | **`K=6` `shared_up`** | 63 | `+7.15%` | `+3.50%` | 0.0% |
      | **`K=6` `shared_down`** | 63 | `+7.30%` | `+3.54%` | 0.0% |
      | **All `K=6` tensors** | **256** | **`+6.47%`** | **`+3.16%`** | **1.2%** |
+
+     ![CPTC (E2M5 Q6 L16) vs. mul1 Encoder Error by Bit Width](../charts/wave7-cptc-by-rate.png)
 
    - End-to-end on `v3/dev`, Arm B ranked **#1 on English (`0.007514` / `0.021340` / `0.584974` NLL)**, **#1 on overall disagreement (`0.025458`)**, **#1 on reasoning (`0.006882` / `0.025151`)**, and **#1 on agentic disagreement (`0.015439`)**.
    - **Trade-off:** On the 19 OOD multilingual rows (`8.3%` of tokens), Arm B was **`+10.58%` worse KL than Arm A** (`0.050041` vs `0.045255`, CI `[+2.1%, +23.5%]`), explaining **more than 100%** of B's total `+3.0%` pooled KL gap.

@@ -7,6 +7,8 @@
 >   - **Arm A (`mul1`, `3.08bpw` class):** <https://huggingface.co/keithdawson/Ergo-EXL3-3.08bpw-Agentic>
 >   - **Arm B (`cptc-e2m5-q6-l16`, `3.08bpw` class):** <https://huggingface.co/keithdawson/Ergo-EXL3-CPTC-E2M5-3.08bpw-Agentic>
 > - **Headline `v3/dev` (non-sealed dev, 89 families / 66.3k asst tok vs BF16 teacher):** **Arm A** `0.010709` KL (`−7.64%` vs **Hawk-Match / Arm C** `0.011595`, edging `Hawk 3.08v2` `0.010867` despite a `+6.71%` pipeline gap on identical widths); **Arm B (`CPTC-E2M5`)** **#1 English** (`0.007514` / `0.021340` / `0.584974` NLL), **#1 overall disagreement** (`0.025458`), **#1 reasoning** (`0.006882` / `0.025151`), at a `+10.58%` multilingual KL cost. Sealed eval sets remain untouched.
+>
+> ![Ergo 1.1T Wave 7 v3/dev Quality vs. Exact BF16 Teacher](charts/wave7-leaderboard.png)
 
 > **Historical Synthesis (Dec 15 — Zero Proxy Leaderboards):**
 > - **[`docs/CLAUDE_BUY_SELL_MARGIN_MAP.md`](docs/CLAUDE_BUY_SELL_MARGIN_MAP.md)** · **[`charts/buy-sell-margin-map.png`](charts/buy-sell-margin-map.png)** · **[`data/buy-sell-map/`](data/buy-sell-map/)** · **[`data/hbp-308v2-bf16-eval/`](data/hbp-308v2-bf16-eval/)**
