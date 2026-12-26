@@ -2,7 +2,8 @@
 
 > **WAVE 7 FINAL RELEASE & LIVE INTERACTIVE ATLAS (Dec 24, 2026):**
 > - **Live Atlas (GitHub Pages):** <https://keithdawson.github.io/ergo-tiered-exl3-study/> *(90 domains, 16,128 experts, Wave 7 error maps & leaderboards — zero backend, runs offline)*
-> - **Full Wave 7 Report:** [`docs/WAVE7_RESULTS.md`](docs/WAVE7_RESULTS.md) · **Code & CPTC CUDA Kernels:** [`wave7/`](wave7/README.md) · **Aggregates:** [`data/wave7/`](data/wave7/)
+> - **Full Wave 7 Report:** [`docs/WAVE7_RESULTS.md`](docs/WAVE7_RESULTS.md) · **Single-GPU / Low-Budget Playbook:** [`docs/SINGLE_GPU_PLAYBOOK.md`](docs/SINGLE_GPU_PLAYBOOK.md) · **Code & CPTC CUDA Kernels:** [`wave7/`](wave7/README.md) · **Aggregates:** [`data/wave7/`](data/wave7/)
+> - **Follow-On Study (`NemoChonk-Nano-95B`):** [`keithdawson/nemochonk-nano-exl3-study`](https://github.com/keithdawson/nemochonk-nano-exl3-study) · **Live Nano Atlas:** <https://keithdawson.github.io/nemochonk-nano-exl3-study/>
 > - **Hugging Face Weights (weights only, no serving cores):**
 >   - **Arm A (`mul1`, `3.08bpw` class):** <https://huggingface.co/keithdawson/Ergo-EXL3-3.08bpw-Agentic>
 >   - **Arm B (`cptc-e2m5-q6-l16`, `3.08bpw` class):** <https://huggingface.co/keithdawson/Ergo-EXL3-CPTC-E2M5-3.08bpw-Agentic>
